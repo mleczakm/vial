@@ -306,6 +306,8 @@ func TestSaveSmartDevicesResetsTrendHistoryWhenSerialChanges(t *testing.T) {
 	assert.Equal(t, "NEW", history.Serial)
 	require.Len(t, history.Samples, 1)
 	assert.EqualValues(t, 1, history.Samples[0].Reallocated)
+}
+
 // Regression test for issue #2154: the hub panicked with a nil pointer
 // dereference inside upsertSmartDeviceRecord when the background fetch was
 // still in flight while the app was being torn down. Without a hub to persist

@@ -8,10 +8,10 @@ import (
 	"testing/synctest"
 	"time"
 
+	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	"github.com/henrygd/beszel/internal/alerts"
 	"github.com/henrygd/beszel/internal/entities/system"
 	beszelTests "github.com/henrygd/beszel/internal/tests"
-	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -243,6 +243,8 @@ func testRateLimitSystemAlert[T any](t *testing.T, alertName string, threshold f
 
 func TestSystemAlertRateLimit(t *testing.T) {
 	testRateLimitSystemAlert(t, "CPU", 50, 2, setCPUAlertValue, 10, 51, 48)
+}
+
 func setPackageUpdateAlertValue(info *system.Info, _ *system.Stats, value []uint16) {
 	info.PackageUpdates = value
 }

@@ -231,6 +231,8 @@ func TestBtrfsDisplayNameKeepsRecordIdentity(t *testing.T) {
 	assert.Equal(t, "detail name", record.GetString("display_name"))
 	_, err = app.FindRecordById("zfs_pools", MakeStableHashId(sys.Id, "tank"))
 	require.NoError(t, err)
+}
+
 // Same contract as the SMART fetch: no hub means an error, not a nil pointer
 // dereference in a detached goroutine (issue #2154).
 func TestSaveZfsPoolsWithoutHub(t *testing.T) {

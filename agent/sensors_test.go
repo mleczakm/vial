@@ -411,7 +411,17 @@ func TestNewSensorConfigWithEnv(t *testing.T) {
 	}
 }
 
+// stubBareMetal makes sensor config tests independent of where they run
+// (CI runners are VMs, which would otherwise skip temperatures and fans).
+func stubBareMetal(t *testing.T) {
+	t.Helper()
+	orig := isVirtualGuest
+	t.Cleanup(func() { isVirtualGuest = orig })
+	isVirtualGuest = func() bool { return false }
+}
+
 func TestNewSensorConfig(t *testing.T) {
+	stubBareMetal(t)
 	// Set test environment variables
 	t.Setenv("BESZEL_AGENT_PRIMARY_SENSOR", "test_primary")
 	t.Setenv("BESZEL_AGENT_SYS_SENSORS", "/test/path")
@@ -483,6 +493,7 @@ func TestSensorFilterAllows(t *testing.T) {
 }
 
 func TestNewSensorConfigFanSensors(t *testing.T) {
+	stubBareMetal(t)
 	t.Setenv("SENSORS", "")
 	t.Setenv("BESZEL_AGENT_SENSORS", "")
 
@@ -825,6 +836,7 @@ func TestSkipGpuSensorShadowKeepsThermalZonesWithoutNonGpuHwmon(t *testing.T) {
 }
 
 func TestNewSensorConfigSkipGpuWiresShadow(t *testing.T) {
+	stubBareMetal(t)
 	t.Setenv("SKIP_GPU", "true")
 
 	agent := &Agent{}

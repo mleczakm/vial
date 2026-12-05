@@ -177,6 +177,7 @@ const (
 	Darwin
 	Windows
 	Freebsd
+	OpenBSD
 )
 
 type ConnectionType = uint8

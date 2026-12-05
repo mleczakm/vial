@@ -46,6 +46,7 @@ import {
 	PlugChargingIcon,
 	BatteryFullIcon,
 	FreeBsdIcon,
+	OpenBsdIcon,
 	TuxIcon,
 	WindowsIcon,
 } from "../ui/icons"
@@ -55,6 +56,7 @@ const OS_INFO = {
 	[Os.Darwin]: { Icon: AppleIcon, name: "macOS" },
 	[Os.Windows]: { Icon: WindowsIcon, name: "Windows" },
 	[Os.FreeBSD]: { Icon: FreeBsdIcon, name: "FreeBSD" },
+	[Os.OpenBSD]: { Icon: OpenBsdIcon, name: "OpenBSD" },
 } as const
 
 type OsDetails = { os: Os; os_name: string }

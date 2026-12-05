@@ -245,7 +245,7 @@ func TestSaveSmartDevicesPersistsTrendHealth(t *testing.T) {
 		"SERIAL": {SerialNumber: "SERIAL", DiskName: "sda", DiskType: "sat", SmartStatus: "WARNING", Attributes: attrs},
 	}, true))
 
-	record, err := testApp.FindRecordById("smart_devices", makeStableHashId(sys.Id, "SERIAL"))
+	record, err := testApp.FindRecordById("smart_devices", MakeStableHashId(sys.Id, "SERIAL"))
 	require.NoError(t, err)
 	assert.Equal(t, "PASSED", record.GetString("state"), "the hub should replace the legacy any-nonzero agent warning")
 
@@ -266,7 +266,7 @@ func TestSaveSmartDevicesSeedsHistoryFromExistingRecord(t *testing.T) {
 	collection, err := testApp.FindCachedCollectionByNameOrId("smart_devices")
 	require.NoError(t, err)
 	legacy := core.NewRecord(collection)
-	legacy.Set("id", makeStableHashId(sys.Id, "SERIAL"))
+	legacy.Set("id", MakeStableHashId(sys.Id, "SERIAL"))
 	legacy.Set("system", sys.Id)
 	legacy.Set("name", "sda")
 	legacy.Set("serial", "SERIAL")
@@ -278,7 +278,7 @@ func TestSaveSmartDevicesSeedsHistoryFromExistingRecord(t *testing.T) {
 		"SERIAL": {SerialNumber: "SERIAL", DiskName: "sda", DiskType: "sat", SmartStatus: "PASSED", Attributes: []*smart.SmartAttribute{{ID: 5, RawValue: 2}, {ID: 197}, {ID: 198}}},
 	}, true))
 
-	record, err := testApp.FindRecordById("smart_devices", makeStableHashId(sys.Id, "SERIAL"))
+	record, err := testApp.FindRecordById("smart_devices", MakeStableHashId(sys.Id, "SERIAL"))
 	require.NoError(t, err)
 	var history smart.SmartTrendState
 	decodeRecordJSON(record, "smart_history", &history)
@@ -296,7 +296,7 @@ func TestSaveSmartDevicesResetsTrendHistoryWhenSerialChanges(t *testing.T) {
 		"path-sda": {SerialNumber: "NEW", DiskName: "sda", DiskType: "sat", SmartStatus: "PASSED", Attributes: []*smart.SmartAttribute{{ID: 5, RawValue: 1}}},
 	}, true))
 
-	record, err := testApp.FindRecordById("smart_devices", makeStableHashId(sys.Id, "path-sda"))
+	record, err := testApp.FindRecordById("smart_devices", MakeStableHashId(sys.Id, "path-sda"))
 	require.NoError(t, err)
 	var history smart.SmartTrendState
 	decodeRecordJSON(record, "smart_history", &history)

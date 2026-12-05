@@ -6,7 +6,7 @@ import "github.com/blang/semver"
 
 const (
 	// Version is the current version of the application.
-	Version = "0.22.1"
+	Version     = "0.22.2"
 	// AppName is the protocol identifier shared with Beszel (SSH version banner,
 	// legacy data directory). Vial keeps it so Vial and Beszel hubs/agents interoperate.
 	AppName = "beszel"

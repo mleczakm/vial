@@ -75,7 +75,6 @@ Each is merged unchanged unless noted; Vial resolved conflicts where a PR no lon
 | [henrygd/beszel#2964](https://github.com/henrygd/beszel/pull/2964) | feat: detect OpenBSD as its own operating system | @50bvd |
 | [henrygd/beszel#2898](https://github.com/henrygd/beszel/pull/2898), [#2900](https://github.com/henrygd/beszel/pull/2900), [#2955](https://github.com/henrygd/beszel/pull/2955) | Dependency bumps: golang.org/x/net 0.63.0, pocketbase 0.42.3, shoutrrr 0.25.1 (dbx 1.14.0, #2954, is incompatible with pocketbase 0.42.3 and not applied) | dependabot |
 
-| [henrygd/beszel#1922](https://github.com/henrygd/beszel/pull/1922) | Prevent duplicate alert notifications | @utafrali |
 | [henrygd/beszel#1905](https://github.com/henrygd/beszel/pull/1905) | feat: add last-updated timestamp column to dashboard | @vincent067 |
 | [henrygd/beszel#2010](https://github.com/henrygd/beszel/pull/2010) | feat(hub): show separate upload/download speeds in system table net column (wire keys 103/104) | @svenvg93 |
 | [henrygd/beszel#2029](https://github.com/henrygd/beszel/pull/2029) | feat(hub: add alert for system reboots (wire key 109) | @svenvg93 |
@@ -112,7 +111,6 @@ Issues in the Beszel tracker that a PR above solves (still open upstream).
 | [henrygd/beszel#1786](https://github.com/henrygd/beszel/issues/1786) | [Feature]: Collect and display stopped/exited/crashed containers | [#1886](https://github.com/henrygd/beszel/pull/1886) |
 | [henrygd/beszel#1814](https://github.com/henrygd/beszel/issues/1814) | Feature Request: Option to lock Y-Axis scaling to 0-100% | [#1885](https://github.com/henrygd/beszel/pull/1885) |
 | [henrygd/beszel#1887](https://github.com/henrygd/beszel/issues/1887) | [Bug]: Login E-Mail is case Sensitive | [#1946](https://github.com/henrygd/beszel/pull/1946) |
-| [henrygd/beszel#1921](https://github.com/henrygd/beszel/issues/1921) | [Feature]: Setting to avoid alerts being triggered more often than the minute threshold | [#1922](https://github.com/henrygd/beszel/pull/1922) |
 | [henrygd/beszel#1931](https://github.com/henrygd/beszel/issues/1931) | [Bug]: Binary agent only detects one EXTRA_FILESYSTEMS mount when multiple systemd automount filesystems are configured | [#1932](https://github.com/henrygd/beszel/pull/1932) |
 | [henrygd/beszel#1937](https://github.com/henrygd/beszel/issues/1937) | [Feature]: Add option to filter/select specific batteries | [#1938](https://github.com/henrygd/beszel/pull/1938) |
 | [henrygd/beszel#2073](https://github.com/henrygd/beszel/issues/2073) | [Bug]: Intel iGPU Power draw inconsistent | [#2924](https://github.com/henrygd/beszel/pull/2924) |

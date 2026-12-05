@@ -175,7 +175,7 @@ func (hb *Heartbeat) send() error {
 		return err
 	}
 
-	req.Header.Set("User-Agent", "Beszel-Heartbeat")
+	req.Header.Set("User-Agent", "Vial-Heartbeat")
 
 	resp, err := hb.client.Do(req)
 	if err != nil {

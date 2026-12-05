@@ -50,7 +50,7 @@ func TestRenderAlertEscapesContent(t *testing.T) {
 	assert.NotContains(t, html, "<b>title</b>")
 	assert.Contains(t, html, "&lt;script&gt;")
 	assert.NotContains(t, html, `href="javascript:`)
-	assert.Contains(t, html, ">Open Beszel</a>", "empty link text falls back")
+	assert.Contains(t, html, ">Open Vial</a>", "empty link text falls back")
 	assert.NotContains(t, html, "Manage notifications", "no settings link when empty")
 }
 

@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 
+	"github.com/henrygd/beszel"
 	"github.com/henrygd/beszel/internal/ghupdate"
 	"github.com/spf13/cobra"
 )
@@ -29,7 +30,7 @@ func Update(cmd *cobra.Command, _ []string) {
 	}
 
 	updated, err := ghupdate.Update(ghupdate.Config{
-		ArchiveExecutable: "beszel",
+		ArchiveExecutable: beszel.HubBinary,
 		DataDir:           dataDir,
 		UseMirror:         useMirror,
 	})

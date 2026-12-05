@@ -50,11 +50,22 @@ export const containerChartCols: ColumnDef<ContainerRecord>[] = [
 		sortingFn: (a, b) => a.original.name.localeCompare(b.original.name),
 		accessorFn: (record) => record.name,
 		header: ({ column }) => <HeaderButton column={column} name={t`Name`} Icon={ContainerIcon} />,
-		cell: ({ getValue }) => {
+		cell: ({ getValue, row }) => {
 			const val = getValue() as string
+			const status = row.original.status
+			const dotClass = status.startsWith("Up")
+				? "bg-green-500"
+				: status.startsWith("Restarting")
+					? "bg-yellow-500"
+					: status.startsWith("Paused") || status.startsWith("Created")
+						? "bg-primary/40"
+						: "bg-red-500"
 			return (
-				<span className="ms-1.5 block w-48 min-w-0 truncate" title={val}>
-					{val}
+				<span className="ms-1.5 flex min-w-0 items-center gap-2">
+					<span className={cn("shrink-0 size-2 rounded-full", dotClass)} />
+					<span className="block w-48 min-w-0 truncate" title={val}>
+						{val}
+					</span>
 				</span>
 			)
 		},

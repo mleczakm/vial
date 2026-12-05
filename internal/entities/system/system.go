@@ -235,6 +235,7 @@ type Info struct {
 	BandwidthBytesSent uint64  `json:"bs,omitzero" cbor:"103,keyasint,omitzero"`   // upstream PR #2010
 	BandwidthBytesRecv uint64  `json:"br,omitzero" cbor:"104,keyasint,omitzero"`   // upstream PR #2010
 	SwapPct            float64 `json:"sp" cbor:"105,keyasint"`                     // swap used %, upstream PR #2140
+	RebootRequired     bool    `json:"rr,omitzero" cbor:"106,keyasint,omitempty"`  // host needs a reboot to finish applying updates // upstream PR #2696
 }
 
 // Data that does not change during process lifetime and is not needed in All Systems table

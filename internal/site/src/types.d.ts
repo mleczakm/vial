@@ -111,6 +111,8 @@ export interface SystemInfo {
 	pve?: [number, number]
 	/** proxmox monitoring is configured on the agent */
 	pvc?: boolean
+	/** host needs a reboot to finish applying updates */
+	rr?: boolean
 }
 
 export interface SystemStats {

@@ -5,40 +5,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useContainerChartConfigs } from "@/components/charts/hooks"
 import { pb, queueUserSettings } from "@/lib/api"
 import { SystemStatus } from "@/lib/enums"
-import {
-	$allSystemsById,
-	$allSystemsByName,
-	$chartTime,
-	$containerFilter,
-	$direction,
-	$maxValues,
-	$proxmoxFilter,
-	$systems,
-	$userSettings,
-	getUserChartTime,
-} from "@/lib/stores"
+import { $allSystemsById, $allSystemsByName, $chartTime, $containerFilter, $direction, $maxValues, $proxmoxFilter, $systems, $userSettings, getUserChartTime } from "@/lib/stores"
 import { chartTimeData, listen, parseSemVer } from "@/lib/utils"
-import type {
-	ChartData,
-	ContainerStatsRecord,
-	PveGuestStats,
-	PveStatsRecord,
-	SystemDetailsRecord,
-	SystemInfo,
-	SystemRecord,
-	SystemStats,
-	SystemStatsRecord,
-} from "@/types"
+import type { ChartData, ContainerStatsRecord, PveGuestStats, PveStatsRecord, SystemDetailsRecord, SystemInfo, SystemRecord, SystemStats, SystemStatsRecord } from "@/types"
 import { $router, navigate } from "../../router"
-import {
-	appendData,
-	cache,
-	getStats,
-	makeContainerData,
-	makeContainerPoint,
-	makePveData,
-	makePvePoint,
-} from "./chart-data"
+import { appendData, cache, getStats, makeContainerData, makeContainerPoint, makePveData, makePvePoint } from "./chart-data"
+import { selectChartMax } from "./chart-max"
 
 export type SystemData = ReturnType<typeof useSystemData>
 
@@ -231,13 +203,30 @@ export function useSystemData(id: string) {
 
 	const chartData: ChartData = useMemo(() => {
 		return {
-			systemStats,
-			containerData,
+			systemStats:
+				maxValues && !["1m", "1h"].includes(chartTime)
+					? systemStats.map((record) => ({
+							...record,
+							stats: record.stats ? selectChartMax(record.stats) : record.stats,
+						}))
+					: systemStats,
+			containerData:
+				maxValues && !["1m", "1h"].includes(chartTime)
+					? containerData.map(
+							(point) =>
+								Object.fromEntries(
+									Object.entries(point).map(([key, value]) => [
+										key,
+										typeof value !== "object" || !value ? value : { ...value, ...value.mx },
+									])
+								) as typeof point
+						)
+					: containerData,
 			chartTime,
 			orientation: direction === "rtl" ? "right" : "left",
 			agentVersion,
 		}
-	}, [systemStats, containerData, direction])
+	}, [systemStats, containerData, direction, maxValues, chartTime])
 
 	// Share chart config computation for all container charts
 	const containerChartConfigs = useContainerChartConfigs(containerData)

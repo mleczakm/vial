@@ -5,30 +5,14 @@ import { useStore } from "@nanostores/react"
 import { getPagePath } from "@nanostores/router"
 import type { CellContext, ColumnDef, HeaderContext } from "@tanstack/react-table"
 import type { ClassValue } from "clsx"
-import {
-	AppleIcon,
-	ArrowUpDownIcon,
-	ChevronRightSquareIcon,
-	ClockArrowUp,
-	CpuIcon,
-	HardDriveIcon,
-	Layers3Icon,
-	MemoryStickIcon,
-	MonitorIcon,
-	MicrochipIcon,
-	PackageIcon,
-	RotateCcwIcon,
-	ServerIcon,
-	TerminalSquareIcon,
-	WifiIcon,
-} from "lucide-react"
+import { AppleIcon, ArrowUpDownIcon, ChevronRightSquareIcon, ClockArrowDown, ClockArrowUp, CpuIcon, HardDriveIcon, Layers3Icon, MemoryStickIcon, MonitorIcon, MicrochipIcon, PackageIcon, RotateCcwIcon, ServerIcon, TerminalSquareIcon, WifiIcon } from "lucide-react"
 import { atom } from "nanostores"
 import { useEffect } from "react"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip"
 import { pb } from "@/lib/api"
 import { BatteryState, ConnectionType, connectionTypeLabels, MeterState, Os, SystemStatus } from "@/lib/enums"
 import { $upSystems, $userSettings } from "@/lib/stores"
-import { cn, decimalString, formatBytes, formatTemperature, parseSemVer, secondsToUptimeString } from "@/lib/utils"
+import { cn, decimalString, formatBytes, formatTemperature, parseSemVer, secondsToUptimeString, formatRelativeTime, formatShortDate } from "@/lib/utils"
 import { batteryStateTranslations } from "@/lib/i18n"
 import { connectedWiFi, primaryWiFi, primaryWiFiSignal, wifiNetworkName, wifiSignalState } from "@/lib/wifi"
 import type { SystemRecord, WiFi } from "@/types"
@@ -37,22 +21,7 @@ import { $router, Link } from "../router"
 import { ActionsButton } from "../system-actions-button"
 import { Button } from "../ui/button"
 import { getDistro } from "../ui/distro-icons"
-import {
-	BatteryMediumIcon,
-	EthernetIcon,
-	GpuIcon,
-	HourglassIcon,
-	ThermometerIcon,
-	WebSocketIcon,
-	BatteryHighIcon,
-	BatteryLowIcon,
-	PlugChargingIcon,
-	BatteryFullIcon,
-	FreeBsdIcon,
-	OpenBsdIcon,
-	TuxIcon,
-	WindowsIcon,
-} from "../ui/icons"
+import { BatteryMediumIcon, EthernetIcon, GpuIcon, HourglassIcon, ThermometerIcon, WebSocketIcon, BatteryHighIcon, BatteryLowIcon, PlugChargingIcon, BatteryFullIcon, FreeBsdIcon, OpenBsdIcon, TuxIcon, WindowsIcon } from "../ui/icons"
 
 const OS_INFO = {
 	[Os.Linux]: { Icon: TuxIcon, name: "Linux" },
@@ -686,6 +655,33 @@ export function SystemsTableColumns(viewMode: "table" | "grid"): ColumnDef<Syste
 						{!system.info.ct && <IndicatorDot system={system} className={cn(color, "bg-current mx-0.5")} />}
 						<span className="truncate max-w-14">{info.getValue() as string}</span>
 					</Link>
+				)
+			},
+		},
+		{
+			accessorFn: ({ updated }) => updated,
+			id: "lastSeen",
+			name: () => t({ message: "Last Seen", comment: "Column header for last updated timestamp" }),
+			size: 70,
+			Icon: ClockArrowDown,
+			header: sortableHeader,
+			hideSort: true,
+			cell(info) {
+				const timestamp = info.getValue() as string
+				if (!timestamp) {
+					return null
+				}
+				return (
+					<Tooltip>
+						<TooltipTrigger asChild>
+							<span className="tabular-nums whitespace-nowrap text-muted-foreground text-xs">
+								{formatRelativeTime(timestamp)}
+							</span>
+						</TooltipTrigger>
+						<TooltipContent side="top">
+							{formatShortDate(timestamp)}
+						</TooltipContent>
+					</Tooltip>
 				)
 			},
 		},

@@ -287,6 +287,8 @@ export function formatMicroseconds(microseconds: number, fixedDigits = true): st
 	const digits = microseconds >= 9_995_000 ? 1 : 2
 	return `${digitFormatter(microseconds / 1_000_000, digits)}s`
 }
+/** Must match the inline theme script in index.html, which runs before React mounts. */
+export const THEME_STORAGE_KEY = "ui-theme"
 
 /** Get value from local or session storage */
 function getStorageValue(key: string, defaultValue: unknown, storageInterface: Storage = localStorage) {

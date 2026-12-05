@@ -1,4 +1,5 @@
 import type { RecordModel } from "pocketbase"
+import type { Theme } from "@/components/theme-provider"
 import type { Unit, Os, BatteryState, HourFormat, ConnectionType, ServiceStatus, ServiceSubState } from "@/lib/enums"
 import type { DefaultPage } from "@/components/router"
 
@@ -513,6 +514,7 @@ export interface UserSettings {
 	resolvedAlerts?: "clear" | "keep"
 	/** with resolvedAlerts "keep", alerts resolved at or before this time have been dismissed */
 	resolvedAlertsDismissed?: string
+	theme?: Theme
 }
 
 type ChartDataContainer = {

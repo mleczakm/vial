@@ -77,8 +77,50 @@ Each is merged unchanged unless noted; Vial resolved conflicts where a PR no lon
 
 ## Fixed upstream issues
 
-| Upstream | Change |
-| --- | --- |
+Issues in the Beszel tracker that a PR above solves (still open upstream).
+
+| Upstream | Issue | Solved by |
+| --- | --- | --- |
+| [henrygd/beszel#366](https://github.com/henrygd/beszel/issues/366) | [Feature]: Keep color for docker container across graphs | [#2423](https://github.com/henrygd/beszel/pull/2423) |
+| [henrygd/beszel#656](https://github.com/henrygd/beszel/issues/656) | [Feature]: Monitor LVM size | [#2496](https://github.com/henrygd/beszel/pull/2496) |
+| [henrygd/beszel#899](https://github.com/henrygd/beszel/issues/899) | [Feature]: CPU core clock | [#2018](https://github.com/henrygd/beszel/pull/2018) |
+| [henrygd/beszel#1084](https://github.com/henrygd/beszel/issues/1084) | [Feature]: Enhance Tooltip when having a lot of data [Docker and Temperature] | [#2439](https://github.com/henrygd/beszel/pull/2439) |
+| [henrygd/beszel#1379](https://github.com/henrygd/beszel/issues/1379) | [Feature]: Single node dashboard mode | [#2014](https://github.com/henrygd/beszel/pull/2014) |
+| [henrygd/beszel#1529](https://github.com/henrygd/beszel/issues/1529) | [Feature]: Display OS Type (Icons/name) and IP Addresses on the Main Dashboard | [#2438](https://github.com/henrygd/beszel/pull/2438) |
+| [henrygd/beszel#1776](https://github.com/henrygd/beszel/issues/1776) | [Feature]: Temperature alerts do not use configured Unit preferences | [#2962](https://github.com/henrygd/beszel/pull/2962) |
+| [henrygd/beszel#1782](https://github.com/henrygd/beszel/issues/1782) | [Bug]: Root disk reports container overlay (10MB) instead of host filesystem when running on ZFS (TrueNAS) | [#2657](https://github.com/henrygd/beszel/pull/2657) |
+| [henrygd/beszel#1786](https://github.com/henrygd/beszel/issues/1786) | [Feature]: Collect and display stopped/exited/crashed containers | [#1886](https://github.com/henrygd/beszel/pull/1886) |
+| [henrygd/beszel#1814](https://github.com/henrygd/beszel/issues/1814) | Feature Request: Option to lock Y-Axis scaling to 0-100% | [#1885](https://github.com/henrygd/beszel/pull/1885) |
+| [henrygd/beszel#1887](https://github.com/henrygd/beszel/issues/1887) | [Bug]: Login E-Mail is case Sensitive | [#1946](https://github.com/henrygd/beszel/pull/1946) |
+| [henrygd/beszel#1931](https://github.com/henrygd/beszel/issues/1931) | [Bug]: Binary agent only detects one EXTRA_FILESYSTEMS mount when multiple systemd automount filesystems are configured | [#1932](https://github.com/henrygd/beszel/pull/1932) |
+| [henrygd/beszel#1937](https://github.com/henrygd/beszel/issues/1937) | [Feature]: Add option to filter/select specific batteries | [#1938](https://github.com/henrygd/beszel/pull/1938) |
+| [henrygd/beszel#2073](https://github.com/henrygd/beszel/issues/2073) | [Bug]: Intel iGPU Power draw inconsistent | [#2924](https://github.com/henrygd/beszel/pull/2924) |
+| [henrygd/beszel#2100](https://github.com/henrygd/beszel/issues/2100) | [Feature]: Disable temperature metrics on Virtual Hosts | [#2468](https://github.com/henrygd/beszel/pull/2468) |
+| [henrygd/beszel#2103](https://github.com/henrygd/beszel/issues/2103) | [Bug]: Extra filesystem is ignored as duplicate when Docker Root Dir is located on the same partition | [#2113](https://github.com/henrygd/beszel/pull/2113) |
+| [henrygd/beszel#2162](https://github.com/henrygd/beszel/issues/2162) | [Bug]: Windows agent doesn't report status when laptop is in hibernation then woken again. | [#2659](https://github.com/henrygd/beszel/pull/2659) |
+| [henrygd/beszel#2263](https://github.com/henrygd/beszel/issues/2263) | [Feature]: have a permalink for the search, filters or viewing settings | [#2339](https://github.com/henrygd/beszel/pull/2339) |
+| [henrygd/beszel#2494](https://github.com/henrygd/beszel/issues/2494) | [Feature]: Configurable default landing page per user | [#2858](https://github.com/henrygd/beszel/pull/2858) |
+| [henrygd/beszel#2510](https://github.com/henrygd/beszel/issues/2510) | [Bug]: CPU Cores Chart does not have axis | [#2511](https://github.com/henrygd/beszel/pull/2511) |
+| [henrygd/beszel#2515](https://github.com/henrygd/beszel/issues/2515) | [Feature]: Monitors table: show a toolbar with bulk actions when rows are selected | [#2706](https://github.com/henrygd/beszel/pull/2706) |
+| [henrygd/beszel#2564](https://github.com/henrygd/beszel/issues/2564) | [Bug]: Windows update process doesn't seem to work any more | [#2618](https://github.com/henrygd/beszel/pull/2618) |
+| [henrygd/beszel#2572](https://github.com/henrygd/beszel/issues/2572) | [Feature]: Option to hide Network Monitors on the system page | [#2607](https://github.com/henrygd/beszel/pull/2607) |
+| [henrygd/beszel#2611](https://github.com/henrygd/beszel/issues/2611) | [Bug]: Binary byte values are labeled KB/MB/GB instead of KiB/MiB/GiB | [#2612](https://github.com/henrygd/beszel/pull/2612) |
+| [henrygd/beszel#2634](https://github.com/henrygd/beszel/issues/2634) | [Feature]: Don't count deferred packages and categorize them as "phased" | [#2679](https://github.com/henrygd/beszel/pull/2679) |
+| [henrygd/beszel#2663](https://github.com/henrygd/beszel/issues/2663) | [Feature]: Setting for default chart values (Average / Max 1 min) | [#2671](https://github.com/henrygd/beszel/pull/2671) |
+| [henrygd/beszel#2670](https://github.com/henrygd/beszel/issues/2670) | [Bug]: OpenWrt install script missing ping_group_range fix for ICMP monitors | [#2678](https://github.com/henrygd/beszel/pull/2678) |
+| [henrygd/beszel#2691](https://github.com/henrygd/beszel/issues/2691) | [Feature]: Historical CPU, memory and network charts for each container | [#2695](https://github.com/henrygd/beszel/pull/2695) |
+| [henrygd/beszel#2718](https://github.com/henrygd/beszel/issues/2718) | [Feature]: make URLs in container/systemd logs clickable | [#2949](https://github.com/henrygd/beszel/pull/2949) |
+| [henrygd/beszel#2726](https://github.com/henrygd/beszel/issues/2726) | [Feature]: Raise max limit for load average alert thresholds (currently capped at 100 in UI) | [#2918](https://github.com/henrygd/beszel/pull/2918) |
+| [henrygd/beszel#2736](https://github.com/henrygd/beszel/issues/2736) | [Bug]: Synology DSM: Physical disks (sda-sdh) accessible via smartctl but only MDRAID devices are detected | [#2737](https://github.com/henrygd/beszel/pull/2737) |
+| [henrygd/beszel#2787](https://github.com/henrygd/beszel/issues/2787) | [Feature]: add Core/Threads count column to to main view | [#2855](https://github.com/henrygd/beszel/pull/2855) |
+| [henrygd/beszel#2856](https://github.com/henrygd/beszel/issues/2856) | [Bug]: The Beszel favicon does not appear in Safari browser tabs on macOS. | [#2857](https://github.com/henrygd/beszel/pull/2857) |
+| [henrygd/beszel#2889](https://github.com/henrygd/beszel/issues/2889) | [Bug]: Long container image names hide the image update indicator | [#2895](https://github.com/henrygd/beszel/pull/2895) |
+| [henrygd/beszel#2909](https://github.com/henrygd/beszel/issues/2909) | [Bug]: 1-minute charts repeatedly replace SVG elements and can build up gigabytes of DOM memory | [#2910](https://github.com/henrygd/beszel/pull/2910) |
+| [henrygd/beszel#2932](https://github.com/henrygd/beszel/issues/2932) | Notification URL filter permits readonly requests to 198.18.0.0/15 | [#2933](https://github.com/henrygd/beszel/pull/2933) |
+| [henrygd/beszel#2934](https://github.com/henrygd/beszel/issues/2934) | [Bug]: Non-admin can add another account to a system on create and inject a fake system into its dashboard | [#2938](https://github.com/henrygd/beszel/pull/2938) |
+| [henrygd/beszel#2944](https://github.com/henrygd/beszel/issues/2944) | [Bug]: False image update indicator when RepoDigests contains only the platform manifest digest | [#2945](https://github.com/henrygd/beszel/pull/2945) |
+| [henrygd/beszel#2946](https://github.com/henrygd/beszel/issues/2946) | [Bug]: Install on Alpine Linux fail | [#2948](https://github.com/henrygd/beszel/pull/2948) |
+| [henrygd/beszel#2957](https://github.com/henrygd/beszel/issues/2957) | [Bug]: NAT64 addresses let a non-admin notification reach internal IPv4 addresses | [#2958](https://github.com/henrygd/beszel/pull/2958) |
 
 ## Fork-only changes
 

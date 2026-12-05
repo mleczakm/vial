@@ -32,7 +32,7 @@ function nav(): DefaultTheme.NavItem[] {
 			activeMatch: "/guide/",
 		},
 		{
-			text: pkg.version,
+			text: process.env.VIAL_VERSION ? `v${process.env.VIAL_VERSION}` : pkg.version,
 			items: [
 				{
 					text: "Releases",

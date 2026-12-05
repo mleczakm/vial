@@ -6,6 +6,11 @@ on:
     paths: ["docs/**", ".github/workflows/docs.yml"]
   pull_request:
     paths: ["docs/**"]
+  # Rebuild after every release so the docs show the new version. workflow_run uses the
+  # default branch, which is allowed to deploy to the github-pages environment (tags are not).
+  workflow_run:
+    workflows: ["Make release and binaries"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -19,6 +24,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -29,6 +35,8 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: docs/package-lock.json
+      - name: Read the released version
+        run: echo "VIAL_VERSION=$(sed -n 's/^[[:space:]]*Version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' beszel.go | head -1)" >> "$GITHUB_ENV"
       - run: npm ci
         working-directory: docs
       - run: npm run build

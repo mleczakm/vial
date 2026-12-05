@@ -7,6 +7,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/henrygd/beszel/internal/hub/utils"
 	"github.com/henrygd/beszel/internal/hub/ws"
 
 	"github.com/henrygd/beszel/internal/entities/monitor"
@@ -115,7 +116,7 @@ func (sm *SystemManager) Initialize() error {
 	}
 
 	// Start systems in background with staggered timing
-	go func() {
+	utils.SafeGo("system manager startup", func() {
 		// Calculate staggered delay between system starts (max 2 seconds per system)
 		delta := interval / max(1, len(systems))
 		delta = min(delta, 2_000)
@@ -127,7 +128,7 @@ func (sm *SystemManager) Initialize() error {
 			}
 			_ = sm.AddSystem(system)
 		}
-	}()
+	})
 	return nil
 }
 
@@ -230,7 +231,7 @@ func (sm *SystemManager) onRecordAfterUpdateSuccess(e *core.RecordEvent) error {
 		_ = deactivateAlerts(e.App, e.Record.Id, true)
 		// Resume monitoring, preferring existing WebSocket connection
 		if ok && system.WsConn != nil {
-			go system.update()
+			utils.SafeGo("system update", func() { _ = system.update() })
 			return e.Next()
 		}
 		// Start new monitoring session
@@ -298,6 +299,7 @@ func (sm *SystemManager) AddSystem(sys *System) error {
 
 	// Start monitoring in background
 	sm.updaters.Go(sys.StartUpdater)
+	utils.SafeGo("system updater", sys.StartUpdater)
 	return nil
 }
 

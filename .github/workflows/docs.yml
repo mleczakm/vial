@@ -36,7 +36,7 @@ jobs:
           cache: npm
           cache-dependency-path: docs/package-lock.json
       - name: Read the released version
-        run: echo "VIAL_VERSION=$(sed -n 's/^[[:space:]]*Version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' beszel.go | head -1)" >> "$GITHUB_ENV"
+        run: echo "VIAL_VERSION=$(sed -n 's/^[[:space:]]*Version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' vial.go | head -1)" >> "$GITHUB_ENV"
       - run: npm ci
         working-directory: docs
       - run: npm run build

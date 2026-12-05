@@ -4,16 +4,16 @@
 # Env vars: https://beszel.dev/guide/environment-variables
 
 services:
-  beszel-agent:
-    image: ghcr.io/mleczakm/vial/beszel-agent
-    container_name: beszel-agent
+  vial-agent:
+    image: ghcr.io/mleczakm/vial-agent
+    container_name: vial-agent
     restart: unless-stopped
     network_mode: host
     volumes:
-      - ./beszel_agent_data:/var/lib/beszel-agent
+      - ./vial_agent_data:/var/lib/vial-agent
       - /var/run/docker.sock:/var/run/docker.sock:ro
       # monitor other disks / partitions by mounting a folder in /extra-filesystems
-      # - /mnt/disk1/.beszel:/extra-filesystems/disk1:ro
+      # - /mnt/disk1/.vial:/extra-filesystems/disk1:ro
     environment:
       LISTEN: 45876
       KEY: "<public key>"

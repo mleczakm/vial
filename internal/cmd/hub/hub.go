@@ -5,6 +5,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"path/filepath"
 	"time"
 
 	"github.com/henrygd/beszel"
@@ -51,16 +52,16 @@ func getBaseApp() *pocketbase.PocketBase {
 	isDev := os.Getenv("ENV") == "dev"
 
 	baseApp := pocketbase.NewWithConfig(pocketbase.Config{
-		DefaultDataDir: beszel.AppName + "_data",
+		DefaultDataDir: hubDataDir(),
 		DefaultDev:     isDev,
 	})
 	baseApp.RootCmd.Version = beszel.Version
-	baseApp.RootCmd.Use = beszel.AppName
+	baseApp.RootCmd.Use = beszel.HubBinary
 	baseApp.RootCmd.Short = ""
 	// add update command
 	updateCmd := &cobra.Command{
 		Use:    "update",
-		Short:  "Update " + beszel.AppName + " to the latest version",
+		Short:  "Update " + beszel.DisplayName + " to the latest version",
 		Run:    hub.Update,
 		Hidden: ghupdate.SelfUpdateDisabled,
 	}
@@ -118,4 +119,23 @@ func checkHealth(baseURL string) error {
 		return fmt.Errorf("%s returned status %d", healthURL, resp.StatusCode)
 	}
 	return nil
+}
+
+// hubDataDir returns the default data directory. It is "vial_data", unless
+// Beszel's "beszel_data" (next to the executable) already holds a database and
+// "vial_data" does not, so an existing Beszel install migrates 1:1.
+func hubDataDir() string {
+	exe, err := os.Executable()
+	if err != nil {
+		return beszel.HubDataDir
+	}
+	base := filepath.Dir(exe)
+	hasDB := func(dir string) bool {
+		_, err := os.Stat(filepath.Join(base, dir, "data.db"))
+		return err == nil
+	}
+	if !hasDB(beszel.HubDataDir) && hasDB(beszel.LegacyHubDataDir) {
+		return beszel.LegacyHubDataDir
+	}
+	return beszel.HubDataDir
 }

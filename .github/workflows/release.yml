@@ -24,7 +24,10 @@ jobs:
         run: bun install --no-save --cwd ./internal/site
 
       - name: Build site
-        run: bun run --cwd ./internal/site build
+        run: |
+          bun run --cwd ./internal/site build
+          # the build re-extracts translation catalogs; keep the tree clean for goreleaser
+          git checkout -- internal/site/src/locales
 
       - name: Set up Go
         uses: actions/setup-go@v7
@@ -41,7 +44,7 @@ jobs:
           dotnet build -c Release ./agent/lhm/beszel_lhm.csproj
         shell: bash
 
-      - name: GoReleaser beszel
+      - name: GoReleaser vial
         uses: goreleaser/goreleaser-action@v7
         with:
           workdir: ./
@@ -50,5 +53,3 @@ jobs:
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.TOKEN || secrets.GITHUB_TOKEN }}
-          WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
-          IS_FORK: ${{ github.repository_owner != 'henrygd' }}

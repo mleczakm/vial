@@ -118,6 +118,27 @@ func TestValidateAgentHeaders(t *testing.T) {
 			expectedAgent: "0.5.0",
 		},
 		{
+			name: "valid Vial agent headers",
+			headers: http.Header{
+				"X-Token": []string{"valid-token-123"},
+				"X-Vial":  []string{"0.22.0"},
+			},
+			expectError:   false,
+			expectedToken: "valid-token-123",
+			expectedAgent: "0.22.0",
+		},
+		{
+			name: "X-Vial takes precedence over X-Beszel",
+			headers: http.Header{
+				"X-Token":  []string{"valid-token-123"},
+				"X-Vial":   []string{"0.22.0"},
+				"X-Beszel": []string{"0.5.0"},
+			},
+			expectError:   false,
+			expectedToken: "valid-token-123",
+			expectedAgent: "0.22.0",
+		},
+		{
 			name: "missing token",
 			headers: http.Header{
 				"X-Beszel": []string{"0.5.0"},

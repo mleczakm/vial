@@ -7,8 +7,18 @@ import "github.com/blang/semver"
 const (
 	// Version is the current version of the application.
 	Version = "0.22.0"
-	// AppName is the name of the application.
+	// AppName is the protocol identifier shared with Beszel (SSH version banner,
+	// legacy data directory). Vial keeps it so Vial and Beszel hubs/agents interoperate.
 	AppName = "beszel"
+	// DisplayName is the user-facing product name. Vial is a fork of Beszel.
+	DisplayName = "Vial"
+	// HubBinary and AgentBinary are the names of the Vial executables.
+	HubBinary   = "vial"
+	AgentBinary = "vial-agent"
+	// HubDataDir is the hub's default data directory; LegacyHubDataDir is
+	// Beszel's, used when it already holds a database (1:1 migration).
+	HubDataDir       = "vial_data"
+	LegacyHubDataDir = "beszel_data"
 	// ReleaseOwner and ReleaseRepo identify the GitHub repository that
 	// publishes releases used by `update` (Vial, a Beszel fork).
 	ReleaseOwner = "mleczakm"

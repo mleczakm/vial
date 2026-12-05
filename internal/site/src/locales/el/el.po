@@ -203,8 +203,8 @@ msgid "After"
 msgstr "Μετά"
 
 #: src/components/routes/settings/heartbeat.tsx
-msgid "After setting the environment variables, restart your Beszel hub for changes to take effect."
-msgstr "Αφού ορίσετε τις μεταβλητές περιβάλλοντος, επανεκκινήστε τον κόμβο Beszel για να εφαρμοστούν οι αλλαγές."
+msgid "After setting the environment variables, restart your Vial hub for changes to take effect."
+msgstr "Αφού ορίσετε τις μεταβλητές περιβάλλοντος, επανεκκινήστε τον κόμβο Vial για να εφαρμοστούν οι αλλαγές."
 
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Agent"
@@ -358,12 +358,12 @@ msgid "Below {0}{1} in last {2, plural, one {# minute} other {# minutes}}"
 msgstr "Κάτω από {0}{1} στα τελευταία {2, plural, one {# λεπτό} other {# λεπτά}}"
 
 #: src/components/login/auth-form.tsx
-msgid "Beszel supports OpenID Connect and many OAuth2 authentication providers."
-msgstr "Το Beszel υποστηρίζει OpenID Connect και πολλούς παρόχους ταυτοποίησης OAuth2."
+msgid "Vial supports OpenID Connect and many OAuth2 authentication providers."
+msgstr "Το Vial υποστηρίζει OpenID Connect και πολλούς παρόχους ταυτοποίησης OAuth2."
 
 #: src/components/routes/settings/notifications.tsx
-msgid "Beszel uses <0>Shoutrrr</0> to integrate with popular notification services."
-msgstr "Το Beszel χρησιμοποιεί το <0>Shoutrrr</0> για ενσωμάτωση με δημοφιλείς υπηρεσίες ειδοποιήσεων."
+msgid "Vial uses <0>Shoutrrr</0> to integrate with popular notification services."
+msgstr "Το Vial χρησιμοποιεί το <0>Shoutrrr</0> για ενσωμάτωση με δημοφιλείς υπηρεσίες ειδοποιήσεων."
 
 #: src/components/add-system.tsx
 msgid "Binary"
@@ -2016,8 +2016,8 @@ msgid "Send a single heartbeat ping to verify your endpoint is working."
 msgstr "Στείλτε ένα μεμονωμένο heartbeat για να επαληθεύσετε ότι το τελικό σημείο λειτουργεί."
 
 #: src/components/routes/settings/heartbeat.tsx
-msgid "Send periodic outbound pings to an external monitoring service so you can monitor Beszel without exposing it to the internet."
-msgstr "Στείλτε περιοδικά εξερχόμενα ping σε μια εξωτερική υπηρεσία παρακολούθησης, ώστε να μπορείτε να παρακολουθείτε το Beszel χωρίς να το εκθέτετε στο διαδίκτυο."
+msgid "Send periodic outbound pings to an external monitoring service so you can monitor Vial without exposing it to the internet."
+msgstr "Στείλτε περιοδικά εξερχόμενα ping σε μια εξωτερική υπηρεσία παρακολούθησης, ώστε να μπορείτε να παρακολουθείτε το Vial χωρίς να το εκθέτετε στο διαδίκτυο."
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "Send test heartbeat"
@@ -2045,8 +2045,8 @@ msgid "Set percentage thresholds for meter colors."
 msgstr "Ορίστε ποσοστιαία όρια για τα χρώματα των μετρητών."
 
 #: src/components/routes/settings/heartbeat.tsx
-msgid "Set the following environment variables on your Beszel hub to enable heartbeat monitoring:"
-msgstr "Ορίστε τις ακόλουθες μεταβλητές περιβάλλοντος στον κόμβο Beszel για να ενεργοποιήσετε την παρακολούθηση heartbeat:"
+msgid "Set the following environment variables on your Vial hub to enable heartbeat monitoring:"
+msgstr "Ορίστε τις ακόλουθες μεταβλητές περιβάλλοντος στον κόμβο Vial για να ενεργοποιήσετε την παρακολούθηση heartbeat:"
 
 #: src/components/command-palette.tsx
 #: src/components/command-palette.tsx

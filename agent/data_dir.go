@@ -23,18 +23,37 @@ func GetDataDir(dataDirs ...string) (string, error) {
 		dataDirs = append(dataDirs, dataDir)
 	}
 
+	// Vial locations first, then Beszel's so an existing agent keeps its
+	// identity after switching to Vial (1:1 migration).
+	var defaults []string
 	if runtime.GOOS == "windows" {
-		dataDirs = append(dataDirs,
-			filepath.Join(os.Getenv("APPDATA"), "beszel-agent"),
-			filepath.Join(os.Getenv("LOCALAPPDATA"), "beszel-agent"),
-		)
+		for _, base := range []string{os.Getenv("APPDATA"), os.Getenv("LOCALAPPDATA")} {
+			defaults = append(defaults, filepath.Join(base, "vial-agent"), filepath.Join(base, "beszel-agent"))
+		}
 	} else {
-		dataDirs = append(dataDirs, "/var/lib/beszel-agent")
+		defaults = append(defaults, "/var/lib/vial-agent", "/var/lib/beszel-agent")
 		if homeDir, err := os.UserHomeDir(); err == nil {
-			dataDirs = append(dataDirs, filepath.Join(homeDir, ".config", "beszel"))
+			defaults = append(defaults, filepath.Join(homeDir, ".config", "vial"), filepath.Join(homeDir, ".config", "beszel"))
 		}
 	}
+	// An explicit DATA_DIR always wins; among the defaults, one that already
+	// holds agent state beats an empty one (e.g. Vial's image VOLUME next to a
+	// mounted Beszel data volume).
+	if dataDir == "" {
+		for _, path := range defaults {
+			if valid, _ := isValidDataDir(path, false); valid && dirHasEntries(path) {
+				return path, nil
+			}
+		}
+	}
+	dataDirs = append(dataDirs, defaults...)
 	return testDataDirs(dataDirs)
+}
+
+// dirHasEntries reports whether path is a directory with at least one entry.
+func dirHasEntries(path string) bool {
+	entries, err := os.ReadDir(path)
+	return err == nil && len(entries) > 0
 }
 
 func testDataDirs(paths []string) (string, error) {

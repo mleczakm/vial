@@ -208,6 +208,10 @@ func setBatteryAlertValue(info *system.Info, stats *system.Stats, value [2]uint8
 	stats.Battery = value
 }
 
+func setPackageUpdateAlertValue(info *system.Info, _ *system.Stats, value []uint16) {
+	info.PackageUpdates = value
+}
+
 func TestSystemAlertsOneMin(t *testing.T) {
 	testOneMinuteSystemAlert(t, "CPU", 50, setCPUAlertValue, 51, 49)
 	for _, test := range cpuStateAlertTests {

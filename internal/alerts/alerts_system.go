@@ -65,7 +65,7 @@ func (am *AlertManager) HandleSystemAlerts(systemRecord *core.Record, data *syst
 		am.hub.Logger().Error("Error handling reboot alerts", "err", err)
 	}
 
-	alerts := am.alertsCache.GetAlertsExcludingNames(systemRecord.Id, "Status", alertNameSystemdFailed, alertNameRebootRequired, containerAlertName, alertNameNetworkMonitorLoss, alertNameNetworkMonitorCert, alertNameNetworkMonitorDown, packageUpdateAlertName)
+	alerts := am.alertsCache.GetAlertsExcludingNames(systemRecord.Id, "Status", "Reboot", alertNameSystemdFailed, alertNameRebootRequired, containerAlertName, alertNameNetworkMonitorLoss, alertNameNetworkMonitorCert, alertNameNetworkMonitorDown, packageUpdateAlertName)
 	if len(alerts) == 0 {
 		return nil
 	}

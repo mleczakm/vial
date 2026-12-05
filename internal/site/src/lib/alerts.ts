@@ -196,6 +196,14 @@ export const alertInfo: Record<string, AlertInfo> = {
     noDuration: true,
     noThreshold: true,
   },
+  Reboot: {
+    name: () => t`Reboot`,
+    unit: "",
+    icon: RotateCcwIcon,
+    desc: () => t`Triggers when the system restarts unexpectedly`,
+    noDuration: true,
+    noThreshold: true,
+  },
 } as const
 
 /** Triggered alerts of a known type, shared by the active alerts banner and the favicon */

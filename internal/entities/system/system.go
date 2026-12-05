@@ -74,6 +74,7 @@ type Stats struct {
 	NetworkInterfacePackets map[string][6]float64 `json:"nip,omitempty" cbor:"43,keyasint,omitempty"`
 	TcpConnections          [6]uint32             `json:"tcp,omitzero" cbor:"107,keyasint,omitzero"`    // [established, time_wait, total, close_wait, syn_recv, syn_sent] // upstream PR #2796
 	TcpInterfaces           map[string][5]uint32  `json:"tcpi,omitempty" cbor:"108,keyasint,omitempty"` // [established, time_wait, close_wait, syn_recv, syn_sent] by network interface // upstream PR #2796
+	Uptime                  uint64                `json:"u,omitzero" cbor:"109,keyasint,omitzero"`      // upstream PR #2029
 }
 
 // ZfsPool holds per-pool ZFS metrics for a single collection interval.

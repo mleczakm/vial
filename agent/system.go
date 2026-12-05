@@ -302,6 +302,8 @@ func (a *Agent) getSystemStats(cacheTimeMs uint16) system.Stats {
 	a.systemInfo.BandwidthBytesSent = systemStats.Bandwidth[0]
 	a.systemInfo.BandwidthBytesRecv = systemStats.Bandwidth[1]
 
+	systemStats.Uptime, _ = getUptime()
+	a.systemInfo.Uptime = systemStats.Uptime
 	a.systemInfo.BandwidthBytes = systemStats.Bandwidth[0] + systemStats.Bandwidth[1]
 	a.systemInfo.Threads = a.systemDetails.Threads
 

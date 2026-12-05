@@ -50,28 +50,27 @@ type Stats struct {
 	ExtraFs        map[string]*FsStats `json:"efs,omitempty" cbor:"21,keyasint,omitempty"`
 	GPUData        map[string]GPUData  `json:"g,omitempty" cbor:"22,keyasint,omitempty"`
 	// cbor keys 23-25 were LoadAvg1/5/15 (removed) - do not reuse
-	Bandwidth         [2]uint64            `json:"b,omitzero" cbor:"26,keyasint,omitzero"` // [sent bytes, recv bytes]
-	MaxBandwidth      [2]uint64            `json:"bm,omitzero" cbor:"-"`                   // [sent bytes, recv bytes]
-	LoadAvg           [3]float64           `json:"la,omitempty" cbor:"28,keyasint"`
-	Battery           Battery              `json:"bat,omitzero" cbor:"29,keyasint,omitzero"`    // [percent, charge state]
-	NetworkInterfaces map[string][4]uint64 `json:"ni,omitempty" cbor:"31,keyasint,omitempty"`   // [upload bytes, download bytes, total upload, total download]
-	DiskIO            [2]uint64            `json:"dio,omitzero" cbor:"32,keyasint,omitzero"`    // [read bytes, write bytes]
-	MaxDiskIO         [2]uint64            `json:"diom,omitzero" cbor:"-"`                      // [max read bytes, max write bytes]
-	CpuBreakdown      []float64            `json:"cpub,omitempty" cbor:"33,keyasint,omitempty"` // [user, system, iowait, steal, idle, irq, softirq, nice]
-	CpuCoresUsage     Uint8Slice           `json:"cpus,omitempty" cbor:"34,keyasint,omitempty"` // per-core busy usage [CPU0..]
-	DiskIoStats       [6]float64           `json:"dios,omitzero" cbor:"35,keyasint,omitzero"`   // [read time %, write time %, io utilization %, r_await ms, w_await ms, weighted io %]
-	MaxDiskIoStats    [6]float64           `json:"diosm,omitzero" cbor:"-"`                     // max values for DiskIoStats
-	CpuFreqs          []float64            `json:"cf,omitempty"   cbor:"41,keyasint,omitempty"` // per-core CPU frequency (GHz)
-	Fans              map[string]uint16    `json:"f,omitempty" cbor:"36,keyasint,omitempty"`
-	Batteries         map[string]uint8     `json:"bats,omitempty" cbor:"37,keyasint,omitempty"`
-	ZfsPools          map[string]*ZfsPool  `json:"z,omitempty" cbor:"39,keyasint,omitempty"`  // ZFS pool metrics, keyed by pool name
-	DiskIOTotal       [2]uint64            `json:"diot,omitzero" cbor:"38,keyasint,omitzero"` // [total read bytes, total write bytes] cumulative device counters
-	WiFi              map[string]int8      `json:"wf,omitempty" cbor:"40,keyasint,omitempty"` // RSSI dBm keyed by interface; unavailable readings omitted
-	MemBytes          [4]uint64            `json:"mem,omitzero" cbor:"41,keyasint,omitzero"`  // [total, used, buff/cache, zfs arc] bytes
-	MaxMemBytes       uint64               `json:"memm,omitzero" cbor:"-"`                    // max used memory bytes
-	SwapBytes         [2]uint64            `json:"swap,omitzero" cbor:"42,keyasint,omitzero"` // [total, used] bytes
+	Bandwidth               [2]uint64             `json:"b,omitzero" cbor:"26,keyasint,omitzero"` // [sent bytes, recv bytes]
+	MaxBandwidth            [2]uint64             `json:"bm,omitzero" cbor:"-"`                   // [sent bytes, recv bytes]
+	LoadAvg                 [3]float64            `json:"la,omitempty" cbor:"28,keyasint"`
+	Battery                 Battery               `json:"bat,omitzero" cbor:"29,keyasint,omitzero"`     // [percent, charge state]
+	NetworkInterfaces       map[string][4]uint64  `json:"ni,omitempty" cbor:"31,keyasint,omitempty"`    // [upload bytes, download bytes, total upload, total download]
+	DiskIO                  [2]uint64             `json:"dio,omitzero" cbor:"32,keyasint,omitzero"`     // [read bytes, write bytes]
+	MaxDiskIO               [2]uint64             `json:"diom,omitzero" cbor:"-"`                       // [max read bytes, max write bytes]
+	CpuBreakdown            []float64             `json:"cpub,omitempty" cbor:"33,keyasint,omitempty"`  // [user, system, iowait, steal, idle, irq, softirq, nice]
+	CpuCoresUsage           Uint8Slice            `json:"cpus,omitempty" cbor:"34,keyasint,omitempty"`  // per-core busy usage [CPU0..]
+	DiskIoStats             [6]float64            `json:"dios,omitzero" cbor:"35,keyasint,omitzero"`    // [read time %, write time %, io utilization %, r_await ms, w_await ms, weighted io %]
+	MaxDiskIoStats          [6]float64            `json:"diosm,omitzero" cbor:"-"`                      // max values for DiskIoStats
+	CpuFreqs                []float64             `json:"cf,omitempty"   cbor:"102,keyasint,omitempty"` // per-core CPU frequency (GHz)
+	Fans                    map[string]uint16     `json:"f,omitempty" cbor:"36,keyasint,omitempty"`
+	Batteries               map[string]uint8      `json:"bats,omitempty" cbor:"37,keyasint,omitempty"`
+	ZfsPools                map[string]*ZfsPool   `json:"z,omitempty" cbor:"39,keyasint,omitempty"`  // ZFS pool metrics, keyed by pool name
+	DiskIOTotal             [2]uint64             `json:"diot,omitzero" cbor:"38,keyasint,omitzero"` // [total read bytes, total write bytes] cumulative device counters
+	WiFi                    map[string]int8       `json:"wf,omitempty" cbor:"40,keyasint,omitempty"` // RSSI dBm keyed by interface; unavailable readings omitted
+	MemBytes                [4]uint64             `json:"mem,omitzero" cbor:"41,keyasint,omitzero"`  // [total, used, buff/cache, zfs arc] bytes
+	MaxMemBytes             uint64                `json:"memm,omitzero" cbor:"-"`                    // max used memory bytes
+	SwapBytes               [2]uint64             `json:"swap,omitzero" cbor:"42,keyasint,omitzero"` // [total, used] bytes
 	NetworkInterfacePackets map[string][6]float64 `json:"nip,omitempty" cbor:"43,keyasint,omitempty"`
-
 }
 
 // ZfsPool holds per-pool ZFS metrics for a single collection interval.
@@ -208,6 +207,9 @@ type Info struct {
 	DashboardTemp float64 `json:"dt,omitzero" cbor:"13,keyasint,omitempty"`
 	Os            Os      `json:"os,omitzero" cbor:"14,keyasint,omitempty"` // deprecated - moved to Details struct
 	// cbor keys 15-17 were LoadAvg1/5/15 (removed) - do not reuse
+	// LoadAvg1       float64 `json:"l1,omitempty" cbor:"15,keyasint,omitempty"`  // deprecated - use `la` array instead
+	// LoadAvg5       float64 `json:"l5,omitempty" cbor:"16,keyasint,omitempty"`  // deprecated - use `la` array instead
+	// LoadAvg15      float64 `json:"l15,omitempty" cbor:"17,keyasint,omitempty"` // deprecated - use `la` array instead
 
 	BandwidthBytes uint64             `json:"bb" cbor:"18,keyasint"`
 	LoadAvg        [3]float64         `json:"la,omitempty" cbor:"19,keyasint"`
@@ -224,6 +226,9 @@ type Info struct {
 	Proxmox []uint16 `json:"pve,omitempty" cbor:"28,keyasint,omitempty"`
 	// ProxmoxConfigured is set even if the last poll failed, so the UI can keep showing Proxmox data.
 	ProxmoxConfigured bool `json:"pvc,omitzero" cbor:"29,keyasint,omitempty"`
+	// Vial-only fields use cbor keys from 100 so they never collide with keys Beszel allocates later.
+	GpuMemUsed  float64 `json:"gm,omitzero" cbor:"100,keyasint,omitempty"`  // GPU memory used (MB), upstream PR #2111
+	GpuMemTotal float64 `json:"gmt,omitzero" cbor:"101,keyasint,omitempty"` // GPU memory total (MB), upstream PR #2111
 }
 
 // Data that does not change during process lifetime and is not needed in All Systems table

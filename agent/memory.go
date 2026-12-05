@@ -58,6 +58,10 @@ func (a *Agent) updateMemoryStats(stats *system.Stats) {
 				metrics.Used -= arcSize
 			}
 		}
+		// When the container runtime says this environment is smaller than
+		// /proc/meminfo, the agent is a container on a bigger host (e.g. Docker
+		// inside an unprivileged LXC). Report the container, not the host.
+		a.applyRuntimeMemoryLimit(&metrics, hostTotal)
 	}
 
 	stats.MemBytes = [4]uint64{metrics.Total, metrics.Used, metrics.BuffCache, arcSize}
@@ -74,4 +78,40 @@ func (a *Agent) updateMemoryStats(stats *system.Stats) {
 			details.MemoryTotal = metrics.Total
 		})
 	}
+}
+
+// runtimeMemoryLimitMargin ignores a runtime-reported total within 1% of the
+// /proc/meminfo total, so a normal host is never rescaled.
+const runtimeMemoryLimitMarginNum, runtimeMemoryLimitMarginDen = 99, 100
+
+// runtimeCgroupMemoryMetrics reads cgroup memory accounting for the
+// runtime-limit path; a variable so tests can stub it.
+var runtimeCgroupMemoryMetrics = func(hostTotal uint64) (memoryMetrics, bool) {
+	return containerMemoryMetrics(hostTotal, true)
+}
+
+// applyRuntimeMemoryLimit rewrites host memory figures when the Docker/Podman
+// daemon reports a smaller total than /proc/meminfo. That mismatch means the
+// agent runs inside a guest (LXC / Proxmox) whose procfs describes the
+// physical host. With a delegated cgroup memory controller the cgroup gives
+// exact usage; otherwise the host figures are scaled to the runtime total.
+// Ported from henrygd/beszel#2285.
+func (a *Agent) applyRuntimeMemoryLimit(m *memoryMetrics, hostTotal uint64) {
+	runtimeTotal := a.runtimeMemoryTotal
+	if hostTotal == 0 || runtimeTotal == 0 ||
+		runtimeTotal*runtimeMemoryLimitMarginDen >= hostTotal*runtimeMemoryLimitMarginNum {
+		return
+	}
+	if cg, ok := runtimeCgroupMemoryMetrics(hostTotal); ok && cg.Total > 0 && cg.Total <= runtimeTotal {
+		used := min(cg.Used, cg.Total)
+		m.Total, m.Used, m.BuffCache = cg.Total, used, min(cg.BuffCache, cg.Total-used)
+		return
+	}
+	// No per-cgroup accounting (Docker in an unprivileged LXC without
+	// delegation). Only the total is trustworthy, so scale usage to keep the
+	// ratio plausible. Exact usage needs cgroup delegation or the binary agent.
+	ratio := float64(runtimeTotal) / float64(hostTotal)
+	m.Total = runtimeTotal
+	m.Used = min(uint64(float64(m.Used)*ratio), runtimeTotal)
+	m.BuffCache = min(uint64(float64(m.BuffCache)*ratio), runtimeTotal-m.Used)
 }

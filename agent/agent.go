@@ -30,6 +30,7 @@ type Agent struct {
 	zfs                       bool                                                  // true if system has arcstats
 	memCalc                   string                                                // Memory calculation formula
 	forceUseCgroup            bool                                                  // Explicitly use the cgroup mount root for CPU accounting
+	runtimeMemoryTotal        uint64                                                // Memory total reported by the Docker/Podman daemon (0 if unavailable)
 	fsNames                   []string                                              // List of filesystem device names being monitored
 	fsStats                   map[string]*system.FsStats                            // Keeps track of disk stats for each filesystem
 	diskPrev                  map[uint16]map[string]prevDisk                        // Previous disk I/O counters per cache interval

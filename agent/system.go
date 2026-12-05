@@ -111,6 +111,7 @@ func (a *Agent) refreshSystemDetails() {
 
 	// total memory
 	a.systemDetails.MemoryTotal = hostInfo.MemTotal
+	a.runtimeMemoryTotal = hostInfo.MemTotal
 	hostMemoryTotal := hostInfo.MemTotal
 	if v, err := memoryVirtualMemory(); err == nil {
 		hostMemoryTotal = v.Total

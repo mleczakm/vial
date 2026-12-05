@@ -474,6 +474,7 @@ export interface UserSettings {
 	hourFormat?: HourFormat
 	layoutWidth?: number
 	cpuFixed?: boolean
+	singleNodeMode?: boolean
 	lang?: string
 	cols?: Record<string, boolean>
 	statusFilter?: "all" | "up" | "down" | "paused" | "pending"

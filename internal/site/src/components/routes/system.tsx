@@ -13,19 +13,10 @@ import { ZfsCharts } from "./system/charts/storage-pool-charts"
 import { BandwidthChart, ContainerNetworkChart, NetworkErrorsChart, PacketsChart } from "./system/charts/network-charts"
 import { TemperatureChart, FanChart, BatteryChart } from "./system/charts/sensor-charts"
 import { WiFiChart } from "./system/charts/wifi-chart"
+import { TcpConnectionsChart } from "./system/charts/tcp-connections-chart"
 import { GpuPowerChart, GpuCharts } from "./system/charts/gpu-charts"
 import { ProxmoxCharts } from "./system/charts/proxmox-charts"
-import {
-	LazyContainersTable,
-	LazyNetworkMonitorsTable,
-	LazyPackageUpdatesTable,
-	LazyProxmoxTable,
-	LazySmartTable,
-	LazySystemdTable,
-	LazyZfsTable,
-	ProxmoxTable,
-	SystemdTable,
-} from "./system/lazy-tables"
+import { LazyContainersTable, LazyNetworkMonitorsTable, LazyPackageUpdatesTable, LazyProxmoxTable, LazySmartTable, LazySystemdTable, LazyZfsTable, ProxmoxTable, SystemdTable } from "./system/lazy-tables"
 import { LoadAverageChart } from "./system/charts/load-average-chart"
 import { ContainerIcon, CpuIcon, HardDriveIcon, NetworkIcon, PackageIcon, TerminalSquareIcon } from "lucide-react"
 import { GpuIcon, ProxmoxIcon } from "../ui/icons"
@@ -142,6 +133,7 @@ export default memo(function SystemDetail({ id }: { id: string }) {
 
 					<PacketsChart {...coreProps} systemStats={systemStats} />
 					<NetworkErrorsChart {...coreProps} systemStats={systemStats} />
+					<TcpConnectionsChart chartData={chartData} grid={grid} dataEmpty={dataEmpty} />
 
 					<SwapChart chartData={chartData} grid={grid} dataEmpty={dataEmpty} systemStats={systemStats} />
 
@@ -263,6 +255,7 @@ export default memo(function SystemDetail({ id }: { id: string }) {
 								<PacketsChart {...coreProps} systemStats={systemStats} />
 								<NetworkErrorsChart {...coreProps} systemStats={systemStats} />
 								<WiFiChart system={system} {...coreProps} />
+								<TcpConnectionsChart chartData={chartData} grid={grid} dataEmpty={dataEmpty} />
 							</div>
 							{hasNetworkMonitors && <LazyNetworkMonitorsTable systemId={system.id} />}
 						</>

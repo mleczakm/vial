@@ -1,12 +1,13 @@
 # Vial
 
-> **Vial is a fork of [Beszel](https://github.com/henrygd/beszel)** by [henrygd](https://github.com/henrygd).
-> It tracks upstream `main` and adds fixes and features from open Beszel pull requests and issues that
-> have not (yet) landed upstream. All credit for the original project goes to Beszel and its contributors.
+> **Vial** is a lightweight server monitoring hub with a friendly web UI, built as a fork of
+> [Beszel](https://github.com/henrygd/beszel). It adds fixes and features from open Beszel pull requests and
+> issues. Full documentation: **[mleczakm.github.io/vial](https://mleczakm.github.io/vial/)**.
 
 [![CI](https://github.com/mleczakm/vial/actions/workflows/ci.yml/badge.svg)](https://github.com/mleczakm/vial/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/mleczakm/vial?color=%239944ee)](https://github.com/mleczakm/vial/releases)
 [![MIT license](https://img.shields.io/github/license/mleczakm/vial?color=%239944ee)](LICENSE)
+[![Docs](https://img.shields.io/badge/docs-mleczakm.github.io%2Fvial-24eb5c)](https://mleczakm.github.io/vial/)
 [![Support](https://img.shields.io/badge/support-suppi.pl-ff5e5b)](https://suppi.pl/mleczakm)
 
 ![Vial dashboard](supplemental/screenshots/dashboard.png)
@@ -17,11 +18,13 @@ Vial is a lightweight server monitoring platform that includes Docker statistics
 
 It has a friendly web interface, simple configuration, and is ready to use out of the box. It supports automatic backup, multi-user, OAuth authentication, and API access.
 
-What Vial carries on top of Beszel is listed in [VIAL.md](VIAL.md).
+- [What is Vial?](https://mleczakm.github.io/vial/guide/what-is-vial) · [Getting started](https://mleczakm.github.io/vial/guide/getting-started) · [Hub installation](https://mleczakm.github.io/vial/guide/hub-installation) · [Agent installation](https://mleczakm.github.io/vial/guide/agent-installation)
+- [Environment variables](https://mleczakm.github.io/vial/guide/environment-variables) · [REST API](https://mleczakm.github.io/vial/guide/rest-api) · [Security](https://mleczakm.github.io/vial/guide/security) · [Common issues](https://mleczakm.github.io/vial/guide/common-issues)
+- What Vial carries on top of upstream is listed in [VIAL.md](VIAL.md) and in every [release](https://github.com/mleczakm/vial/releases).
 
 ## Migrating from Beszel
 
-**Migration is 1:1.** Swap the image or binary and keep your volumes, environment and settings:
+**Migration is 1:1** ([migration guide](https://mleczakm.github.io/vial/guide/what-is-vial)). Swap the image or binary and keep your volumes, environment and settings:
 
 | | Beszel | Vial |
 | --- | --- | --- |
@@ -65,10 +68,13 @@ Vial consists of two main components: the **hub** and the **agent**.
 
 ## Getting started
 
+Follow the [getting started guide](https://mleczakm.github.io/vial/guide/getting-started), or jump straight to
+[hub installation](https://mleczakm.github.io/vial/guide/hub-installation) and [agent installation](https://mleczakm.github.io/vial/guide/agent-installation).
+The hub's **Add System** dialog generates the agent command for you.
+
 Docker Compose examples for the [hub](supplemental/docker/hub/docker-compose.yml),
 the [agent](supplemental/docker/agent/docker-compose.yml) and
 [both on one machine](supplemental/docker/same-system/docker-compose.yml) are in `supplemental/docker`.
-The hub's **Add System** dialog generates the agent command for you.
 
 Binary install (Linux / FreeBSD):
 
@@ -76,41 +82,17 @@ Binary install (Linux / FreeBSD):
 curl -sL https://raw.githubusercontent.com/mleczakm/vial/main/supplemental/scripts/install-agent.sh -o /tmp/install-agent.sh && chmod +x /tmp/install-agent.sh && /tmp/install-agent.sh --help
 ```
 
-Beszel's documentation at [beszel.dev](https://beszel.dev) applies to Vial: substitute the image and binary names from the table above.
-
 ## Screenshots
 
 ![Dashboard](supplemental/screenshots/dashboard.png)
 ![System page](supplemental/screenshots/system.png)
 ![Notification settings](supplemental/screenshots/settings-notifications.png)
 
-## Supported metrics
-
-- **CPU usage** - Host system and Docker / Podman containers.
-- **Memory usage** - Host system and containers. Includes swap and ZFS ARC. Correct inside LXC / Proxmox guests.
-- **Disk usage** - Host system. Supports multiple partitions and devices.
-- **Disk I/O** - Host system. Supports multiple partitions and devices.
-- **Network usage** - Host system and containers.
-- **Load average** - Host system.
-- **Temperature** - Host system sensors.
-- **Fan speed** - Host system sensors (Linux, via `/sys/class/hwmon`).
-- **GPU usage / power draw** - Nvidia, AMD, and Intel.
-- **Battery charge** - Host system and some peripherals.
-- **Containers** - Status and metrics of all running Docker / Podman containers.
-- **S.M.A.R.T.** - Host system disk health (includes eMMC wear/EOL and Linux mdraid array health via sysfs when available).
-- **ZFS** - Pool capacity, usage, health, I/O throughput, scrub status, and per-dataset usage.
-- **Proxmox VE** - Guest status and metrics.
-
-## Help and discussion
-
-Vial-specific bugs and requests go to [Vial issues](https://github.com/mleczakm/vial/issues).
-If a problem also happens on Beszel, please report it [upstream](https://github.com/henrygd/beszel/issues) as well.
-
 ## Support
 
-If Vial is useful to you, you can support its development at [suppi.pl/mleczakm](https://suppi.pl/mleczakm).
-Please consider supporting [Beszel](https://github.com/henrygd/beszel) too: Vial would not exist without it.
+If Vial is useful to you, you can support its development at [suppi.pl/mleczakm](https://suppi.pl/mleczakm)
+(see also [support development](https://mleczakm.github.io/vial/guide/support-development)).
 
 ## License
 
-Vial is licensed under the MIT License, like Beszel. See the [LICENSE](LICENSE) file for more details.
+Vial is licensed under the MIT License. See the [LICENSE](LICENSE) file for more details. Vial builds on the work of Beszel and its contributors.

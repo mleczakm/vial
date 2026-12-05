@@ -68,7 +68,7 @@ msgstr "{count, plural, one {{countString} minut} few {{countString} minuter} ma
 
 #: src/components/ui/data-table-selection.tsx
 msgid "{count} selected"
-msgstr ""
+msgstr "{count} valda"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "{daysLeft, plural, one {# day} other {# days}}"
@@ -76,19 +76,19 @@ msgstr "{daysLeft, plural, one {# dag} other {# dagar}}"
 
 #: src/lib/utils.ts
 msgid "{diffDays, plural, one {{diffDays} day ago} other {{diffDays} days ago}}"
-msgstr ""
+msgstr "{diffDays, plural, one {för {diffDays} dag sedan} other {för {diffDays} dagar sedan}}"
 
 #: src/lib/utils.ts
 msgid "{diffHours, plural, one {{diffHours} hour ago} other {{diffHours} hours ago}}"
-msgstr ""
+msgstr "{diffHours, plural, one {för {diffHours} timme sedan} other {för {diffHours} timmar sedan}}"
 
 #: src/lib/utils.ts
 msgid "{diffMinutes, plural, one {{diffMinutes} minute ago} other {{diffMinutes} minutes ago}}"
-msgstr ""
+msgstr "{diffMinutes, plural, one {för {diffMinutes} minut sedan} other {för {diffMinutes} minuter sedan}}"
 
 #: src/lib/utils.ts
 msgid "{diffSeconds, plural, one {{diffSeconds} second ago} other {{diffSeconds} seconds ago}}"
-msgstr ""
+msgstr "{diffSeconds, plural, one {för {diffSeconds} sekund sedan} other {för {diffSeconds} sekunder sedan}}"
 
 #: src/components/routes/system/charts/disk-charts.tsx
 msgid "{diskName} I/O"
@@ -96,7 +96,7 @@ msgstr "I/O för {diskName}"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "{min, plural, one {minute} other {minutes}}"
-msgstr ""
+msgstr "{min, plural, one {minut} other {minuter}}"
 
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "{numFailed, plural, one {# failed service} other {# failed services}}"
@@ -104,12 +104,12 @@ msgstr "{numFailed, plural, one {# misslyckad tjänst} other {# misslyckade tjä
 
 #: src/components/active-alerts.tsx
 msgid "{resolvedCount, plural, one {# resolved alert is kept until dismissed} other {# resolved alerts are kept until dismissed}}"
-msgstr ""
+msgstr "{resolvedCount, plural, one {# åtgärdat larm finns kvar tills du avfärdar det} other {# åtgärdade larm finns kvar tills du avfärdar dem}}"
 
 #: src/components/active-alerts.tsx
 #: src/components/active-alerts.tsx
 msgid "{resolvedCount, plural, one {# resolved alert} other {# resolved alerts}}"
-msgstr ""
+msgstr "{resolvedCount, plural, one {# åtgärdat larm} other {# åtgärdade larm}}"
 
 #: src/components/active-alerts.tsx
 msgid "{systemCount, plural, one {Across # system} other {Across # systems}}"
@@ -135,19 +135,19 @@ msgstr "{value, plural, one {# dag} other {# dagar}}"
 
 #: src/components/alerts-history-columns.tsx
 msgid "{value, plural, one {# failed check} other {# failed checks}}"
-msgstr ""
+msgstr "{value, plural, one {# misslyckad kontroll} other {# misslyckade kontroller}}"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "{value, plural, one {day} other {days}}"
-msgstr ""
+msgstr "{value, plural, one {dag} other {dagar}}"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "{value, plural, one {hour} other {hours}}"
-msgstr ""
+msgstr "{value, plural, one {timme} other {timmar}}"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "{value, plural, one {minute} other {minutes}}"
-msgstr ""
+msgstr "{value, plural, one {minut} other {minuter}}"
 
 #. CPU chart Y-axis scale option
 #: src/components/routes/settings/general.tsx
@@ -173,7 +173,7 @@ msgstr "1 min"
 
 #: src/lib/utils.ts
 msgid "1 year"
-msgstr ""
+msgstr "1 år"
 
 #: src/lib/utils.ts
 #~ msgid "12 hours"
@@ -186,7 +186,7 @@ msgstr "15 min"
 
 #: src/lib/utils.ts
 msgid "2 years"
-msgstr ""
+msgstr "2 år"
 
 #: src/lib/utils.ts
 #~ msgid "24 hours"
@@ -203,19 +203,19 @@ msgstr "5 min"
 
 #: src/lib/utils.ts
 msgid "5 years"
-msgstr ""
+msgstr "5 år"
 
 #: src/lib/utils.ts
 msgid "6 months"
-msgstr ""
+msgstr "6 månader"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "A monitor with this name already exists on this system."
-msgstr ""
+msgstr "En monitor med det här namnet finns redan i systemet."
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Accepted status codes"
-msgstr ""
+msgstr "Godkända statuskoder"
 
 #. Table column
 #: src/components/routes/settings/quiet-hours.tsx
@@ -285,7 +285,7 @@ msgstr "Efter"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "After <0>{value, plural, one {# failed check} other {# failed checks}}</0> in a row"
-msgstr ""
+msgstr "Efter <0>{value, plural, one {# misslyckad kontroll} other {# misslyckade kontroller}}</0> i rad"
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "After setting the environment variables, restart your Vial hub for changes to take effect."
@@ -309,7 +309,7 @@ msgstr "Larm"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Alerts disappear from Active Alerts as soon as they resolve."
-msgstr ""
+msgstr "Larm försvinner från aktiva larm så snart de är åtgärdade."
 
 #: src/components/command-palette.tsx
 #: src/components/containers-table/containers-table.tsx
@@ -334,20 +334,20 @@ msgstr "Alla system"
 
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "AP · client avg"
-msgstr ""
+msgstr "AP · snitt klienter"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "API key"
-msgstr ""
+msgstr "API-nyckel"
 
 #: src/components/routes/settings/api-keys.tsx
 #: src/components/routes/settings/layout.tsx
 msgid "API Keys"
-msgstr ""
+msgstr "API-nycklar"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "API keys let scripts and integrations use the Vial API as your user. A key has the same access as your account and works until it expires or is revoked."
-msgstr ""
+msgstr "Med API-nycklar kan skript och integrationer använda Vial-API:et som din användare. En nyckel har samma åtkomst som ditt konto och fungerar tills den går ut eller återkallas."
 
 #: src/components/system-actions-button.tsx
 msgid "Are you sure you want to delete {name}?"
@@ -384,7 +384,7 @@ msgstr "Genomsnitt"
 
 #: src/components/containers-table/container-charts.tsx
 msgid "Average CPU utilization"
-msgstr ""
+msgstr "Genomsnittlig CPU-användning"
 
 #: src/components/routes/system/charts/cpu-charts.tsx
 msgid "Average CPU utilization of containers"
@@ -444,7 +444,7 @@ msgstr "Säkerhetskopior"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Balloon minimum"
-msgstr ""
+msgstr "Balloon-minimum"
 
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/lib/alerts.ts
@@ -515,7 +515,7 @@ msgstr "Lägg till {foo} i bulk"
 #: src/components/routes/settings/general.tsx
 #: src/components/routes/settings/general.tsx
 msgid "Bytes (KiB/s, MiB/s, GiB/s)"
-msgstr ""
+msgstr "Byte (KiB/s, MiB/s, GiB/s)"
 
 #: src/components/routes/system/charts/memory-charts.tsx
 msgid "Cache / Buffers"
@@ -628,11 +628,11 @@ msgstr "Kontrollerad {0}"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Checks that an A record exists."
-msgstr ""
+msgstr "Kontrollerar att en A-post finns."
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Checks that an AAAA record exists."
-msgstr ""
+msgstr "Kontrollerar att en AAAA-post finns."
 
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "Checksum errors"
@@ -640,7 +640,7 @@ msgstr "Kontrollsummefel"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Choose what happens in Active Alerts when a system comes back online or a value returns below its threshold. Resolved notifications are sent either way."
-msgstr ""
+msgstr "Välj vad som händer bland aktiva larm när ett system är online igen eller ett värde återgår under sitt tröskelvärde. Aviseringar om åtgärdade larm skickas i båda fallen."
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
@@ -661,7 +661,7 @@ msgstr "Rensa alla"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Clear it automatically"
-msgstr ""
+msgstr "Rensa det automatiskt"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Clear matches"
@@ -685,7 +685,7 @@ msgstr "Klicka på ett system för att visa mer information."
 
 #: src/components/proxmox-table/proxmox-table.tsx
 msgid "Click on a VM or container to view more information."
-msgstr ""
+msgstr "Klicka på en virtuell maskin eller en container för att visa mer information."
 
 #: src/components/ui/input-copy.tsx
 msgid "Click to copy"
@@ -712,11 +712,11 @@ msgstr "Jämför med andra mål"
 #: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Configuration"
-msgstr ""
+msgstr "Konfiguration"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Configuration unavailable"
-msgstr ""
+msgstr "Konfiguration ej tillgänglig"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Configure how you receive alert notifications."
@@ -818,7 +818,7 @@ msgstr "Kopiera <0>docker-compose.yml</0>-innehållet för agenten nedan, eller 
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Copy this key now. It won't be shown again."
-msgstr ""
+msgstr "Kopiera nyckeln nu. Den visas inte igen."
 
 #: src/components/token-value.tsx
 #: src/components/token-value.tsx
@@ -837,7 +837,7 @@ msgstr "Kärna"
 #. Systems table column showing CPU cores / threads
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Cores"
-msgstr ""
+msgstr "Kärnor"
 
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/proxmox-table/proxmox-table-columns.tsx
@@ -852,7 +852,7 @@ msgstr "CPU-kärnor"
 
 #: src/components/routes/system/cpu-sheet.tsx
 msgid "CPU Frequency"
-msgstr ""
+msgstr "CPU-frekvens"
 
 #: src/lib/alerts.ts
 msgid "CPU I/O Wait"
@@ -885,11 +885,11 @@ msgstr "CPU-användning"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "CPU utilization of VMs and LXC containers"
-msgstr ""
+msgstr "CPU-användning för virtuella maskiner och LXC-containrar"
 
 #: src/components/routes/settings/general.tsx
 msgid "CPU Y-axis scale"
-msgstr ""
+msgstr "Y-axelskala för CPU"
 
 #: src/components/routes/settings/quiet-hours.tsx
 msgid "Create"
@@ -902,7 +902,7 @@ msgstr "Skapa konto"
 #: src/components/routes/settings/api-keys.tsx
 #: src/components/routes/settings/api-keys.tsx
 msgid "Create API key"
-msgstr ""
+msgstr "Skapa API-nyckel"
 
 #. Context: date created
 #: src/components/alerts-history-columns.tsx
@@ -966,12 +966,12 @@ msgstr "Standard"
 
 #: src/components/routes/settings/general.tsx
 msgid "Default chart value"
-msgstr ""
+msgstr "Standardvärde för diagram"
 
 #: src/components/routes/settings/general.tsx
 #: src/components/routes/settings/general.tsx
 msgid "Default page"
-msgstr ""
+msgstr "Standardsida"
 
 #: src/components/routes/settings/general.tsx
 msgid "Default time period"
@@ -1005,12 +1005,12 @@ msgstr "Enhet"
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/network-sheet.tsx
 msgid "Discards Received"
-msgstr ""
+msgstr "Kasserade mottagna"
 
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/network-sheet.tsx
 msgid "Discards Sent"
-msgstr ""
+msgstr "Kasserade skickade"
 
 #. Context: Battery state
 #: src/lib/i18n.ts
@@ -1026,11 +1026,11 @@ msgstr "Disk"
 
 #: src/components/proxmox-table/proxmox-table-columns.tsx
 msgid "Disk I/O"
-msgstr ""
+msgstr "Disk-I/O"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Disk throughput of VMs and LXC containers"
-msgstr ""
+msgstr "Diskgenomströmning för virtuella maskiner och LXC-containrar"
 
 #: src/components/routes/settings/general.tsx
 msgid "Disk unit"
@@ -1098,7 +1098,7 @@ msgstr "Varaktighet"
 
 #: src/components/routes/settings/general.tsx
 msgid "Dynamic"
-msgstr ""
+msgstr "Dynamisk"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
@@ -1132,7 +1132,7 @@ msgstr "Tom"
 
 #: src/components/routes/settings/general.tsx
 msgid "Enable single node mode"
-msgstr ""
+msgstr "Aktivera enkelnodsläge"
 
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
@@ -1188,29 +1188,29 @@ msgstr "Fel"
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Errors & Discards"
-msgstr ""
+msgstr "Fel och kasserade paket"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Errors and discards per interface"
-msgstr ""
+msgstr "Fel och kasserade paket per gränssnitt"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Errors on received packets per second on each interface"
-msgstr ""
+msgstr "Fel på mottagna paket per sekund på varje gränssnitt"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Errors on sent packets per second on each interface"
-msgstr ""
+msgstr "Fel på skickade paket per sekund på varje gränssnitt"
 
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/network-sheet.tsx
 msgid "Errors Received"
-msgstr ""
+msgstr "Fel vid mottagning"
 
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/network-sheet.tsx
 msgid "Errors Sent"
-msgstr ""
+msgstr "Fel vid sändning"
 
 #. TCP connection state
 #: src/components/routes/system/charts/tcp-connections-chart.tsx
@@ -1219,7 +1219,7 @@ msgstr ""
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Every API key you have created will stop working immediately, and you will be signed out of other devices."
-msgstr ""
+msgstr "Alla API-nycklar du har skapat slutar fungera omedelbart och du loggas ut från andra enheter."
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "Example:"
@@ -1251,11 +1251,11 @@ msgstr "Utgången"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Expires {expires}"
-msgstr ""
+msgstr "Går ut {expires}"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Expires after"
-msgstr ""
+msgstr "Går ut efter"
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Expires after one hour or on hub restart."
@@ -1299,7 +1299,7 @@ msgstr "Det gick inte att ta bort monitorer."
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Failed to load guest details"
-msgstr ""
+msgstr "Det gick inte att läsa in gästinformation"
 
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1366,7 +1366,7 @@ msgstr "Fast programvara"
 #. placeholder {0}: durationUnit ? ( <DurationUnitLabel unit={durationUnit.unit} value={durationDisplayValue} /> ) : ( <Plural value={min} one="minute" other="minutes" /> )
 #: src/components/alerts/alerts-sheet.tsx
 msgid "For <0>{durationDisplayValue}</0> {0}"
-msgstr ""
+msgstr "Under <0>{durationDisplayValue}</0> {0}"
 
 #: src/components/alerts/alerts-sheet.tsx
 #~ msgid "For <0>{min}</0> {min, plural, one {minute} other {minutes}}"
@@ -1378,7 +1378,7 @@ msgstr "Glömt lösenordet?"
 
 #: src/components/footer-repo-link.tsx
 msgid "Fork of Beszel"
-msgstr ""
+msgstr "Fork av Beszel"
 
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
@@ -1462,7 +1462,7 @@ msgstr "Dölj token"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "High availability"
-msgstr ""
+msgstr "Hög tillgänglighet"
 
 #: src/components/add-system.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
@@ -1476,7 +1476,7 @@ msgstr "Värd / IP"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Hostname"
-msgstr ""
+msgstr "Värdnamn"
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "HTTP Method"
@@ -1550,15 +1550,15 @@ msgstr ""
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "IP Version"
-msgstr ""
+msgstr "IP-version"
 
 #: src/lib/utils.ts
 msgid "just now"
-msgstr ""
+msgstr "nyss"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Keep it until dismissed"
-msgstr ""
+msgstr "Behåll det tills jag avfärdar det"
 
 #: src/components/routes/settings/general.tsx
 msgid "Language"
@@ -1567,7 +1567,7 @@ msgstr "Språk"
 #. Column header for last updated timestamp
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Last Seen"
-msgstr ""
+msgstr "Senast sedd"
 
 #: src/components/systems-table/systems-table.tsx
 msgid "Layout"
@@ -1619,7 +1619,7 @@ msgstr "Laddar..."
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Lock"
-msgstr ""
+msgstr "Lås"
 
 #: src/components/navbar.tsx
 #: src/components/navbar.tsx
@@ -1715,7 +1715,7 @@ msgstr "Minnesanvändning"
 
 #: src/components/containers-table/container-charts.tsx
 msgid "Memory usage of container"
-msgstr ""
+msgstr "Minnesanvändning för container"
 
 #: src/components/routes/system/charts/memory-charts.tsx
 msgid "Memory usage of containers"
@@ -1723,7 +1723,7 @@ msgstr "Minnesanvändning för containrar"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Memory usage of VMs and LXC containers"
-msgstr ""
+msgstr "Minnesanvändning för virtuella maskiner och LXC-containrar"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
@@ -1778,7 +1778,7 @@ msgstr "Nätverk"
 
 #: src/components/containers-table/container-charts.tsx
 msgid "Network I/O"
-msgstr ""
+msgstr "Nätverks-I/O"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -1787,7 +1787,7 @@ msgstr "Nätverksmonitor"
 
 #: src/lib/alerts.ts
 msgid "Network Monitor Down"
-msgstr ""
+msgstr "Nätverksmonitor nere"
 
 #: src/lib/alerts.ts
 msgid "Network Monitor Loss"
@@ -1806,7 +1806,7 @@ msgstr "Nätverksmonitorer"
 
 #: src/components/containers-table/container-charts.tsx
 msgid "Network traffic of container"
-msgstr ""
+msgstr "Nätverkstrafik för container"
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Network traffic of containers"
@@ -1821,7 +1821,7 @@ msgstr "Nätverkstrafik för publika gränssnitt"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Network traffic of VMs and LXC containers"
-msgstr ""
+msgstr "Nätverkstrafik för virtuella maskiner och LXC-containrar"
 
 #. Context: Bytes or bits
 #: src/components/routes/settings/general.tsx
@@ -1830,7 +1830,7 @@ msgstr "Nätverksenhet"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Never"
-msgstr ""
+msgstr "Aldrig"
 
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1844,7 +1844,7 @@ msgstr "Det finns inga detaljerade data för denna pool."
 
 #: src/components/proxmox-table/proxmox-table.tsx
 msgid "No guests found."
-msgstr ""
+msgstr "Inga gäster hittades."
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "No logs found."
@@ -1887,7 +1887,7 @@ msgstr "Ingen"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Notes"
-msgstr ""
+msgstr "Anteckningar"
 
 #: src/components/command-palette.tsx
 #: src/components/routes/settings/layout.tsx
@@ -1901,7 +1901,7 @@ msgstr "Aviseringar kan innehålla utdrag från de senaste containerloggarna."
 
 #: src/components/routes/system/charts/tcp-connections-chart.tsx
 msgid "Number of TCP sockets by state"
-msgstr ""
+msgstr "Antal TCP-uttag per tillstånd"
 
 #: src/components/login/auth-form.tsx
 msgid "OAuth 2 / OIDC support"
@@ -1928,7 +1928,7 @@ msgstr "En eller flera monitorer överstiger {0}% förlust"
 #. placeholder {0}: alert.value
 #: src/components/active-alerts.tsx
 msgid "One or more monitors failed {0, plural, one {# check} other {# checks}} in a row"
-msgstr ""
+msgstr "En eller flera monitorer misslyckades med {0, plural, one {# kontroll} other {# kontroller}} i rad"
 
 #: src/lib/alerts.ts
 msgid "One or more services are in a failed state"
@@ -1955,11 +1955,11 @@ msgstr "Öppna menyn"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Optional"
-msgstr ""
+msgstr "Valfritt"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Optional. Defaults to any status code below 400."
-msgstr ""
+msgstr "Valfritt. Standard är valfri statuskod under 400."
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Optional. Defaults to the agent's system resolver."
@@ -1975,7 +1975,7 @@ msgstr ""
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "OS type"
-msgstr ""
+msgstr "Typ av operativsystem"
 
 #. Package version
 #: src/components/routes/system/cpu-sheet.tsx
@@ -1985,7 +1985,7 @@ msgstr "Annat"
 
 #: src/components/containers-table/containers-table.tsx
 msgid "Overview"
-msgstr ""
+msgstr "Översikt"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "Overwrite existing alerts"
@@ -1998,7 +1998,7 @@ msgstr "Paket"
 
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Package details will be refreshed when the system is back online."
-msgstr ""
+msgstr "Paketinformationen uppdateras när systemet är online igen."
 
 #: src/components/routes/system/package-updates-table.tsx
 #: src/lib/alerts.ts
@@ -2007,11 +2007,11 @@ msgstr "Paketuppdateringar"
 
 #: src/lib/alerts.ts
 msgid "Package updates are available"
-msgstr ""
+msgstr "Paketuppdateringar finns tillgängliga"
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Packet errors and discards per second on public interfaces"
-msgstr ""
+msgstr "Paketfel och kasserade paket per sekund på publika gränssnitt"
 
 #: src/components/routes/system/charts/monitors-charts.tsx
 msgid "Packet loss (%)"
@@ -2019,31 +2019,31 @@ msgstr "Paketförlust (%)"
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Packets"
-msgstr ""
+msgstr "Paket"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Packets per interface"
-msgstr ""
+msgstr "Paket per gränssnitt"
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Packets per second on public interfaces"
-msgstr ""
+msgstr "Paket per sekund på publika gränssnitt"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Packets Received"
-msgstr ""
+msgstr "Paket mottagna"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Packets received per second on each interface"
-msgstr ""
+msgstr "Mottagna paket per sekund på varje gränssnitt"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Packets Sent"
-msgstr ""
+msgstr "Paket skickade"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Packets sent per second on each interface"
-msgstr ""
+msgstr "Skickade paket per sekund på varje gränssnitt"
 
 #: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
@@ -2061,7 +2061,7 @@ msgstr "Sida {0} av {1}"
 
 #: src/components/routes/settings/general.tsx
 msgid "Page that opens when you log in or visit the dashboard root."
-msgstr ""
+msgstr "Sidan som öppnas när du loggar in eller besöker instrumentpanelens rot."
 
 #: src/components/command-palette.tsx
 msgid "Pages / Settings"
@@ -2123,7 +2123,7 @@ msgstr "Genomsnittlig användning per kärna"
 
 #: src/components/routes/system/cpu-sheet.tsx
 msgid "Per-core frequency"
-msgstr ""
+msgstr "Frekvens per kärna"
 
 #: src/components/routes/system/charts/disk-charts.tsx
 msgid "Percent of time the disk is busy with I/O"
@@ -2144,12 +2144,12 @@ msgstr "Beständighet"
 #. Held back by a phased update rollout
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Phased"
-msgstr ""
+msgstr "Stegvis"
 
 #. Held back by a phased update rollout
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Phased: {phasedCount}"
-msgstr ""
+msgstr "Stegvis: {phasedCount}"
 
 #: src/components/routes/system/raw-capacity-label.tsx
 msgid "Physical device space. True usable capacity is unknown. Pool disk usage alerts are disabled."
@@ -2226,7 +2226,7 @@ msgstr "Föredraget språk"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Pressure"
-msgstr ""
+msgstr "Tryck"
 
 #: src/components/routes/system/charts/processes-chart.tsx
 #~ msgid "Process counts by state"
@@ -2249,11 +2249,11 @@ msgstr "Protokoll"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Proxmox CPU Usage"
-msgstr ""
+msgstr "Proxmox CPU-användning"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Proxmox Disk I/O"
-msgstr ""
+msgstr "Proxmox disk-I/O"
 
 #: src/components/command-palette.tsx
 #: src/components/navbar.tsx
@@ -2262,15 +2262,15 @@ msgstr ""
 #: src/components/proxmox-table/proxmox-table.tsx
 #: src/components/routes/proxmox.tsx
 msgid "Proxmox Guests"
-msgstr ""
+msgstr "Proxmox-gäster"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Proxmox Memory Usage"
-msgstr ""
+msgstr "Proxmox minnesanvändning"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Proxmox Network I/O"
-msgstr ""
+msgstr "Proxmox nätverks-I/O"
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Public key"
@@ -2305,7 +2305,7 @@ msgstr "Rå användning av lagringspool {displayName}"
 #. Disk read
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "read"
-msgstr ""
+msgstr "läsning"
 
 #. Disk read
 #. Disk read
@@ -2324,17 +2324,17 @@ msgstr "Läsfel"
 
 #: src/lib/alerts.ts
 msgid "Reboot"
-msgstr ""
+msgstr "Omstart"
 
 #: src/components/routes/system/info-bar.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Reboot required"
-msgstr ""
+msgstr "Omstart krävs"
 
 #: src/lib/alerts.ts
 msgid "Reboot Required"
-msgstr ""
+msgstr "Omstart krävs"
 
 #: src/components/containers-table/container-charts.tsx
 #: src/components/routes/system/charts/network-charts.tsx
@@ -2344,11 +2344,11 @@ msgstr "Mottaget"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Received packets discarded per second on each interface"
-msgstr ""
+msgstr "Kasserade mottagna paket per sekund på varje gränssnitt"
 
 #: src/components/routes/settings/general.tsx
 msgid "Redirect to the system dashboard automatically when only one system is configured."
-msgstr ""
+msgstr "Omdirigera automatiskt till systemets instrumentpanel när bara ett system är konfigurerat."
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/logs-display.tsx
@@ -2391,15 +2391,15 @@ msgstr "Löst"
 
 #: src/components/active-alerts.tsx
 msgid "Resolved {resolved} after {duration}"
-msgstr ""
+msgstr "Åtgärdat {resolved} efter {duration}"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Resolved alerts"
-msgstr ""
+msgstr "Åtgärdade larm"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Resolved alerts stay in Active Alerts, marked as resolved, until you dismiss them."
-msgstr ""
+msgstr "Åtgärdade larm finns kvar bland aktiva larm, markerade som åtgärdade, tills du avfärdar dem."
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
@@ -2434,23 +2434,23 @@ msgstr ""
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Revoke"
-msgstr ""
+msgstr "Återkalla"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Revoke all API keys"
-msgstr ""
+msgstr "Återkalla alla API-nycklar"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Revoke all API keys?"
-msgstr ""
+msgstr "Återkalla alla API-nycklar?"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Revoke API keys"
-msgstr ""
+msgstr "Återkalla API-nycklar"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Revoking invalidates all of your API keys and signs you out of other devices. Changing your password has the same effect."
-msgstr ""
+msgstr "Återkallning gör alla dina API-nycklar ogiltiga och loggar ut dig från andra enheter. Att byta lösenord har samma effekt."
 
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/disk-charts.tsx
@@ -2469,7 +2469,7 @@ msgstr "Rader per sida"
 
 #: src/components/proxmox-table/proxmox-table-columns.tsx
 msgid "Running"
-msgstr ""
+msgstr "Körs"
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Runtime Metrics"
@@ -2593,7 +2593,7 @@ msgstr "Skicka test-heartbeat"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Send the key in the <0>Authorization</0> header of each request:"
-msgstr ""
+msgstr "Skicka nyckeln i <0>Authorization</0>-headern i varje begäran:"
 
 #: src/components/containers-table/container-charts.tsx
 #: src/components/routes/system/charts/network-charts.tsx
@@ -2603,7 +2603,7 @@ msgstr "Skickat"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Sent packets discarded per second on each interface"
-msgstr ""
+msgstr "Kasserade skickade paket per sekund på varje gränssnitt"
 
 #: src/components/routes/system/smart-table.tsx
 msgid "Serial Number"
@@ -2654,7 +2654,7 @@ msgstr "Signalstyrka för anslutna Wi-Fi-gränssnitt"
 
 #: src/components/routes/settings/general.tsx
 msgid "Single node mode"
-msgstr ""
+msgstr "Enkelnodsläge"
 
 #: src/components/routes/system/charts/processes-chart.tsx
 #~ msgid "Sleeping"
@@ -2694,7 +2694,7 @@ msgstr "Status"
 
 #: src/components/proxmox-table/proxmox-table-columns.tsx
 msgid "Stopped"
-msgstr ""
+msgstr "Stoppad"
 
 #: src/components/systemd-table/systemd-table-columns.tsx
 msgid "Sub State"
@@ -2702,11 +2702,11 @@ msgstr "Deltillstånd"
 
 #: src/components/footer-repo-link.tsx
 msgid "Support"
-msgstr ""
+msgstr "Stöd"
 
 #: src/components/proxmox-table/proxmox-table-columns.tsx
 msgid "Suspended"
-msgstr ""
+msgstr "Pausad"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/systems-table/systems-table-columns.tsx
@@ -2787,7 +2787,7 @@ msgstr "Flikar"
 #: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/proxmox-table/proxmox-table-columns.tsx
 msgid "Tags"
-msgstr ""
+msgstr "Taggar"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
@@ -2816,12 +2816,12 @@ msgstr "Uppgifter"
 
 #: src/components/routes/system/charts/tcp-connections-chart.tsx
 msgid "TCP Connections"
-msgstr ""
+msgstr "TCP-anslutningar"
 
 #: src/components/routes/system/charts/tcp-connections-chart.tsx
 #: src/components/routes/system/charts/tcp-connections-chart.tsx
 msgid "TCP connections of public interfaces"
-msgstr ""
+msgstr "TCP-anslutningar för publika gränssnitt"
 
 #. Temperature label in systems table
 #: src/components/routes/system/smart-table.tsx
@@ -2860,7 +2860,7 @@ msgstr "Den övergripande statusen är <0>ok</0> när alla system är uppe, <1>v
 
 #: src/lib/alerts.ts
 msgid "The system needs a reboot"
-msgstr ""
+msgstr "Systemet behöver startas om"
 
 #: src/components/login/forgot-pass-form.tsx
 msgid "Then log into the backend and reset your user account password in the users table."
@@ -2998,7 +2998,7 @@ msgstr "Utlöses när batteriladdningen sjunker under ett tröskelvärde"
 
 #: src/lib/alerts.ts
 msgid "Triggers when checks fail several times in a row"
-msgstr ""
+msgstr "Utlöses när kontroller misslyckas flera gånger i rad"
 
 #: src/lib/alerts.ts
 msgid "Triggers when combined up/down exceeds a threshold"
@@ -3030,7 +3030,7 @@ msgstr "Utlöses när förlusten under en timme överstiger ett tröskelvärde"
 
 #: src/lib/alerts.ts
 msgid "Triggers when package updates remain available"
-msgstr ""
+msgstr "Utlöses när paketuppdateringar fortfarande är tillgängliga"
 
 #: src/lib/alerts.ts
 msgid "Triggers when status switches between up and down"
@@ -3038,11 +3038,11 @@ msgstr "Utlöses när status växlar mellan upp och ner"
 
 #: src/lib/alerts.ts
 msgid "Triggers when the system needs a reboot to finish applying updates"
-msgstr ""
+msgstr "Utlöses när systemet behöver startas om för att slutföra uppdateringar"
 
 #: src/lib/alerts.ts
 msgid "Triggers when the system restarts unexpectedly"
-msgstr ""
+msgstr "Utlöses när systemet startar om oväntat"
 
 #: src/lib/alerts.ts
 msgid "Triggers when usage of any disk exceeds a threshold"
@@ -3058,7 +3058,7 @@ msgstr "Typ"
 
 #: src/components/proxmox-table/proxmox-table.tsx
 msgid "Unable to get Proxmox guests from {names}. Check the agent logs for details."
-msgstr ""
+msgstr "Det gick inte att hämta Proxmox-gäster från {names}. Kontrollera agentloggarna för mer information."
 
 #: src/lib/alerts.ts
 msgid "Unhealthy"
@@ -3189,7 +3189,7 @@ msgstr "Värde"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "vCPUs"
-msgstr ""
+msgstr "vCPU:er"
 
 #: src/components/login/auth-form.tsx
 msgid "Vial supports OpenID Connect and many OAuth2 authentication providers."
@@ -3256,7 +3256,7 @@ msgstr "Webhook / Push-aviseringar"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "When an alert resolves"
-msgstr ""
+msgstr "När ett larm åtgärdas"
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "When enabled, this token allows agents to self-register without prior system creation."
@@ -3279,7 +3279,7 @@ msgstr "Wi-Fi-signal"
 #. Disk write
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "write"
-msgstr ""
+msgstr "skrivning"
 
 #. Disk write
 #. Disk write

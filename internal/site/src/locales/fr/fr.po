@@ -68,7 +68,7 @@ msgstr "{count, plural, one {{countString} minute} other {{countString} minutes}
 
 #: src/components/ui/data-table-selection.tsx
 msgid "{count} selected"
-msgstr ""
+msgstr "{count} sélectionné(s)"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "{daysLeft, plural, one {# day} other {# days}}"
@@ -76,19 +76,19 @@ msgstr "{daysLeft, plural, one {# jour} other {# jours}}"
 
 #: src/lib/utils.ts
 msgid "{diffDays, plural, one {{diffDays} day ago} other {{diffDays} days ago}}"
-msgstr ""
+msgstr "{diffDays, plural, one {il y a {diffDays} jour} other {il y a {diffDays} jours}}"
 
 #: src/lib/utils.ts
 msgid "{diffHours, plural, one {{diffHours} hour ago} other {{diffHours} hours ago}}"
-msgstr ""
+msgstr "{diffHours, plural, one {il y a {diffHours} heure} other {il y a {diffHours} heures}}"
 
 #: src/lib/utils.ts
 msgid "{diffMinutes, plural, one {{diffMinutes} minute ago} other {{diffMinutes} minutes ago}}"
-msgstr ""
+msgstr "{diffMinutes, plural, one {il y a {diffMinutes} minute} other {il y a {diffMinutes} minutes}}"
 
 #: src/lib/utils.ts
 msgid "{diffSeconds, plural, one {{diffSeconds} second ago} other {{diffSeconds} seconds ago}}"
-msgstr ""
+msgstr "{diffSeconds, plural, one {il y a {diffSeconds} seconde} other {il y a {diffSeconds} secondes}}"
 
 #: src/components/routes/system/charts/disk-charts.tsx
 msgid "{diskName} I/O"
@@ -96,7 +96,7 @@ msgstr "E/S {diskName}"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "{min, plural, one {minute} other {minutes}}"
-msgstr ""
+msgstr "{min, plural, one {minute} other {minutes}}"
 
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "{numFailed, plural, one {# failed service} other {# failed services}}"
@@ -104,12 +104,12 @@ msgstr "{numFailed, plural, one {# service en échec} other {# services en éche
 
 #: src/components/active-alerts.tsx
 msgid "{resolvedCount, plural, one {# resolved alert is kept until dismissed} other {# resolved alerts are kept until dismissed}}"
-msgstr ""
+msgstr "{resolvedCount, plural, one {# alerte résolue est conservée jusqu'à son rejet} other {# alertes résolues sont conservées jusqu'à leur rejet}}"
 
 #: src/components/active-alerts.tsx
 #: src/components/active-alerts.tsx
 msgid "{resolvedCount, plural, one {# resolved alert} other {# resolved alerts}}"
-msgstr ""
+msgstr "{resolvedCount, plural, one {# alerte résolue} other {# alertes résolues}}"
 
 #: src/components/active-alerts.tsx
 msgid "{systemCount, plural, one {Across # system} other {Across # systems}}"
@@ -135,19 +135,19 @@ msgstr "{value, plural, one {# jour} other {# jours}}"
 
 #: src/components/alerts-history-columns.tsx
 msgid "{value, plural, one {# failed check} other {# failed checks}}"
-msgstr ""
+msgstr "{value, plural, one {# vérification échouée} other {# vérifications échouées}}"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "{value, plural, one {day} other {days}}"
-msgstr ""
+msgstr "{value, plural, one {jour} other {jours}}"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "{value, plural, one {hour} other {hours}}"
-msgstr ""
+msgstr "{value, plural, one {heure} other {heures}}"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "{value, plural, one {minute} other {minutes}}"
-msgstr ""
+msgstr "{value, plural, one {minute} other {minutes}}"
 
 #. CPU chart Y-axis scale option
 #: src/components/routes/settings/general.tsx
@@ -173,7 +173,7 @@ msgstr "1 min"
 
 #: src/lib/utils.ts
 msgid "1 year"
-msgstr ""
+msgstr "1 an"
 
 #: src/lib/utils.ts
 #~ msgid "12 hours"
@@ -186,7 +186,7 @@ msgstr "15 min"
 
 #: src/lib/utils.ts
 msgid "2 years"
-msgstr ""
+msgstr "2 ans"
 
 #: src/lib/utils.ts
 #~ msgid "24 hours"
@@ -203,19 +203,19 @@ msgstr "5 min"
 
 #: src/lib/utils.ts
 msgid "5 years"
-msgstr ""
+msgstr "5 ans"
 
 #: src/lib/utils.ts
 msgid "6 months"
-msgstr ""
+msgstr "6 mois"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "A monitor with this name already exists on this system."
-msgstr ""
+msgstr "Un moniteur portant ce nom existe déjà sur ce système."
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Accepted status codes"
-msgstr ""
+msgstr "Codes de statut acceptés"
 
 #. Table column
 #: src/components/routes/settings/quiet-hours.tsx
@@ -285,7 +285,7 @@ msgstr "Après"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "After <0>{value, plural, one {# failed check} other {# failed checks}}</0> in a row"
-msgstr ""
+msgstr "Après <0>{value, plural, one {# vérification échouée} other {# vérifications échouées}}</0> consécutive(s)"
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "After setting the environment variables, restart your Vial hub for changes to take effect."
@@ -309,7 +309,7 @@ msgstr "Alertes"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Alerts disappear from Active Alerts as soon as they resolve."
-msgstr ""
+msgstr "Les alertes disparaissent des alertes actives dès qu'elles sont résolues."
 
 #: src/components/command-palette.tsx
 #: src/components/containers-table/containers-table.tsx
@@ -334,20 +334,20 @@ msgstr "Tous les systèmes"
 
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "AP · client avg"
-msgstr ""
+msgstr "AP · moy. clients"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "API key"
-msgstr ""
+msgstr "Clé API"
 
 #: src/components/routes/settings/api-keys.tsx
 #: src/components/routes/settings/layout.tsx
 msgid "API Keys"
-msgstr ""
+msgstr "Clés API"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "API keys let scripts and integrations use the Vial API as your user. A key has the same access as your account and works until it expires or is revoked."
-msgstr ""
+msgstr "Les clés API permettent aux scripts et aux intégrations d'utiliser l'API Vial en tant que votre utilisateur. Une clé a le même accès que votre compte et reste valable jusqu'à son expiration ou sa révocation."
 
 #: src/components/system-actions-button.tsx
 msgid "Are you sure you want to delete {name}?"
@@ -384,7 +384,7 @@ msgstr "Moyenne"
 
 #: src/components/containers-table/container-charts.tsx
 msgid "Average CPU utilization"
-msgstr ""
+msgstr "Utilisation moyenne du processeur"
 
 #: src/components/routes/system/charts/cpu-charts.tsx
 msgid "Average CPU utilization of containers"
@@ -444,7 +444,7 @@ msgstr "Sauvegardes"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Balloon minimum"
-msgstr ""
+msgstr "Minimum du ballooning"
 
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/lib/alerts.ts
@@ -515,7 +515,7 @@ msgstr "Ajout groupé de {foo}"
 #: src/components/routes/settings/general.tsx
 #: src/components/routes/settings/general.tsx
 msgid "Bytes (KiB/s, MiB/s, GiB/s)"
-msgstr ""
+msgstr "Octets (Kio/s, Mio/s, Gio/s)"
 
 #: src/components/routes/system/charts/memory-charts.tsx
 msgid "Cache / Buffers"
@@ -628,11 +628,11 @@ msgstr "Vérifié {0}"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Checks that an A record exists."
-msgstr ""
+msgstr "Vérifie qu'un enregistrement A existe."
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Checks that an AAAA record exists."
-msgstr ""
+msgstr "Vérifie qu'un enregistrement AAAA existe."
 
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "Checksum errors"
@@ -640,7 +640,7 @@ msgstr "Erreurs de somme de contrôle"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Choose what happens in Active Alerts when a system comes back online or a value returns below its threshold. Resolved notifications are sent either way."
-msgstr ""
+msgstr "Choisissez ce qui se passe dans les alertes actives lorsqu'un système revient en ligne ou qu'une valeur repasse sous son seuil. Les notifications de résolution sont envoyées dans tous les cas."
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
@@ -661,7 +661,7 @@ msgstr "Tout effacer"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Clear it automatically"
-msgstr ""
+msgstr "La supprimer automatiquement"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Clear matches"
@@ -685,7 +685,7 @@ msgstr "Cliquez sur un système pour voir plus d'informations."
 
 #: src/components/proxmox-table/proxmox-table.tsx
 msgid "Click on a VM or container to view more information."
-msgstr ""
+msgstr "Cliquez sur une VM ou un conteneur pour afficher plus d'informations."
 
 #: src/components/ui/input-copy.tsx
 msgid "Click to copy"
@@ -712,11 +712,11 @@ msgstr "Comparer avec d'autres cibles"
 #: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Configuration"
-msgstr ""
+msgstr "Configuration"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Configuration unavailable"
-msgstr ""
+msgstr "Configuration indisponible"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Configure how you receive alert notifications."
@@ -818,7 +818,7 @@ msgstr "Copiez le contenu du<0>docker-compose.yml</0> pour l'agent ci-dessous, o
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Copy this key now. It won't be shown again."
-msgstr ""
+msgstr "Copiez cette clé maintenant. Elle ne sera plus affichée."
 
 #: src/components/token-value.tsx
 #: src/components/token-value.tsx
@@ -837,7 +837,7 @@ msgstr "Cœur"
 #. Systems table column showing CPU cores / threads
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Cores"
-msgstr ""
+msgstr "Cœurs"
 
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/proxmox-table/proxmox-table-columns.tsx
@@ -852,7 +852,7 @@ msgstr "Cœurs CPU"
 
 #: src/components/routes/system/cpu-sheet.tsx
 msgid "CPU Frequency"
-msgstr ""
+msgstr "Fréquence du processeur"
 
 #: src/lib/alerts.ts
 msgid "CPU I/O Wait"
@@ -885,11 +885,11 @@ msgstr "Utilisation du CPU"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "CPU utilization of VMs and LXC containers"
-msgstr ""
+msgstr "Utilisation du processeur des VM et des conteneurs LXC"
 
 #: src/components/routes/settings/general.tsx
 msgid "CPU Y-axis scale"
-msgstr ""
+msgstr "Échelle de l'axe Y du processeur"
 
 #: src/components/routes/settings/quiet-hours.tsx
 msgid "Create"
@@ -902,7 +902,7 @@ msgstr "Créer un compte"
 #: src/components/routes/settings/api-keys.tsx
 #: src/components/routes/settings/api-keys.tsx
 msgid "Create API key"
-msgstr ""
+msgstr "Créer une clé API"
 
 #. Context: date created
 #: src/components/alerts-history-columns.tsx
@@ -966,12 +966,12 @@ msgstr "Par défaut"
 
 #: src/components/routes/settings/general.tsx
 msgid "Default chart value"
-msgstr ""
+msgstr "Valeur par défaut du graphique"
 
 #: src/components/routes/settings/general.tsx
 #: src/components/routes/settings/general.tsx
 msgid "Default page"
-msgstr ""
+msgstr "Page par défaut"
 
 #: src/components/routes/settings/general.tsx
 msgid "Default time period"
@@ -1005,12 +1005,12 @@ msgstr "Appareil"
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/network-sheet.tsx
 msgid "Discards Received"
-msgstr ""
+msgstr "Rejets en réception"
 
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/network-sheet.tsx
 msgid "Discards Sent"
-msgstr ""
+msgstr "Rejets en émission"
 
 #. Context: Battery state
 #: src/lib/i18n.ts
@@ -1026,11 +1026,11 @@ msgstr "Disque"
 
 #: src/components/proxmox-table/proxmox-table-columns.tsx
 msgid "Disk I/O"
-msgstr ""
+msgstr "E/S disque"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Disk throughput of VMs and LXC containers"
-msgstr ""
+msgstr "Débit disque des VM et des conteneurs LXC"
 
 #: src/components/routes/settings/general.tsx
 msgid "Disk unit"
@@ -1098,7 +1098,7 @@ msgstr "Durée"
 
 #: src/components/routes/settings/general.tsx
 msgid "Dynamic"
-msgstr ""
+msgstr "Dynamique"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
@@ -1132,7 +1132,7 @@ msgstr "Vide"
 
 #: src/components/routes/settings/general.tsx
 msgid "Enable single node mode"
-msgstr ""
+msgstr "Activer le mode nœud unique"
 
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
@@ -1188,29 +1188,29 @@ msgstr "Erreur"
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Errors & Discards"
-msgstr ""
+msgstr "Erreurs et rejets"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Errors and discards per interface"
-msgstr ""
+msgstr "Erreurs et rejets par interface"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Errors on received packets per second on each interface"
-msgstr ""
+msgstr "Erreurs sur les paquets reçus par seconde sur chaque interface"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Errors on sent packets per second on each interface"
-msgstr ""
+msgstr "Erreurs sur les paquets envoyés par seconde sur chaque interface"
 
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/network-sheet.tsx
 msgid "Errors Received"
-msgstr ""
+msgstr "Erreurs en réception"
 
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/network-sheet.tsx
 msgid "Errors Sent"
-msgstr ""
+msgstr "Erreurs en émission"
 
 #. TCP connection state
 #: src/components/routes/system/charts/tcp-connections-chart.tsx
@@ -1219,7 +1219,7 @@ msgstr ""
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Every API key you have created will stop working immediately, and you will be signed out of other devices."
-msgstr ""
+msgstr "Toutes les clés API que vous avez créées cesseront immédiatement de fonctionner, et vous serez déconnecté de vos autres appareils."
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "Example:"
@@ -1251,11 +1251,11 @@ msgstr "Expiré"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Expires {expires}"
-msgstr ""
+msgstr "Expire {expires}"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Expires after"
-msgstr ""
+msgstr "Expire après"
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Expires after one hour or on hub restart."
@@ -1299,7 +1299,7 @@ msgstr "Échec de la suppression des moniteurs."
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Failed to load guest details"
-msgstr ""
+msgstr "Impossible de charger les détails de l'invité"
 
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1366,7 +1366,7 @@ msgstr "Micrologiciel"
 #. placeholder {0}: durationUnit ? ( <DurationUnitLabel unit={durationUnit.unit} value={durationDisplayValue} /> ) : ( <Plural value={min} one="minute" other="minutes" /> )
 #: src/components/alerts/alerts-sheet.tsx
 msgid "For <0>{durationDisplayValue}</0> {0}"
-msgstr ""
+msgstr "Pendant <0>{durationDisplayValue}</0> {0}"
 
 #: src/components/alerts/alerts-sheet.tsx
 #~ msgid "For <0>{min}</0> {min, plural, one {minute} other {minutes}}"
@@ -1378,7 +1378,7 @@ msgstr "Mot de passe oublié ?"
 
 #: src/components/footer-repo-link.tsx
 msgid "Fork of Beszel"
-msgstr ""
+msgstr "Fork de Beszel"
 
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
@@ -1462,7 +1462,7 @@ msgstr "Masquer le jeton"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "High availability"
-msgstr ""
+msgstr "Haute disponibilité"
 
 #: src/components/add-system.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
@@ -1476,7 +1476,7 @@ msgstr "Hôte / IP"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Hostname"
-msgstr ""
+msgstr "Nom d'hôte"
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "HTTP Method"
@@ -1550,15 +1550,15 @@ msgstr ""
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "IP Version"
-msgstr ""
+msgstr "Version IP"
 
 #: src/lib/utils.ts
 msgid "just now"
-msgstr ""
+msgstr "à l'instant"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Keep it until dismissed"
-msgstr ""
+msgstr "La conserver jusqu'à son rejet"
 
 #: src/components/routes/settings/general.tsx
 msgid "Language"
@@ -1567,7 +1567,7 @@ msgstr "Langue"
 #. Column header for last updated timestamp
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Last Seen"
-msgstr ""
+msgstr "Dernière activité"
 
 #: src/components/systems-table/systems-table.tsx
 msgid "Layout"
@@ -1619,7 +1619,7 @@ msgstr "Chargement..."
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Lock"
-msgstr ""
+msgstr "Verrou"
 
 #: src/components/navbar.tsx
 #: src/components/navbar.tsx
@@ -1715,7 +1715,7 @@ msgstr "Utilisation de la mémoire"
 
 #: src/components/containers-table/container-charts.tsx
 msgid "Memory usage of container"
-msgstr ""
+msgstr "Utilisation mémoire du conteneur"
 
 #: src/components/routes/system/charts/memory-charts.tsx
 msgid "Memory usage of containers"
@@ -1723,7 +1723,7 @@ msgstr "Utilisation de la mémoire des conteneurs"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Memory usage of VMs and LXC containers"
-msgstr ""
+msgstr "Utilisation mémoire des VM et des conteneurs LXC"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
@@ -1778,7 +1778,7 @@ msgstr "Réseau"
 
 #: src/components/containers-table/container-charts.tsx
 msgid "Network I/O"
-msgstr ""
+msgstr "E/S réseau"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -1787,7 +1787,7 @@ msgstr "Moniteur réseau"
 
 #: src/lib/alerts.ts
 msgid "Network Monitor Down"
-msgstr ""
+msgstr "Moniteur réseau hors service"
 
 #: src/lib/alerts.ts
 msgid "Network Monitor Loss"
@@ -1806,7 +1806,7 @@ msgstr "Moniteurs réseau"
 
 #: src/components/containers-table/container-charts.tsx
 msgid "Network traffic of container"
-msgstr ""
+msgstr "Trafic réseau du conteneur"
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Network traffic of containers"
@@ -1821,7 +1821,7 @@ msgstr "Trafic réseau des interfaces publiques"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Network traffic of VMs and LXC containers"
-msgstr ""
+msgstr "Trafic réseau des VM et des conteneurs LXC"
 
 #. Context: Bytes or bits
 #: src/components/routes/settings/general.tsx
@@ -1830,7 +1830,7 @@ msgstr "Unité réseau"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Never"
-msgstr ""
+msgstr "Jamais"
 
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1844,7 +1844,7 @@ msgstr "Aucune donnée détaillée disponible pour ce pool."
 
 #: src/components/proxmox-table/proxmox-table.tsx
 msgid "No guests found."
-msgstr ""
+msgstr "Aucun invité trouvé."
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "No logs found."
@@ -1887,7 +1887,7 @@ msgstr "Aucun"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Notes"
-msgstr ""
+msgstr "Notes"
 
 #: src/components/command-palette.tsx
 #: src/components/routes/settings/layout.tsx
@@ -1901,7 +1901,7 @@ msgstr "Les notifications peuvent inclure des extraits récents des journaux des
 
 #: src/components/routes/system/charts/tcp-connections-chart.tsx
 msgid "Number of TCP sockets by state"
-msgstr ""
+msgstr "Nombre de sockets TCP par état"
 
 #: src/components/login/auth-form.tsx
 msgid "OAuth 2 / OIDC support"
@@ -1928,7 +1928,7 @@ msgstr "Un ou plusieurs moniteurs dépassent une perte de {0} %"
 #. placeholder {0}: alert.value
 #: src/components/active-alerts.tsx
 msgid "One or more monitors failed {0, plural, one {# check} other {# checks}} in a row"
-msgstr ""
+msgstr "Un ou plusieurs moniteurs ont échoué {0, plural, one {# vérification} other {# vérifications}} de suite"
 
 #: src/lib/alerts.ts
 msgid "One or more services are in a failed state"
@@ -1955,11 +1955,11 @@ msgstr "Ouvrir le menu"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Optional"
-msgstr ""
+msgstr "Facultatif"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Optional. Defaults to any status code below 400."
-msgstr ""
+msgstr "Facultatif. Par défaut, tout code de statut inférieur à 400."
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Optional. Defaults to the agent's system resolver."
@@ -1975,7 +1975,7 @@ msgstr ""
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "OS type"
-msgstr ""
+msgstr "Type de système d'exploitation"
 
 #. Package version
 #: src/components/routes/system/cpu-sheet.tsx
@@ -1985,7 +1985,7 @@ msgstr "Autre"
 
 #: src/components/containers-table/containers-table.tsx
 msgid "Overview"
-msgstr ""
+msgstr "Vue d'ensemble"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "Overwrite existing alerts"
@@ -1998,7 +1998,7 @@ msgstr "Paquet"
 
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Package details will be refreshed when the system is back online."
-msgstr ""
+msgstr "Les détails des paquets seront actualisés lorsque le système sera de nouveau en ligne."
 
 #: src/components/routes/system/package-updates-table.tsx
 #: src/lib/alerts.ts
@@ -2007,11 +2007,11 @@ msgstr "Mises à jour de paquets"
 
 #: src/lib/alerts.ts
 msgid "Package updates are available"
-msgstr ""
+msgstr "Des mises à jour de paquets sont disponibles"
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Packet errors and discards per second on public interfaces"
-msgstr ""
+msgstr "Erreurs et rejets de paquets par seconde sur les interfaces publiques"
 
 #: src/components/routes/system/charts/monitors-charts.tsx
 msgid "Packet loss (%)"
@@ -2019,31 +2019,31 @@ msgstr "Perte de paquets (%)"
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Packets"
-msgstr ""
+msgstr "Paquets"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Packets per interface"
-msgstr ""
+msgstr "Paquets par interface"
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Packets per second on public interfaces"
-msgstr ""
+msgstr "Paquets par seconde sur les interfaces publiques"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Packets Received"
-msgstr ""
+msgstr "Paquets reçus"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Packets received per second on each interface"
-msgstr ""
+msgstr "Paquets reçus par seconde sur chaque interface"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Packets Sent"
-msgstr ""
+msgstr "Paquets envoyés"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Packets sent per second on each interface"
-msgstr ""
+msgstr "Paquets envoyés par seconde sur chaque interface"
 
 #: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
@@ -2061,7 +2061,7 @@ msgstr "Page {0} sur {1}"
 
 #: src/components/routes/settings/general.tsx
 msgid "Page that opens when you log in or visit the dashboard root."
-msgstr ""
+msgstr "Page qui s'ouvre lorsque vous vous connectez ou visitez la racine du tableau de bord."
 
 #: src/components/command-palette.tsx
 msgid "Pages / Settings"
@@ -2123,7 +2123,7 @@ msgstr "Utilisation moyenne par cœur"
 
 #: src/components/routes/system/cpu-sheet.tsx
 msgid "Per-core frequency"
-msgstr ""
+msgstr "Fréquence par cœur"
 
 #: src/components/routes/system/charts/disk-charts.tsx
 msgid "Percent of time the disk is busy with I/O"
@@ -2144,12 +2144,12 @@ msgstr "Persistance"
 #. Held back by a phased update rollout
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Phased"
-msgstr ""
+msgstr "Progressive"
 
 #. Held back by a phased update rollout
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Phased: {phasedCount}"
-msgstr ""
+msgstr "Progressives : {phasedCount}"
 
 #: src/components/routes/system/raw-capacity-label.tsx
 msgid "Physical device space. True usable capacity is unknown. Pool disk usage alerts are disabled."
@@ -2226,7 +2226,7 @@ msgstr "Langue préférée"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Pressure"
-msgstr ""
+msgstr "Pression"
 
 #: src/components/routes/system/charts/processes-chart.tsx
 #~ msgid "Process counts by state"
@@ -2249,11 +2249,11 @@ msgstr "Protocole"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Proxmox CPU Usage"
-msgstr ""
+msgstr "Utilisation CPU Proxmox"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Proxmox Disk I/O"
-msgstr ""
+msgstr "E/S disque Proxmox"
 
 #: src/components/command-palette.tsx
 #: src/components/navbar.tsx
@@ -2262,15 +2262,15 @@ msgstr ""
 #: src/components/proxmox-table/proxmox-table.tsx
 #: src/components/routes/proxmox.tsx
 msgid "Proxmox Guests"
-msgstr ""
+msgstr "Invités Proxmox"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Proxmox Memory Usage"
-msgstr ""
+msgstr "Utilisation mémoire Proxmox"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Proxmox Network I/O"
-msgstr ""
+msgstr "E/S réseau Proxmox"
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Public key"
@@ -2305,7 +2305,7 @@ msgstr "Utilisation brute du pool de stockage {displayName}"
 #. Disk read
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "read"
-msgstr ""
+msgstr "lecture"
 
 #. Disk read
 #. Disk read
@@ -2324,17 +2324,17 @@ msgstr "Erreurs de lecture"
 
 #: src/lib/alerts.ts
 msgid "Reboot"
-msgstr ""
+msgstr "Redémarrage"
 
 #: src/components/routes/system/info-bar.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Reboot required"
-msgstr ""
+msgstr "Redémarrage requis"
 
 #: src/lib/alerts.ts
 msgid "Reboot Required"
-msgstr ""
+msgstr "Redémarrage requis"
 
 #: src/components/containers-table/container-charts.tsx
 #: src/components/routes/system/charts/network-charts.tsx
@@ -2344,11 +2344,11 @@ msgstr "Reçu"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Received packets discarded per second on each interface"
-msgstr ""
+msgstr "Paquets reçus rejetés par seconde sur chaque interface"
 
 #: src/components/routes/settings/general.tsx
 msgid "Redirect to the system dashboard automatically when only one system is configured."
-msgstr ""
+msgstr "Rediriger automatiquement vers le tableau de bord du système lorsqu'un seul système est configuré."
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/logs-display.tsx
@@ -2391,15 +2391,15 @@ msgstr "Résolu"
 
 #: src/components/active-alerts.tsx
 msgid "Resolved {resolved} after {duration}"
-msgstr ""
+msgstr "Résolue {resolved} après {duration}"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Resolved alerts"
-msgstr ""
+msgstr "Alertes résolues"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Resolved alerts stay in Active Alerts, marked as resolved, until you dismiss them."
-msgstr ""
+msgstr "Les alertes résolues restent dans les alertes actives, marquées comme résolues, jusqu'à ce que vous les rejetiez."
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
@@ -2434,23 +2434,23 @@ msgstr "Révision"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Revoke"
-msgstr ""
+msgstr "Révoquer"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Revoke all API keys"
-msgstr ""
+msgstr "Révoquer toutes les clés API"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Revoke all API keys?"
-msgstr ""
+msgstr "Révoquer toutes les clés API ?"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Revoke API keys"
-msgstr ""
+msgstr "Révoquer les clés API"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Revoking invalidates all of your API keys and signs you out of other devices. Changing your password has the same effect."
-msgstr ""
+msgstr "La révocation invalide toutes vos clés API et vous déconnecte de vos autres appareils. Changer votre mot de passe a le même effet."
 
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/disk-charts.tsx
@@ -2469,7 +2469,7 @@ msgstr "Lignes par page"
 
 #: src/components/proxmox-table/proxmox-table-columns.tsx
 msgid "Running"
-msgstr ""
+msgstr "En cours d'exécution"
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Runtime Metrics"
@@ -2593,7 +2593,7 @@ msgstr "Envoyer un heartbeat de test"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Send the key in the <0>Authorization</0> header of each request:"
-msgstr ""
+msgstr "Envoyez la clé dans l'en-tête <0>Authorization</0> de chaque requête :"
 
 #: src/components/containers-table/container-charts.tsx
 #: src/components/routes/system/charts/network-charts.tsx
@@ -2603,7 +2603,7 @@ msgstr "Envoyé"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Sent packets discarded per second on each interface"
-msgstr ""
+msgstr "Paquets envoyés rejetés par seconde sur chaque interface"
 
 #: src/components/routes/system/smart-table.tsx
 msgid "Serial Number"
@@ -2654,7 +2654,7 @@ msgstr "Force du signal des interfaces Wi-Fi connectées"
 
 #: src/components/routes/settings/general.tsx
 msgid "Single node mode"
-msgstr ""
+msgstr "Mode nœud unique"
 
 #: src/components/routes/system/charts/processes-chart.tsx
 #~ msgid "Sleeping"
@@ -2694,7 +2694,7 @@ msgstr "Statut"
 
 #: src/components/proxmox-table/proxmox-table-columns.tsx
 msgid "Stopped"
-msgstr ""
+msgstr "Arrêté"
 
 #: src/components/systemd-table/systemd-table-columns.tsx
 msgid "Sub State"
@@ -2702,11 +2702,11 @@ msgstr "Sous-état"
 
 #: src/components/footer-repo-link.tsx
 msgid "Support"
-msgstr ""
+msgstr "Soutenir"
 
 #: src/components/proxmox-table/proxmox-table-columns.tsx
 msgid "Suspended"
-msgstr ""
+msgstr "Suspendu"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/systems-table/systems-table-columns.tsx
@@ -2787,7 +2787,7 @@ msgstr "Onglets"
 #: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/proxmox-table/proxmox-table-columns.tsx
 msgid "Tags"
-msgstr ""
+msgstr "Tags"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
@@ -2816,12 +2816,12 @@ msgstr "Tâches"
 
 #: src/components/routes/system/charts/tcp-connections-chart.tsx
 msgid "TCP Connections"
-msgstr ""
+msgstr "Connexions TCP"
 
 #: src/components/routes/system/charts/tcp-connections-chart.tsx
 #: src/components/routes/system/charts/tcp-connections-chart.tsx
 msgid "TCP connections of public interfaces"
-msgstr ""
+msgstr "Connexions TCP des interfaces publiques"
 
 #. Temperature label in systems table
 #: src/components/routes/system/smart-table.tsx
@@ -2860,7 +2860,7 @@ msgstr "L'état général est <0>ok</0> quand tous les systèmes sont opération
 
 #: src/lib/alerts.ts
 msgid "The system needs a reboot"
-msgstr ""
+msgstr "Le système doit être redémarré"
 
 #: src/components/login/forgot-pass-form.tsx
 msgid "Then log into the backend and reset your user account password in the users table."
@@ -2998,7 +2998,7 @@ msgstr "Déclenchement lorsque la charge de la batterie descend en dessous d'un 
 
 #: src/lib/alerts.ts
 msgid "Triggers when checks fail several times in a row"
-msgstr ""
+msgstr "Se déclenche lorsque les vérifications échouent plusieurs fois de suite"
 
 #: src/lib/alerts.ts
 msgid "Triggers when combined up/down exceeds a threshold"
@@ -3030,7 +3030,7 @@ msgstr "Se déclenche lorsque la perte sur une heure dépasse un seuil"
 
 #: src/lib/alerts.ts
 msgid "Triggers when package updates remain available"
-msgstr ""
+msgstr "Se déclenche lorsque des mises à jour de paquets restent disponibles"
 
 #: src/lib/alerts.ts
 msgid "Triggers when status switches between up and down"
@@ -3038,11 +3038,11 @@ msgstr "Se déclenche lorsque le statut passe de \"Joignable\" à \"Injoignable\
 
 #: src/lib/alerts.ts
 msgid "Triggers when the system needs a reboot to finish applying updates"
-msgstr ""
+msgstr "Se déclenche lorsque le système doit redémarrer pour terminer l'application des mises à jour"
 
 #: src/lib/alerts.ts
 msgid "Triggers when the system restarts unexpectedly"
-msgstr ""
+msgstr "Se déclenche lorsque le système redémarre de manière inattendue"
 
 #: src/lib/alerts.ts
 msgid "Triggers when usage of any disk exceeds a threshold"
@@ -3058,7 +3058,7 @@ msgstr "Type"
 
 #: src/components/proxmox-table/proxmox-table.tsx
 msgid "Unable to get Proxmox guests from {names}. Check the agent logs for details."
-msgstr ""
+msgstr "Impossible de récupérer les invités Proxmox depuis {names}. Consultez les journaux de l'agent pour plus de détails."
 
 #: src/lib/alerts.ts
 msgid "Unhealthy"
@@ -3189,7 +3189,7 @@ msgstr "Valeur"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "vCPUs"
-msgstr ""
+msgstr "vCPU"
 
 #: src/components/login/auth-form.tsx
 msgid "Vial supports OpenID Connect and many OAuth2 authentication providers."
@@ -3256,7 +3256,7 @@ msgstr "Notifications Webhook / Push"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "When an alert resolves"
-msgstr ""
+msgstr "Lorsqu'une alerte est résolue"
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "When enabled, this token allows agents to self-register without prior system creation."
@@ -3279,7 +3279,7 @@ msgstr "Signal Wi-Fi"
 #. Disk write
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "write"
-msgstr ""
+msgstr "écriture"
 
 #. Disk write
 #. Disk write

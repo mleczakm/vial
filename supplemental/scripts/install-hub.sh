@@ -186,7 +186,7 @@ while [ $# -gt 0 ]; do
       printf "Options: \n"
       printf "  -u           : Uninstall the Vial Hub\n"
       printf "  -p <port>    : Specify a port number (default: 8090)\n"
-      printf "  -c, --mirror [URL] : Use a GitHub mirror/proxy URL (default: https://gh.beszel.dev)\n"
+      printf "  -c, --mirror [URL] : Use a GitHub mirror/proxy URL (a mirror you trust; there is no default)\n"
       printf "  --auto-update : Enable automatic daily updates (disabled by default)\n"
       printf "  -h, --help   : Display this help message\n"
       exit 0
@@ -202,7 +202,8 @@ while [ $# -gt 0 ]; do
         GITHUB_URL="$(ensure_trailing_slash "$1")https://github.com"
         shift
       else
-        GITHUB_URL="https://gh.beszel.dev"
+        echo "No mirror URL given. Vial has no built-in mirror; pass one you trust: --mirror <url>" >&2
+        exit 1
       fi
       ;;
     --auto-update)

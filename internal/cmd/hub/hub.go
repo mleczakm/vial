@@ -65,7 +65,7 @@ func getBaseApp() *pocketbase.PocketBase {
 		Run:    hub.Update,
 		Hidden: ghupdate.SelfUpdateDisabled,
 	}
-	updateCmd.Flags().Bool("china-mirrors", false, "Use mirror (gh.beszel.dev) instead of GitHub")
+	updateCmd.Flags().Bool("china-mirrors", false, "Use the GitHub proxy named by VIAL_MIRROR_HOST instead of GitHub")
 	baseApp.RootCmd.AddCommand(updateCmd)
 	// add health command
 	baseApp.RootCmd.AddCommand(newHealthCmd())

@@ -79,7 +79,7 @@ func (opts *cmdOptions) parse() bool {
 	pflag.StringVarP(&opts.listen, "listen", "l", "", "Address or port to listen on")
 	pflag.StringVarP(&opts.hubURL, "url", "u", "", "URL of the Vial hub")
 	pflag.StringVarP(&opts.token, "token", "t", "", "Token to use for authentication")
-	chinaMirrors := pflag.BoolP("china-mirrors", "c", false, "Use mirror for update (gh.beszel.dev) instead of GitHub")
+	chinaMirrors := pflag.BoolP("china-mirrors", "c", false, "Use the GitHub proxy named by VIAL_MIRROR_HOST instead of GitHub")
 	if ghupdate.SelfUpdateDisabled {
 		_ = pflag.CommandLine.MarkHidden("china-mirrors")
 	}

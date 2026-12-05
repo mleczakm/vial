@@ -72,8 +72,10 @@ type Config struct {
 	// The data directory to use when fetching and downloading the latest release.
 	DataDir string
 
-	// UseMirror specifies whether to use the beszel.dev mirror instead of GitHub API.
-	// When false (default), always uses api.github.com. When true, uses gh.beszel.dev.
+	// UseMirror specifies whether to fetch releases through a GitHub proxy instead of
+	// github.com. When false (default), always uses api.github.com. When true, the proxy
+	// host must be set explicitly with VIAL_MIRROR_HOST: Vial has no built-in mirror, because
+	// a mirror serves both the archive and its checksum, so it has to be one you trust.
 	UseMirror bool
 }
 
@@ -124,9 +126,12 @@ func (p *updater) update() (updated bool, err error) {
 
 	var latest *release
 
+	if p.config.UseMirror && mirrorHost() == "" {
+		return false, errors.New("no mirror configured: set VIAL_MIRROR_HOST to the host of a GitHub proxy you trust (Vial has no built-in mirror)")
+	}
 	apiURL := getApiURL(p.config.UseMirror, p.config.Owner, p.config.Repo)
 	if p.config.UseMirror {
-		ColorPrint(ColorYellow, "Using mirror for update.")
+		ColorPrint(ColorYellow, "Using mirror "+mirrorHost()+" for update.")
 	}
 
 	latest, err = FetchLatestRelease(p.config.Context, p.config.HttpClient, apiURL)
@@ -289,7 +294,7 @@ func downloadFile(
 	useMirror bool,
 ) error {
 	if useMirror {
-		url = strings.Replace(url, "github.com", "gh.beszel.dev", 1)
+		url = strings.Replace(url, "github.com", mirrorHost(), 1)
 	}
 	req, err := http.NewRequestWithContext(ctx, "GET", url, nil)
 	if err != nil {
@@ -397,9 +402,16 @@ func isGlibc() bool {
 	return false
 }
 
+// mirrorHost returns the GitHub proxy host from VIAL_MIRROR_HOST (host only, no scheme).
+func mirrorHost() string {
+	h := strings.TrimSpace(os.Getenv("VIAL_MIRROR_HOST"))
+	h = strings.TrimPrefix(strings.TrimPrefix(h, "https://"), "http://")
+	return strings.TrimRight(h, "/")
+}
+
 func getApiURL(useMirror bool, owner, repo string) string {
 	if useMirror {
-		return fmt.Sprintf("https://gh.beszel.dev/repos/%s/%s/releases/latest?api=true", owner, repo)
+		return fmt.Sprintf("https://%s/repos/%s/%s/releases/latest?api=true", mirrorHost(), owner, repo)
 	}
 	return fmt.Sprintf("https://api.github.com/repos/%s/%s/releases/latest", owner, repo)
 }

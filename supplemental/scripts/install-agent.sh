@@ -617,7 +617,7 @@ case "${1-}" in
   printf "  --auto-update [VALUE] : Control automatic daily updates\n"
   printf "                          VALUE can be true (enable) or false (disable). If not specified, will prompt.\n"
   printf "  --mirror [URL]        : Use GitHub proxy to resolve network timeout issues in mainland China\n"
-  printf "                          URL: optional custom proxy URL (default: https://gh.beszel.dev)\n"
+  printf "                          URL: GitHub proxy you trust (required; there is no default mirror)\n"
   printf "  -h, --help            : Display this help message\n"
   exit 0
   ;;
@@ -696,8 +696,8 @@ while [ $# -gt 0 ]; do
         GITHUB_PROXY_URL="$CUSTOM_PROXY"
         GITHUB_URL="$(ensure_trailing_slash "$CUSTOM_PROXY")https://github.com"
       else
-        GITHUB_PROXY_URL="https://gh.beszel.dev"
-        GITHUB_URL="$GITHUB_PROXY_URL"
+        echo "No mirror URL given. Vial has no built-in mirror; pass one you trust: --mirror <url>" >&2
+        exit 1
       fi
     elif [ "${2-}" != "" ] && ! echo "$2" | grep -q '^-'; then
       # use custom proxy URL provided as next argument
@@ -706,8 +706,8 @@ while [ $# -gt 0 ]; do
       shift
     else
       # No value specified, use default
-      GITHUB_PROXY_URL="https://gh.beszel.dev"
-      GITHUB_URL="$GITHUB_PROXY_URL"
+      echo "No mirror URL given. Vial has no built-in mirror; pass one you trust: --mirror <url>" >&2
+      exit 1
     fi
     ;;
   --auto-update*)

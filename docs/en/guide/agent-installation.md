@@ -118,7 +118,7 @@ The script installs the latest binary and optionally enables automatic daily upd
 - `-v`: Version (default: latest)
 - `-u`: Uninstall
 - `--auto-update`: Enable or disable automatic daily updates (interactive if not provided)
-- `--china-mirrors`: Use GitHub mirror to resolve network issues in mainland China
+- `--china-mirrors [url]`: Use a GitHub proxy you trust to resolve network issues in mainland China. Vial has no built-in mirror: pass a URL, and set `VIAL_MIRROR_HOST` for `vial-agent update`.
 - `-h`: Show help
 
 ```bash

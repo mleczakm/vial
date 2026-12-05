@@ -68,6 +68,7 @@ type Stats struct {
 	DiskIOTotal             [2]uint64             `json:"diot,omitzero" cbor:"38,keyasint,omitzero"` // [total read bytes, total write bytes] cumulative device counters
 	WiFi                    map[string]int8       `json:"wf,omitempty" cbor:"40,keyasint,omitempty"` // RSSI dBm keyed by interface; unavailable readings omitted
 	MemBytes                [4]uint64             `json:"mem,omitzero" cbor:"41,keyasint,omitzero"`  // [total, used, buff/cache, zfs arc] bytes
+	SwapPct                 float64               `json:"sp" cbor:"106,keyasint"`                    // swap used %, upstream PR #2140
 	MaxMemBytes             uint64                `json:"memm,omitzero" cbor:"-"`                    // max used memory bytes
 	SwapBytes               [2]uint64             `json:"swap,omitzero" cbor:"42,keyasint,omitzero"` // [total, used] bytes
 	NetworkInterfacePackets map[string][6]float64 `json:"nip,omitempty" cbor:"43,keyasint,omitempty"`
@@ -231,6 +232,7 @@ type Info struct {
 	GpuMemTotal        float64 `json:"gmt,omitzero" cbor:"101,keyasint,omitempty"` // GPU memory total (MB), upstream PR #2111
 	BandwidthBytesSent uint64  `json:"bs,omitzero" cbor:"103,keyasint,omitzero"`   // upstream PR #2010
 	BandwidthBytesRecv uint64  `json:"br,omitzero" cbor:"104,keyasint,omitzero"`   // upstream PR #2010
+	SwapPct            float64 `json:"sp" cbor:"105,keyasint"`                     // swap used %, upstream PR #2140
 }
 
 // Data that does not change during process lifetime and is not needed in All Systems table

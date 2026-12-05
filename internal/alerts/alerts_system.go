@@ -57,7 +57,11 @@ func (am *AlertManager) HandleSystemAlerts(systemRecord *core.Record, data *syst
 		return nil
 	}
 
-	alerts := am.alertsCache.GetAlertsExcludingNames(systemRecord.Id, "Status", alertNameSystemdFailed, containerAlertName, alertNameNetworkMonitorLoss, alertNameNetworkMonitorCert, alertNameNetworkMonitorDown)
+	if err := am.HandlePackageUpdateAlerts(systemRecord, data); err != nil {
+		am.hub.Logger().Error("Error handling package update alerts", "err", err)
+	}
+
+	alerts := am.alertsCache.GetAlertsExcludingNames(systemRecord.Id, "Status", alertNameSystemdFailed, containerAlertName, alertNameNetworkMonitorLoss, alertNameNetworkMonitorCert, alertNameNetworkMonitorDown, packageUpdateAlertName)
 	if len(alerts) == 0 {
 		return nil
 	}

@@ -71,6 +71,7 @@ type hubLike interface {
 	HandleContainerAlerts(systemRecord *core.Record, data *system.CombinedData, fetchLogs func(containerID string) (string, error)) error
 	CancelPendingStatusAlerts(systemID string)
 	CancelPendingContainerAlerts(systemID string)
+	CancelPendingPackageUpdateAlerts(systemID string)
 }
 
 // NewSystemManager creates a new SystemManager instance with the provided hub.
@@ -205,7 +206,7 @@ func (sm *SystemManager) onRecordUpdate(e *core.RecordEvent) error {
 // - paused: Closes SSH connection and deactivates alerts
 // - pending: Starts monitoring (reuses WebSocket if available)
 // - up: Triggers system alerts
-// - down: Cancels pending container alerts and triggers status change alerts
+// - down: Cancels pending container and package update alerts and triggers status change alerts
 func (sm *SystemManager) onRecordAfterUpdateSuccess(e *core.RecordEvent) error {
 	newStatus := e.Record.GetString("status")
 	prevStatus := pending
@@ -223,6 +224,7 @@ func (sm *SystemManager) onRecordAfterUpdateSuccess(e *core.RecordEvent) error {
 		_ = deactivateAlerts(e.App, e.Record.Id, false)
 		sm.hub.CancelPendingStatusAlerts(e.Record.Id)
 		sm.hub.CancelPendingContainerAlerts(e.Record.Id)
+		sm.hub.CancelPendingPackageUpdateAlerts(e.Record.Id)
 		return e.Next()
 	case pending:
 		// Keep an active status alert until connectivity is confirmed. This lets
@@ -243,6 +245,7 @@ func (sm *SystemManager) onRecordAfterUpdateSuccess(e *core.RecordEvent) error {
 		// Docker state is unknown while the system is unreachable. Do not let a
 		// delayed container-health alert fire from the last received snapshot.
 		sm.hub.CancelPendingContainerAlerts(e.Record.Id)
+		sm.hub.CancelPendingPackageUpdateAlerts(e.Record.Id)
 	}
 
 	// Handle systems not in manager

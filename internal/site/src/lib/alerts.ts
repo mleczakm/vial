@@ -1,13 +1,12 @@
 import { t } from "@lingui/core/macro"
-import { ContainerIcon, CpuIcon, HardDriveIcon, MemoryStickIcon, NetworkIcon, ServerCrashIcon, ServerIcon, ShieldCheckIcon, UnplugIcon } from "lucide-react"
+import { ContainerIcon, CpuIcon, HardDriveIcon, MemoryStickIcon, NetworkIcon, ServerCrashIcon, ServerIcon, ShieldCheckIcon, UnplugIcon, PackageOpenIcon } from "lucide-react"
 import { computed } from "nanostores"
 import type { RecordSubscription } from "pocketbase"
-import { EthernetIcon, GpuIcon } from "@/components/ui/icons"
+import { EthernetIcon, GpuIcon, ThermometerIcon, BatteryMediumIcon, HourglassIcon } from "@/components/ui/icons"
 import { $alerts } from "@/lib/stores"
-import type { AlertInfo, AlertRecord } from "@/types"
+import type { AlertDurationUnit, AlertInfo, AlertRecord } from "@/types"
 import { pb } from "./api"
 import { formatTemperature, toFixedFloat, updateFavicon } from "./utils"
-import { ThermometerIcon, BatteryMediumIcon, HourglassIcon } from "@/components/ui/icons"
 
 /** Threshold value and unit as shown to the user. Temperature thresholds are stored in Celsius and follow the temperature unit setting. */
 export function formatAlertValue(name: string, value: number): { value: number; unit: string } {
@@ -17,6 +16,11 @@ export function formatAlertValue(name: string, value: number): { value: number; 
   }
   return { value, unit: alertInfo[name]?.unit ?? "" }
 }
+export const alertDurationUnits: AlertDurationUnit[] = [
+  { unit: "minutes", factor: 1, min: 0, max: 60, step: 1 },
+  { unit: "hours", factor: 60, min: 1, max: 24, step: 1 },
+  { unit: "days", factor: 1440, min: 1, max: 30, step: 1 },
+]
 
 /** Alert info for each alert type */
 export const alertInfo: Record<string, AlertInfo> = {
@@ -162,6 +166,15 @@ export const alertInfo: Record<string, AlertInfo> = {
     triggeredDesc: () => t`One or more containers are unhealthy`,
     singleDesc: () => `${t`Container`} ${t`Unhealthy`}`,
 
+  },
+  PackageUpdates: {
+    name: () => t`Package Updates`,
+    unit: "",
+    icon: PackageOpenIcon,
+    desc: () => t`Triggers when package updates remain available`,
+    triggeredDesc: () => t`Package updates are available`,
+    durationUnits: alertDurationUnits,
+    noThreshold: true,
   },
   SystemdFailed: {
     name: () => t`Failed Services`,

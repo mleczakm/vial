@@ -8,6 +8,8 @@ import type { ChartData } from "@/types"
 import CpuCoresSheet from "../cpu-sheet"
 import { ChartCard, FilterBar, SelectAvgMax } from "../chart-card"
 import { dockerOrPodman } from "../chart-data"
+import { $userSettings } from "@/lib/stores"
+import { useStore } from "@nanostores/react"
 
 export function CpuChart({
 	chartData,
@@ -26,6 +28,7 @@ export function CpuChart({
 	maxValues: boolean
 	cpuMhz?: number
 }) {
+	const cpuFixed = useStore($userSettings).cpuFixed
 	const maxValSelect = isLongerChart ? <SelectAvgMax max={maxValues} /> : null
 
 	return (
@@ -37,7 +40,7 @@ export function CpuChart({
 			cornerEl={
 				<div className="flex gap-2">
 					{maxValSelect}
-					<CpuCoresSheet chartData={chartData} dataEmpty={dataEmpty} grid={grid} maxValues={maxValues} cpuMhz={cpuMhz} />
+					<CpuCoresSheet chartData={chartData} dataEmpty={dataEmpty} grid={grid} maxValues={maxValues} cpuMhz={cpuMhz} cpuFixed={cpuFixed} />
 				</div>
 			}
 		>
@@ -54,6 +57,7 @@ export function CpuChart({
 				]}
 				tickFormatter={(val) => `${toFixedFloat(val, 2)}%`}
 				contentFormatter={({ value }) => `${decimalString(value)}%`}
+				domain={cpuFixed ? [0, 100] : undefined}
 			/>
 		</ChartCard>
 	)

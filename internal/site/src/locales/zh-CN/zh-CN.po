@@ -50,6 +50,7 @@ msgid "{alertCount, plural, one {# alert is currently triggered} other {# alerts
 msgstr "{alertCount, plural, one {当前有 # 个警报被触发} other {当前有 # 个警报被触发}}"
 
 #: src/components/routes/system/info-bar.tsx
+#: src/components/systems-table/systems-table-columns.tsx
 msgid "{cores, plural, one {# core} other {# cores}}"
 msgstr "{cores, plural, one {# 核心} other {# 核心}}"
 
@@ -73,19 +74,50 @@ msgstr ""
 msgid "{daysLeft, plural, one {# day} other {# days}}"
 msgstr "{daysLeft, plural, other {# 天}}"
 
+#: src/lib/utils.ts
+msgid "{diffDays, plural, one {{diffDays} day ago} other {{diffDays} days ago}}"
+msgstr ""
+
+#: src/lib/utils.ts
+msgid "{diffHours, plural, one {{diffHours} hour ago} other {{diffHours} hours ago}}"
+msgstr ""
+
+#: src/lib/utils.ts
+msgid "{diffMinutes, plural, one {{diffMinutes} minute ago} other {{diffMinutes} minutes ago}}"
+msgstr ""
+
+#: src/lib/utils.ts
+msgid "{diffSeconds, plural, one {{diffSeconds} second ago} other {{diffSeconds} seconds ago}}"
+msgstr ""
+
 #: src/components/routes/system/charts/disk-charts.tsx
 msgid "{diskName} I/O"
 msgstr "{diskName} I/O"
+
+#: src/components/alerts/alerts-sheet.tsx
+msgid "{min, plural, one {minute} other {minutes}}"
+msgstr ""
 
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "{numFailed, plural, one {# failed service} other {# failed services}}"
 msgstr "{numFailed, plural, other {# 个失败服务}}"
 
 #: src/components/active-alerts.tsx
+msgid "{resolvedCount, plural, one {# resolved alert is kept until dismissed} other {# resolved alerts are kept until dismissed}}"
+msgstr ""
+
+#: src/components/active-alerts.tsx
+#: src/components/active-alerts.tsx
+msgid "{resolvedCount, plural, one {# resolved alert} other {# resolved alerts}}"
+msgstr ""
+
+#: src/components/active-alerts.tsx
 msgid "{systemCount, plural, one {Across # system} other {Across # systems}}"
 msgstr "{systemCount, plural, one {涉及 # 个系统} other {涉及 # 个系统}}"
 
 #: src/components/routes/system/info-bar.tsx
+#: src/components/systems-table/systems-table-columns.tsx
+#: src/components/systems-table/systems-table-columns.tsx
 msgid "{threads, plural, one {# thread} other {# threads}}"
 msgstr "{threads, plural, one {# 线程} other {# 线程}}"
 
@@ -103,6 +135,23 @@ msgstr "{value, plural, one {# 天} other {# 天}}"
 
 #: src/components/alerts-history-columns.tsx
 msgid "{value, plural, one {# failed check} other {# failed checks}}"
+msgstr ""
+
+#: src/components/alerts/alerts-sheet.tsx
+msgid "{value, plural, one {day} other {days}}"
+msgstr ""
+
+#: src/components/alerts/alerts-sheet.tsx
+msgid "{value, plural, one {hour} other {hours}}"
+msgstr ""
+
+#: src/components/alerts/alerts-sheet.tsx
+msgid "{value, plural, one {minute} other {minutes}}"
+msgstr ""
+
+#. CPU chart Y-axis scale option
+#: src/components/routes/settings/general.tsx
+msgid "0 – 100 %"
 msgstr ""
 
 #: src/lib/utils.ts
@@ -158,6 +207,10 @@ msgstr ""
 
 #: src/lib/utils.ts
 msgid "6 months"
+msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "A monitor with this name already exists on this system."
 msgstr ""
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -253,6 +306,10 @@ msgstr "警报历史"
 #: src/components/system-actions-button.tsx
 msgid "Alerts"
 msgstr "警报"
+
+#: src/components/routes/settings/notifications.tsx
+msgid "Alerts disappear from Active Alerts as soon as they resolve."
+msgstr ""
 
 #: src/components/command-palette.tsx
 #: src/components/containers-table/containers-table.tsx
@@ -581,6 +638,10 @@ msgstr ""
 msgid "Checksum errors"
 msgstr "校验和错误"
 
+#: src/components/routes/settings/notifications.tsx
+msgid "Choose what happens in Active Alerts when a system comes back online or a value returns below its threshold. Resolved notifications are sent either way."
+msgstr ""
+
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/proxmox-table/proxmox-table.tsx
@@ -597,6 +658,10 @@ msgstr "清除"
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Clear all"
 msgstr "全部清除"
+
+#: src/components/routes/settings/notifications.tsx
+msgid "Clear it automatically"
+msgstr ""
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Clear matches"
@@ -625,6 +690,11 @@ msgstr ""
 #: src/components/ui/input-copy.tsx
 msgid "Click to copy"
 msgstr "点击复制"
+
+#. TCP connection state
+#: src/components/routes/system/charts/tcp-connections-chart.tsx
+msgid "Close wait"
+msgstr ""
 
 #: src/components/login/forgot-pass-form.tsx
 #: src/components/login/forgot-pass-form.tsx
@@ -764,6 +834,11 @@ msgctxt "Core system metrics"
 msgid "Core"
 msgstr "核心"
 
+#. Systems table column showing CPU cores / threads
+#: src/components/systems-table/systems-table-columns.tsx
+msgid "Cores"
+msgstr ""
+
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
@@ -810,6 +885,10 @@ msgstr "CPU 使用率"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "CPU utilization of VMs and LXC containers"
+msgstr ""
+
+#: src/components/routes/settings/general.tsx
+msgid "CPU Y-axis scale"
 msgstr ""
 
 #: src/components/routes/settings/quiet-hours.tsx
@@ -1017,6 +1096,10 @@ msgstr "下载"
 msgid "Duration"
 msgstr "持续时间"
 
+#: src/components/routes/settings/general.tsx
+msgid "Dynamic"
+msgstr ""
+
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/system-actions-button.tsx
@@ -1046,6 +1129,10 @@ msgstr "电子邮件通知"
 #: src/lib/i18n.ts
 msgid "Empty"
 msgstr "空电"
+
+#: src/components/routes/settings/general.tsx
+msgid "Enable single node mode"
+msgstr ""
 
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
@@ -1123,6 +1210,11 @@ msgstr ""
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/network-sheet.tsx
 msgid "Errors Sent"
+msgstr ""
+
+#. TCP connection state
+#: src/components/routes/system/charts/tcp-connections-chart.tsx
+msgid "Established"
 msgstr ""
 
 #: src/components/routes/settings/api-keys.tsx
@@ -1271,9 +1363,14 @@ msgstr "指纹"
 msgid "Firmware"
 msgstr "固件"
 
+#. placeholder {0}: durationUnit ? ( <DurationUnitLabel unit={durationUnit.unit} value={durationDisplayValue} /> ) : ( <Plural value={min} one="minute" other="minutes" /> )
 #: src/components/alerts/alerts-sheet.tsx
-msgid "For <0>{min}</0> {min, plural, one {minute} other {minutes}}"
-msgstr "持续<0>{min}</0> {min, plural, one {分钟} other {分钟}}"
+msgid "For <0>{durationDisplayValue}</0> {0}"
+msgstr ""
+
+#: src/components/alerts/alerts-sheet.tsx
+#~ msgid "For <0>{min}</0> {min, plural, one {minute} other {minutes}}"
+#~ msgstr "持续<0>{min}</0> {min, plural, one {分钟} other {分钟}}"
 
 #: src/components/login/auth-form.tsx
 msgid "Forgot password?"
@@ -1455,9 +1552,22 @@ msgstr ""
 msgid "IP Version"
 msgstr ""
 
+#: src/lib/utils.ts
+msgid "just now"
+msgstr ""
+
+#: src/components/routes/settings/notifications.tsx
+msgid "Keep it until dismissed"
+msgstr ""
+
 #: src/components/routes/settings/general.tsx
 msgid "Language"
 msgstr "语言"
+
+#. Column header for last updated timestamp
+#: src/components/systems-table/systems-table-columns.tsx
+msgid "Last Seen"
+msgstr ""
 
 #: src/components/systems-table/systems-table.tsx
 msgid "Layout"
@@ -1647,6 +1757,9 @@ msgstr "挂载点"
 #: src/components/add-system.tsx
 #: src/components/alerts-history-columns.tsx
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1655,11 +1768,11 @@ msgstr "名称"
 
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/proxmox-table/proxmox-table-columns.tsx
-#: src/components/systems-table/systems-table-columns.tsx
 msgid "Net"
 msgstr "网络"
 
 #: src/components/routes/system.tsx
+#: src/components/systems-table/systems-table-columns.tsx
 msgid "Network"
 msgstr "网络"
 
@@ -1786,6 +1899,10 @@ msgstr "通知"
 msgid "Notifications may include recent container log excerpts."
 msgstr "通知可能包含近期的容器日志片段。"
 
+#: src/components/routes/system/charts/tcp-connections-chart.tsx
+msgid "Number of TCP sockets by state"
+msgstr ""
+
 #: src/components/login/auth-form.tsx
 msgid "OAuth 2 / OIDC support"
 msgstr "支持 OAuth 2/OIDC"
@@ -1837,6 +1954,10 @@ msgid "Open menu"
 msgstr "打开菜单"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Optional"
+msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Optional. Defaults to any status code below 400."
 msgstr ""
 
@@ -1876,8 +1997,17 @@ msgid "Package"
 msgstr "软件包"
 
 #: src/components/routes/system/package-updates-table.tsx
+msgid "Package details will be refreshed when the system is back online."
+msgstr ""
+
+#: src/components/routes/system/package-updates-table.tsx
+#: src/lib/alerts.ts
 msgid "Package Updates"
 msgstr "软件包更新"
+
+#: src/lib/alerts.ts
+msgid "Package updates are available"
+msgstr ""
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Packet errors and discards per second on public interfaces"
@@ -2192,6 +2322,20 @@ msgstr "读取"
 msgid "Read errors"
 msgstr "读取错误"
 
+#: src/lib/alerts.ts
+msgid "Reboot"
+msgstr ""
+
+#: src/components/routes/system/info-bar.tsx
+#: src/components/systems-table/systems-table-columns.tsx
+#: src/components/systems-table/systems-table-columns.tsx
+msgid "Reboot required"
+msgstr ""
+
+#: src/lib/alerts.ts
+msgid "Reboot Required"
+msgstr ""
+
 #: src/components/containers-table/container-charts.tsx
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/charts/network-charts.tsx
@@ -2200,6 +2344,10 @@ msgstr "接收"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Received packets discarded per second on each interface"
+msgstr ""
+
+#: src/components/routes/settings/general.tsx
+msgid "Redirect to the system dashboard automatically when only one system is configured."
 msgstr ""
 
 #: src/components/containers-table/containers-table.tsx
@@ -2240,6 +2388,18 @@ msgstr "重置密码"
 #: src/components/routes/settings/alerts-history-data-table.tsx
 msgid "Resolved"
 msgstr "已解决"
+
+#: src/components/active-alerts.tsx
+msgid "Resolved {resolved} after {duration}"
+msgstr ""
+
+#: src/components/routes/settings/notifications.tsx
+msgid "Resolved alerts"
+msgstr ""
+
+#: src/components/routes/settings/notifications.tsx
+msgid "Resolved alerts stay in Active Alerts, marked as resolved, until you dismiss them."
+msgstr ""
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
@@ -2492,6 +2652,10 @@ msgstr "登录"
 msgid "Signal strength of connected Wi-Fi interfaces"
 msgstr "已连接 Wi-Fi 接口的信号强度"
 
+#: src/components/routes/settings/general.tsx
+msgid "Single node mode"
+msgstr ""
+
 #: src/components/routes/system/charts/processes-chart.tsx
 #~ msgid "Sleeping"
 #~ msgstr ""
@@ -2545,6 +2709,7 @@ msgid "Suspended"
 msgstr ""
 
 #: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/systems-table/systems-table-columns.tsx
 msgid "Swap"
 msgstr ""
 
@@ -2560,6 +2725,16 @@ msgstr "SWAP 使用率"
 #: src/components/mode-toggle.tsx
 msgid "Switch theme"
 msgstr "切换主题"
+
+#. TCP connection state
+#: src/components/routes/system/charts/tcp-connections-chart.tsx
+msgid "SYN received"
+msgstr ""
+
+#. TCP connection state
+#: src/components/routes/system/charts/tcp-connections-chart.tsx
+msgid "SYN sent"
+msgstr ""
 
 #: src/components/alerts-history-columns.tsx
 #: src/components/containers-table/containers-table-columns.tsx
@@ -2622,8 +2797,13 @@ msgstr "目标"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
-msgid "target[,protocol[,port[,interval[,server[,ipv4|ipv6[,statusCodes]]]]]]"
+msgid "target[,protocol[,port[,interval[,server[,ipv4|ipv6[,statusCodes[,name]]]]]]]"
 msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#~ msgid "target[,protocol[,port[,interval[,server[,ipv4|ipv6[,statusCodes]]]]]]"
+#~ msgstr ""
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -2633,6 +2813,15 @@ msgstr ""
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Tasks"
 msgstr "任务数"
+
+#: src/components/routes/system/charts/tcp-connections-chart.tsx
+msgid "TCP Connections"
+msgstr ""
+
+#: src/components/routes/system/charts/tcp-connections-chart.tsx
+#: src/components/routes/system/charts/tcp-connections-chart.tsx
+msgid "TCP connections of public interfaces"
+msgstr ""
 
 #. Temperature label in systems table
 #: src/components/routes/system/smart-table.tsx
@@ -2669,6 +2858,10 @@ msgstr "测试通知已发送"
 msgid "The overall status is <0>ok</0> when all systems are up, <1>warn</1> when alerts are triggered, and <2>error</2> when any system is down."
 msgstr "当所有系统都正常运行时，整体状态为 <0>ok</0>；当触发警报时为 <1>警告</1>；当任何系统故障时为 <2>错误</2>。"
 
+#: src/lib/alerts.ts
+msgid "The system needs a reboot"
+msgstr ""
+
 #: src/components/login/forgot-pass-form.tsx
 msgid "Then log into the backend and reset your user account password in the users table."
 msgstr "然后登录到后台并在用户表中重置您的用户账户密码。"
@@ -2693,6 +2886,11 @@ msgstr "存储池 {displayName} 的吞吐量"
 #: src/components/routes/settings/general.tsx
 msgid "Time format"
 msgstr "时间格式"
+
+#. TCP connection state
+#: src/components/routes/system/charts/tcp-connections-chart.tsx
+msgid "Time wait"
+msgstr ""
 
 #: src/components/routes/settings/notifications.tsx
 msgid "To email(s)"
@@ -2749,7 +2947,9 @@ msgid "Total time spent on read/write (can exceed 100%)"
 msgstr "读写操作总耗时（可超过 100%）"
 
 #. placeholder {0}: data.length
+#. placeholder {0}: isOnline ? rows.length : cachedCounts[0]
 #. placeholder {0}: rows.length
+#: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Total: {0}"
@@ -2829,8 +3029,20 @@ msgid "Triggers when one hour loss exceeds a threshold"
 msgstr "当一小时丢包率超过阈值时触发"
 
 #: src/lib/alerts.ts
+msgid "Triggers when package updates remain available"
+msgstr ""
+
+#: src/lib/alerts.ts
 msgid "Triggers when status switches between up and down"
 msgstr "当状态在上线与掉线之间切换时触发"
+
+#: src/lib/alerts.ts
+msgid "Triggers when the system needs a reboot to finish applying updates"
+msgstr ""
+
+#: src/lib/alerts.ts
+msgid "Triggers when the system restarts unexpectedly"
+msgstr ""
 
 #: src/lib/alerts.ts
 msgid "Triggers when usage of any disk exceeds a threshold"
@@ -2922,6 +3134,7 @@ msgstr "更新"
 msgid "Upload"
 msgstr "上传"
 
+#: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/info-bar.tsx
@@ -3000,6 +3213,7 @@ msgstr "查看警报"
 msgid "View details"
 msgstr "查看详情"
 
+#: src/components/routes/system/charts/tcp-connections-chart.tsx
 #: src/components/routes/system/cpu-sheet.tsx
 #: src/components/routes/system/disk-io-sheet.tsx
 #: src/components/routes/system/network-sheet.tsx
@@ -3039,6 +3253,10 @@ msgstr "警告阈值"
 #: src/components/routes/settings/notifications.tsx
 msgid "Webhook / Push notifications"
 msgstr "Webhook / 推送通知"
+
+#: src/components/routes/settings/notifications.tsx
+msgid "When an alert resolves"
+msgstr ""
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "When enabled, this token allows agents to self-register without prior system creation."

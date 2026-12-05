@@ -65,6 +65,10 @@ msgstr "{count, plural, one {{countString} 시간} other {{countString} 시간}}
 msgid "{count, plural, one {{countString} minute} few {{countString} minutes} many {{countString} minutes} other {{countString} minutes}}"
 msgstr "{count, plural, one {{countString} 분} few {{countString} 분} many {{countString} 분} other {{countString} 분}}"
 
+#: src/components/ui/data-table-selection.tsx
+msgid "{count} selected"
+msgstr ""
+
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "{daysLeft, plural, one {# day} other {# days}}"
 msgstr "{daysLeft, plural, other {#일}}"
@@ -97,9 +101,13 @@ msgstr "{totalCount, plural, other {서비스 #개}}"
 msgid "{value, plural, one {# day} other {# days}}"
 msgstr "{value, plural, other {# 일}}"
 
+#: src/components/alerts-history-columns.tsx
+msgid "{value, plural, one {# failed check} other {# failed checks}}"
+msgstr ""
+
 #: src/lib/utils.ts
-msgid "1 hour"
-msgstr "1시간"
+#~ msgid "1 hour"
+#~ msgstr "1시간"
 
 #. Load average
 #: src/components/routes/system/charts/load-average-chart.tsx
@@ -107,16 +115,20 @@ msgid "1 min"
 msgstr "1분"
 
 #: src/lib/utils.ts
-msgid "1 minute"
-msgstr "1분"
+#~ msgid "1 minute"
+#~ msgstr "1분"
 
 #: src/lib/utils.ts
-msgid "1 week"
-msgstr "1주"
+#~ msgid "1 week"
+#~ msgstr "1주"
 
 #: src/lib/utils.ts
-msgid "12 hours"
-msgstr "12시간"
+msgid "1 year"
+msgstr ""
+
+#: src/lib/utils.ts
+#~ msgid "12 hours"
+#~ msgstr "12시간"
 
 #. Load average
 #: src/components/routes/system/charts/load-average-chart.tsx
@@ -124,17 +136,33 @@ msgid "15 min"
 msgstr "15분"
 
 #: src/lib/utils.ts
-msgid "24 hours"
-msgstr "24시간"
+msgid "2 years"
+msgstr ""
 
 #: src/lib/utils.ts
-msgid "30 days"
-msgstr "30일"
+#~ msgid "24 hours"
+#~ msgstr "24시간"
+
+#: src/lib/utils.ts
+#~ msgid "30 days"
+#~ msgstr "30일"
 
 #. Load average
 #: src/components/routes/system/charts/load-average-chart.tsx
 msgid "5 min"
 msgstr "5분"
+
+#: src/lib/utils.ts
+msgid "5 years"
+msgstr ""
+
+#: src/lib/utils.ts
+msgid "6 months"
+msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Accepted status codes"
+msgstr ""
 
 #. Table column
 #: src/components/routes/settings/quiet-hours.tsx
@@ -202,6 +230,10 @@ msgstr "관리자"
 msgid "After"
 msgstr "이후"
 
+#: src/components/alerts/alerts-sheet.tsx
+msgid "After <0>{value, plural, one {# failed check} other {# failed checks}}</0> in a row"
+msgstr ""
+
 #: src/components/routes/settings/heartbeat.tsx
 msgid "After setting the environment variables, restart your Vial hub for changes to take effect."
 msgstr "환경 변수를 설정한 후, 변경 사항을 적용하려면 Vial 허브를 재시작하세요."
@@ -227,17 +259,38 @@ msgstr "알림"
 #: src/components/navbar.tsx
 #: src/components/navbar.tsx
 #: src/components/routes/containers.tsx
+#: src/components/routes/settings/general.tsx
 msgid "All Containers"
 msgstr "모든 컨테이너"
 
 #: src/components/alerts/alerts-sheet.tsx
 #: src/components/command-palette.tsx
+#: src/components/navbar.tsx
+#: src/components/navbar.tsx
 #: src/components/routes/home.tsx
+#: src/components/routes/settings/general.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/systems-table/systems-table.tsx
 #: src/components/systems-table/systems-table.tsx
 msgid "All Systems"
 msgstr "모든 시스템"
+
+#: src/components/systems-table/systems-table-columns.tsx
+msgid "AP · client avg"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "API key"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+#: src/components/routes/settings/layout.tsx
+msgid "API Keys"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "API keys let scripts and integrations use the Vial API as your user. A key has the same access as your account and works until it expires or is revoked."
+msgstr ""
 
 #: src/components/system-actions-button.tsx
 msgid "Are you sure you want to delete {name}?"
@@ -248,23 +301,33 @@ msgstr "{name}을(를) 삭제하시겠습니까?"
 msgid "Are you sure?"
 msgstr "확실합니까?"
 
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#: src/components/network-monitors-table/network-monitors-columns.tsx
+msgid "Auto"
+msgstr ""
+
 #: src/components/copy-to-clipboard.tsx
 msgid "Automatic copy requires a secure context."
 msgstr "자동 복사는 안전한 컨텍스트가 필요합니다."
-
-#: src/components/routes/system/storage-pools-table.tsx
-msgctxt "Disk space available"
-msgid "Available"
-msgstr "사용 가능"
 
 #. Package version available to install
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Available"
 msgstr "사용 가능"
 
+#: src/components/routes/system/storage-pools-table.tsx
+msgctxt "Disk space available"
+msgid "Available"
+msgstr "사용 가능"
+
+#: src/components/routes/settings/general.tsx
 #: src/components/routes/system/chart-card.tsx
 msgid "Average"
 msgstr "평균"
+
+#: src/components/containers-table/container-charts.tsx
+msgid "Average CPU utilization"
+msgstr ""
 
 #: src/components/routes/system/charts/cpu-charts.tsx
 msgid "Average CPU utilization of containers"
@@ -322,6 +385,10 @@ msgstr "1시간 평균"
 msgid "Backups"
 msgstr "백업"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Balloon minimum"
+msgstr ""
+
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/lib/alerts.ts
 msgid "Bandwidth"
@@ -350,20 +417,12 @@ msgstr "비활성화됨"
 msgid "Before"
 msgstr "이전"
 
-#. placeholder {0}: alert.value
-#. placeholder {1}: info.unit
+#. placeholder {0}: shown.value
+#. placeholder {1}: shown.unit
 #. placeholder {2}: alert.min
 #: src/components/active-alerts.tsx
 msgid "Below {0}{1} in last {2, plural, one {# minute} other {# minutes}}"
 msgstr "마지막 {2, plural, one {# 분} other {# 분}} 동안 {0}{1} 미만"
-
-#: src/components/login/auth-form.tsx
-msgid "Vial supports OpenID Connect and many OAuth2 authentication providers."
-msgstr "Vial은 OpenID Connect 및 많은 OAuth2 인증 제공자를 지원합니다."
-
-#: src/components/routes/settings/notifications.tsx
-msgid "Vial uses <0>Shoutrrr</0> to integrate with popular notification services."
-msgstr "Vial은 여러 인기 있는 알림 서비스와 연동하기 위해 <0>Shoutrrr</0>을 이용합니다."
 
 #: src/components/add-system.tsx
 msgid "Binary"
@@ -373,6 +432,10 @@ msgstr "실행 파일"
 #: src/components/routes/settings/general.tsx
 msgid "Bits (Kbps, Mbps, Gbps)"
 msgstr "비트 (Kbps, Mbps, Gbps)"
+
+#: src/components/routes/system/charts/processes-chart.tsx
+#~ msgid "Blocked"
+#~ msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Boot state"
@@ -389,8 +452,13 @@ msgstr "{foo} 일괄 추가"
 
 #: src/components/routes/settings/general.tsx
 #: src/components/routes/settings/general.tsx
-msgid "Bytes (KB/s, MB/s, GB/s)"
-msgstr "바이트 (KB/s, MB/s, GB/s)"
+#~ msgid "Bytes (KB/s, MB/s, GB/s)"
+#~ msgstr "바이트 (KB/s, MB/s, GB/s)"
+
+#: src/components/routes/settings/general.tsx
+#: src/components/routes/settings/general.tsx
+msgid "Bytes (KiB/s, MiB/s, GiB/s)"
+msgstr ""
 
 #: src/components/routes/system/charts/memory-charts.tsx
 msgid "Cache / Buffers"
@@ -410,6 +478,7 @@ msgstr "중지 가능"
 
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
+#: src/components/routes/settings/api-keys.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/system-actions-button.tsx
 msgid "Cancel"
@@ -500,17 +569,28 @@ msgstr "알림 서비스를 확인하세요."
 msgid "Checked {0}"
 msgstr "{0} 확인됨"
 
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Checks that an A record exists."
+msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Checks that an AAAA record exists."
+msgstr ""
+
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "Checksum errors"
 msgstr "체크섬 오류"
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/systems-table/systems-table.tsx
+#: src/components/ui/data-table-selection.tsx
+#: src/components/ui/data-table-selection.tsx
 msgid "Clear"
 msgstr "지우기"
 
@@ -538,6 +618,10 @@ msgstr "풀을 클릭하여 vdev 및 데이터 세트 세부 정보를 확인하
 msgid "Click on a system to view more information."
 msgstr "더 많은 정보를 보려면 시스템을 클릭하세요."
 
+#: src/components/proxmox-table/proxmox-table.tsx
+msgid "Click on a VM or container to view more information."
+msgstr ""
+
 #: src/components/ui/input-copy.tsx
 msgid "Click to copy"
 msgstr "클릭하여 복사"
@@ -554,6 +638,15 @@ msgstr "다른 시스템과 비교"
 #: src/components/network-monitors-table/network-monitors-table.tsx
 msgid "Compare with other targets"
 msgstr "다른 대상과 비교"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Configuration"
+msgstr ""
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Configuration unavailable"
+msgstr ""
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Configure how you receive alert notifications."
@@ -653,6 +746,10 @@ msgstr "아래 에이전트의 설치 명령을 복사하거나 <0>범용 토큰
 msgid "Copy the<0>docker-compose.yml</0> content for the agent below, or register agents automatically with a <1>universal token</1>."
 msgstr "아래 에이전트의 <0>docker-compose.yml</0> 내용을 복사하거나 <1>범용 토큰</1>으로 에이전트를 자동으로 등록하세요."
 
+#: src/components/routes/settings/api-keys.tsx
+msgid "Copy this key now. It won't be shown again."
+msgstr ""
+
 #: src/components/token-value.tsx
 #: src/components/token-value.tsx
 msgid "Copy token"
@@ -668,6 +765,7 @@ msgid "Core"
 msgstr "코어"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "CPU"
@@ -676,6 +774,10 @@ msgstr "CPU"
 #: src/components/routes/system/cpu-sheet.tsx
 msgid "CPU Cores"
 msgstr "CPU 코어"
+
+#: src/components/routes/system/cpu-sheet.tsx
+msgid "CPU Frequency"
+msgstr ""
 
 #: src/lib/alerts.ts
 msgid "CPU I/O Wait"
@@ -697,12 +799,18 @@ msgstr "CPU 시간"
 msgid "CPU Time Breakdown"
 msgstr "CPU 시간 분배"
 
+#: src/components/containers-table/container-charts.tsx
+#: src/components/containers-table/container-charts.tsx
 #: src/components/routes/system/charts/cpu-charts.tsx
 #: src/components/routes/system/charts/cpu-charts.tsx
 #: src/components/routes/system/cpu-sheet.tsx
 #: src/lib/alerts.ts
 msgid "CPU Usage"
 msgstr "CPU 사용량"
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "CPU utilization of VMs and LXC containers"
+msgstr ""
 
 #: src/components/routes/settings/quiet-hours.tsx
 msgid "Create"
@@ -711,6 +819,11 @@ msgstr "생성"
 #: src/components/login/auth-form.tsx
 msgid "Create account"
 msgstr "계정 생성"
+
+#: src/components/routes/settings/api-keys.tsx
+#: src/components/routes/settings/api-keys.tsx
+msgid "Create API key"
+msgstr ""
 
 #. Context: date created
 #: src/components/alerts-history-columns.tsx
@@ -773,10 +886,20 @@ msgid "Default"
 msgstr "기본값"
 
 #: src/components/routes/settings/general.tsx
+msgid "Default chart value"
+msgstr ""
+
+#: src/components/routes/settings/general.tsx
+#: src/components/routes/settings/general.tsx
+msgid "Default page"
+msgstr ""
+
+#: src/components/routes/settings/general.tsx
 msgid "Default time period"
 msgstr "기본 기간"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/system/smart-table.tsx
@@ -800,15 +923,35 @@ msgstr "세부사항"
 msgid "Device"
 msgstr "장치"
 
+#: src/components/routes/system/charts/network-charts.tsx
+#: src/components/routes/system/network-sheet.tsx
+msgid "Discards Received"
+msgstr ""
+
+#: src/components/routes/system/charts/network-charts.tsx
+#: src/components/routes/system/network-sheet.tsx
+msgid "Discards Sent"
+msgstr ""
+
 #. Context: Battery state
 #: src/lib/i18n.ts
 msgid "Discharging"
 msgstr "방전 중"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Disk"
 msgstr "디스크"
+
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Disk I/O"
+msgstr ""
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Disk throughput of VMs and LXC containers"
+msgstr ""
 
 #: src/components/routes/settings/general.tsx
 msgid "Disk unit"
@@ -941,7 +1084,9 @@ msgstr "일시적"
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
+#: src/components/routes/settings/api-keys.tsx
 #: src/components/routes/settings/config-yaml.tsx
 #: src/components/routes/settings/heartbeat.tsx
 #: src/components/routes/settings/heartbeat.tsx
@@ -954,12 +1099,42 @@ msgstr "일시적"
 msgid "Error"
 msgstr "오류"
 
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "Errors & Discards"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Errors and discards per interface"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Errors on received packets per second on each interface"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Errors on sent packets per second on each interface"
+msgstr ""
+
+#: src/components/routes/system/charts/network-charts.tsx
+#: src/components/routes/system/network-sheet.tsx
+msgid "Errors Received"
+msgstr ""
+
+#: src/components/routes/system/charts/network-charts.tsx
+#: src/components/routes/system/network-sheet.tsx
+msgid "Errors Sent"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Every API key you have created will stop working immediately, and you will be signed out of other devices."
+msgstr ""
+
 #: src/components/routes/settings/heartbeat.tsx
 msgid "Example:"
 msgstr "예시:"
 
-#. placeholder {0}: alert.value
-#. placeholder {1}: info.unit
+#. placeholder {0}: shown.value
+#. placeholder {1}: shown.unit
 #. placeholder {2}: alert.min
 #: src/components/active-alerts.tsx
 msgid "Exceeds {0}{1} in last {2, plural, one {# minute} other {# minutes}}"
@@ -981,6 +1156,14 @@ msgstr "활성 종료됨"
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "Expired"
 msgstr "만료됨"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Expires {expires}"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Expires after"
+msgstr ""
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Expires after one hour or on hub restart."
@@ -1021,6 +1204,10 @@ msgstr "인증 실패"
 #: src/components/network-monitors-table/network-monitors-table.tsx
 msgid "Failed to delete monitors."
 msgstr "모니터를 삭제하지 못했습니다."
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Failed to load guest details"
+msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1064,6 +1251,7 @@ msgstr "팬"
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/system/chart-card.tsx
 #: src/components/routes/system/package-updates-table.tsx
@@ -1090,6 +1278,10 @@ msgstr "<0>{min}</0> {min, plural, one {분} other {분}} 동안"
 #: src/components/login/auth-form.tsx
 msgid "Forgot password?"
 msgstr "비밀번호를 잊으셨나요?"
+
+#: src/components/footer-repo-link.tsx
+msgid "Fork of Beszel"
+msgstr ""
 
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
@@ -1171,15 +1363,23 @@ msgstr "타임스탬프 숨기기"
 msgid "Hide token"
 msgstr "토큰 숨기기"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "High availability"
+msgstr ""
+
 #: src/components/add-system.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
-msgctxt "Button to copy install command"
-msgid "Homebrew command"
-msgstr "Homebrew 명령어"
+#~ msgctxt "Button to copy install command"
+#~ msgid "Homebrew command"
+#~ msgstr "Homebrew 명령어"
 
 #: src/components/add-system.tsx
 msgid "Host / IP"
 msgstr "호스트 / IP"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Hostname"
+msgstr ""
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "HTTP Method"
@@ -1246,6 +1446,15 @@ msgstr "간격(초)"
 msgid "Invalid email address."
 msgstr "잘못된 이메일 주소입니다."
 
+#: src/components/network-monitors-table/network-monitors-columns.tsx
+msgid "IP"
+msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#: src/components/network-monitors-table/network-monitors-columns.tsx
+msgid "IP Version"
+msgstr ""
+
 #: src/components/routes/settings/general.tsx
 msgid "Language"
 msgstr "언어"
@@ -1292,10 +1501,15 @@ msgstr "부하 평균"
 msgid "Load state"
 msgstr "로드 상태"
 
+#: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Loading..."
 msgstr "로딩 중..."
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Lock"
+msgstr ""
 
 #: src/components/navbar.tsx
 #: src/components/navbar.tsx
@@ -1352,6 +1566,8 @@ msgid "Manual setup instructions"
 msgstr "수동 설정 방법"
 
 #. Chart select field. Please try to keep this short.
+#. Chart select field. Please try to keep this short.
+#: src/components/routes/settings/general.tsx
 #: src/components/routes/system/chart-card.tsx
 msgid "Max 1 min"
 msgstr "1분간 최댓값"
@@ -1362,6 +1578,8 @@ msgid "Max 1h"
 msgstr "1시간 최대"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/info-bar.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1378,14 +1596,24 @@ msgstr "메모리 제한"
 msgid "Memory Peak"
 msgstr "메모리 최대값"
 
+#: src/components/containers-table/container-charts.tsx
+#: src/components/containers-table/container-charts.tsx
 #: src/components/routes/system/charts/memory-charts.tsx
 #: src/lib/alerts.ts
 msgid "Memory Usage"
 msgstr "메모리 사용량"
 
+#: src/components/containers-table/container-charts.tsx
+msgid "Memory usage of container"
+msgstr ""
+
 #: src/components/routes/system/charts/memory-charts.tsx
 msgid "Memory usage of containers"
 msgstr "컨테이너 메모리 사용량"
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Memory usage of VMs and LXC containers"
+msgstr ""
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
@@ -1419,12 +1647,14 @@ msgstr "마운트 지점"
 #: src/components/add-system.tsx
 #: src/components/alerts-history-columns.tsx
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Name"
 msgstr "이름"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Net"
 msgstr "네트워크"
@@ -1433,10 +1663,18 @@ msgstr "네트워크"
 msgid "Network"
 msgstr "네트워크"
 
+#: src/components/containers-table/container-charts.tsx
+msgid "Network I/O"
+msgstr ""
+
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Network Monitor"
 msgstr "네트워크 모니터"
+
+#: src/lib/alerts.ts
+msgid "Network Monitor Down"
+msgstr ""
 
 #: src/lib/alerts.ts
 msgid "Network Monitor Loss"
@@ -1449,8 +1687,13 @@ msgstr "네트워크 모니터 패킷 손실"
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/routes/monitors.tsx
+#: src/components/routes/settings/general.tsx
 msgid "Network Monitors"
 msgstr "네트워크 모니터"
+
+#: src/components/containers-table/container-charts.tsx
+msgid "Network traffic of container"
+msgstr ""
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Network traffic of containers"
@@ -1463,10 +1706,18 @@ msgstr "컨테이너 네트워크 트래픽"
 msgid "Network traffic of public interfaces"
 msgstr "공용 인터페이스의 네트워크 트래픽"
 
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Network traffic of VMs and LXC containers"
+msgstr ""
+
 #. Context: Bytes or bits
 #: src/components/routes/settings/general.tsx
 msgid "Network unit"
 msgstr "네트워크 단위"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Never"
+msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1477,6 +1728,10 @@ msgstr "아니오"
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "No detail data for this pool."
 msgstr "이 풀에 대한 상세 데이터가 없습니다."
+
+#: src/components/proxmox-table/proxmox-table.tsx
+msgid "No guests found."
+msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "No logs found."
@@ -1491,6 +1746,7 @@ msgstr "결과가 없습니다."
 #: src/components/containers-table/containers-table.tsx
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/smart-table.tsx
@@ -1515,6 +1771,10 @@ msgstr "대상을 찾을 수 없습니다."
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "None"
 msgstr "없음"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Notes"
+msgstr ""
 
 #: src/components/command-palette.tsx
 #: src/components/routes/settings/layout.tsx
@@ -1548,6 +1808,11 @@ msgstr "하나 이상의 컨테이너가 비정상 상태입니다"
 msgid "One or more monitors exceed {0}% loss"
 msgstr "하나 이상의 모니터에서 패킷 손실률이 {0}%를 초과했습니다"
 
+#. placeholder {0}: alert.value
+#: src/components/active-alerts.tsx
+msgid "One or more monitors failed {0, plural, one {# check} other {# checks}} in a row"
+msgstr ""
+
 #: src/lib/alerts.ts
 msgid "One or more services are in a failed state"
 msgstr "하나 이상의 서비스가 실패 상태입니다"
@@ -1572,6 +1837,10 @@ msgid "Open menu"
 msgstr "메뉴 열기"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Optional. Defaults to any status code below 400."
+msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Optional. Defaults to the agent's system resolver."
 msgstr "선택 사항. 기본값은 에이전트의 시스템 리졸버입니다."
 
@@ -1579,11 +1848,23 @@ msgstr "선택 사항. 기본값은 에이전트의 시스템 리졸버입니다
 msgid "Or continue with"
 msgstr "또는 아래 항목으로 진행하기"
 
+#: src/components/systems-table/systems-table-columns.tsx
+msgid "OS"
+msgstr ""
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "OS type"
+msgstr ""
+
 #. Package version
 #: src/components/routes/system/cpu-sheet.tsx
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Other"
 msgstr "기타"
+
+#: src/components/containers-table/containers-table.tsx
+msgid "Overview"
+msgstr ""
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "Overwrite existing alerts"
@@ -1598,10 +1879,43 @@ msgstr "패키지"
 msgid "Package Updates"
 msgstr "패키지 업데이트"
 
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "Packet errors and discards per second on public interfaces"
+msgstr ""
+
 #: src/components/routes/system/charts/monitors-charts.tsx
 msgid "Packet loss (%)"
 msgstr "패킷 손실(%)"
 
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "Packets"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Packets per interface"
+msgstr ""
+
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "Packets per second on public interfaces"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Packets Received"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Packets received per second on each interface"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Packets Sent"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Packets sent per second on each interface"
+msgstr ""
+
+#: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
@@ -1614,6 +1928,10 @@ msgstr "페이지"
 #: src/components/ui/data-table-pagination.tsx
 msgid "Page {0} of {1}"
 msgstr "{1}페이지 중 {0}페이지"
+
+#: src/components/routes/settings/general.tsx
+msgid "Page that opens when you log in or visit the dashboard root."
+msgstr ""
 
 #: src/components/command-palette.tsx
 msgid "Pages / Settings"
@@ -1650,10 +1968,12 @@ msgid "Patch"
 msgstr "패치"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/system-actions-button.tsx
 msgid "Pause"
 msgstr "일시 중지"
 
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Paused"
 msgstr "일시 정지됨"
@@ -1671,6 +1991,10 @@ msgstr "페이로드 형식"
 msgid "Per-core average utilization"
 msgstr "코어별 평균 사용률"
 
+#: src/components/routes/system/cpu-sheet.tsx
+msgid "Per-core frequency"
+msgstr ""
+
 #: src/components/routes/system/charts/disk-charts.tsx
 msgid "Percent of time the disk is busy with I/O"
 msgstr "디스크가 I/O로 바쁜 시간의 비율"
@@ -1686,6 +2010,16 @@ msgstr "영구적"
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Persistence"
 msgstr "지속성"
+
+#. Held back by a phased update rollout
+#: src/components/routes/system/package-updates-table.tsx
+msgid "Phased"
+msgstr ""
+
+#. Held back by a phased update rollout
+#: src/components/routes/system/package-updates-table.tsx
+msgid "Phased: {phasedCount}"
+msgstr ""
 
 #: src/components/routes/system/raw-capacity-label.tsx
 msgid "Physical device space. True usable capacity is unknown. Pool disk usage alerts are disabled."
@@ -1760,15 +2094,53 @@ msgstr "기록된 시간의 정확한 사용량"
 msgid "Preferred Language"
 msgstr "선호 언어"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Pressure"
+msgstr ""
+
+#: src/components/routes/system/charts/processes-chart.tsx
+#~ msgid "Process counts by state"
+#~ msgstr ""
+
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Process started"
 msgstr "프로세스 시작됨"
+
+#: src/components/routes/system/charts/gpu-charts.tsx
+#: src/components/routes/system/charts/processes-chart.tsx
+#~ msgid "Processes"
+#~ msgstr ""
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "Protocol"
 msgstr "프로토콜"
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Proxmox CPU Usage"
+msgstr ""
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Proxmox Disk I/O"
+msgstr ""
+
+#: src/components/command-palette.tsx
+#: src/components/navbar.tsx
+#: src/components/navbar.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
+#: src/components/routes/proxmox.tsx
+msgid "Proxmox Guests"
+msgstr ""
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Proxmox Memory Usage"
+msgstr ""
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Proxmox Network I/O"
+msgstr ""
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Public key"
@@ -1801,6 +2173,11 @@ msgid "Raw usage of storage pool {displayName}"
 msgstr "스토리지 풀 {displayName}의 원시 사용량"
 
 #. Disk read
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "read"
+msgstr ""
+
+#. Disk read
 #. Disk read
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/storage-pool-charts.tsx
@@ -1815,9 +2192,15 @@ msgstr "읽기"
 msgid "Read errors"
 msgstr "읽기 오류"
 
+#: src/components/containers-table/container-charts.tsx
+#: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Received"
 msgstr "수신됨"
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Received packets discarded per second on each interface"
+msgstr ""
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/logs-display.tsx
@@ -1874,6 +2257,7 @@ msgid "Restarts"
 msgstr "재시작 횟수"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/system-actions-button.tsx
 msgid "Resume"
 msgstr "재개"
@@ -1887,6 +2271,26 @@ msgstr "토큰 표시"
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Revision"
 msgstr "리비전"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoke"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoke all API keys"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoke all API keys?"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoke API keys"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoking invalidates all of your API keys and signs you out of other devices. Changing your password has the same effect."
+msgstr ""
 
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/disk-charts.tsx
@@ -1902,6 +2306,10 @@ msgstr "토큰 회전"
 #: src/components/ui/data-table-pagination.tsx
 msgid "Rows per page"
 msgstr "페이지당 행 수"
+
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Running"
+msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Runtime Metrics"
@@ -1991,7 +2399,7 @@ msgid "Select a system"
 msgstr "시스템 선택"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
-#: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/ui/data-table-selection.tsx
 msgid "Select all"
 msgstr "모두 선택"
 
@@ -2023,9 +2431,19 @@ msgstr "외부 모니터링 서비스에 주기적으로 아웃바운드 핑을 
 msgid "Send test heartbeat"
 msgstr "테스트 하트비트 전송"
 
+#: src/components/routes/settings/api-keys.tsx
+msgid "Send the key in the <0>Authorization</0> header of each request:"
+msgstr ""
+
+#: src/components/containers-table/container-charts.tsx
+#: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Sent"
 msgstr "보냄"
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Sent packets discarded per second on each interface"
+msgstr ""
 
 #: src/components/routes/system/smart-table.tsx
 msgid "Serial Number"
@@ -2074,6 +2492,10 @@ msgstr "로그인"
 msgid "Signal strength of connected Wi-Fi interfaces"
 msgstr "연결된 Wi-Fi 인터페이스의 신호 강도"
 
+#: src/components/routes/system/charts/processes-chart.tsx
+#~ msgid "Sleeping"
+#~ msgstr ""
+
 #: src/components/command-palette.tsx
 msgid "SMTP settings"
 msgstr "SMTP 설정"
@@ -2097,6 +2519,8 @@ msgid "State"
 msgstr "상태"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systems-table/systems-table.tsx
@@ -2104,9 +2528,25 @@ msgstr "상태"
 msgid "Status"
 msgstr "상태"
 
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Stopped"
+msgstr ""
+
 #: src/components/systemd-table/systemd-table-columns.tsx
 msgid "Sub State"
 msgstr "하위 상태"
+
+#: src/components/footer-repo-link.tsx
+msgid "Support"
+msgstr ""
+
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Suspended"
+msgstr ""
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Swap"
+msgstr ""
 
 #: src/components/routes/system/charts/memory-charts.tsx
 msgid "Swap space used by the system"
@@ -2126,6 +2566,7 @@ msgstr "테마 전환"
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
@@ -2168,6 +2609,11 @@ msgctxt "Tabs system layout option"
 msgid "Tabs"
 msgstr "탭"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Tags"
+msgstr ""
+
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
@@ -2176,8 +2622,13 @@ msgstr "대상"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
-msgid "target[,protocol[,port[,interval[,server]]]]"
+msgid "target[,protocol[,port[,interval[,server[,ipv4|ipv6[,statusCodes]]]]]]"
 msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#~ msgid "target[,protocol[,port[,interval[,server]]]]"
+#~ msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Tasks"
@@ -2304,6 +2755,7 @@ msgstr "읽기/쓰기에 소요된 총 시간 (100%를 초과할 수 있음)"
 msgid "Total: {0}"
 msgstr "총: {0}"
 
+#: src/components/routes/system/smart-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Triggered by"
 msgstr "트리거 대상"
@@ -2345,6 +2797,10 @@ msgid "Triggers when battery charge drops below a threshold"
 msgstr "배터리 충전량이 임계값 아래로 떨어질 때 트리거됩니다."
 
 #: src/lib/alerts.ts
+msgid "Triggers when checks fail several times in a row"
+msgstr ""
+
+#: src/lib/alerts.ts
 msgid "Triggers when combined up/down exceeds a threshold"
 msgstr "업로드와 다운로드 대역폭의 합이 임계값을 초과할 때 트리거됩니다."
 
@@ -2380,12 +2836,17 @@ msgstr "시스템의 전원이 켜지거나 꺼질때 트리거됩니다."
 msgid "Triggers when usage of any disk exceeds a threshold"
 msgstr "디스크 사용량이 임계값을 초과할 때 트리거됩니다."
 
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "Type"
 msgstr "유형"
+
+#: src/components/proxmox-table/proxmox-table.tsx
+msgid "Unable to get Proxmox guests from {names}. Check the agent logs for details."
+msgstr ""
 
 #: src/lib/alerts.ts
 msgid "Unhealthy"
@@ -2407,6 +2868,7 @@ msgid "Universal token"
 msgstr "범용 토큰"
 
 #. Context: Battery state
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 #: src/lib/i18n.ts
@@ -2440,6 +2902,7 @@ msgstr "업데이트"
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
@@ -2459,11 +2922,14 @@ msgstr "업데이트"
 msgid "Upload"
 msgstr "업로드"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/info-bar.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Uptime"
 msgstr "가동시간"
 
+#: src/components/containers-table/containers-table.tsx
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/gpu-charts.tsx
@@ -2500,9 +2966,25 @@ msgctxt "Disk I/O utilization"
 msgid "Utilization"
 msgstr "사용률"
 
+#: src/components/routes/system/charts/gpu-charts.tsx
+#~ msgid "Utilization by container, service, or process"
+#~ msgstr ""
+
 #: src/components/alerts-history-columns.tsx
 msgid "Value"
 msgstr "값"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "vCPUs"
+msgstr ""
+
+#: src/components/login/auth-form.tsx
+msgid "Vial supports OpenID Connect and many OAuth2 authentication providers."
+msgstr "Vial은 OpenID Connect 및 많은 OAuth2 인증 제공자를 지원합니다."
+
+#: src/components/routes/settings/notifications.tsx
+msgid "Vial uses <0>Shoutrrr</0> to integrate with popular notification services."
+msgstr "Vial은 여러 인기 있는 알림 서비스와 연동하기 위해 <0>Shoutrrr</0>을 이용합니다."
 
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/routes/system/info-bar.tsx
@@ -2572,9 +3054,14 @@ msgstr "Wi-Fi 신호"
 
 #: src/components/add-system.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
-msgctxt "Button to copy install command"
-msgid "Windows command"
-msgstr "Windows 명령어"
+#~ msgctxt "Button to copy install command"
+#~ msgid "Windows command"
+#~ msgstr "Windows 명령어"
+
+#. Disk write
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "write"
+msgstr ""
 
 #. Disk write
 #. Disk write
@@ -2608,3 +3095,7 @@ msgstr "예"
 #: src/components/routes/settings/layout.tsx
 msgid "Your user settings have been updated."
 msgstr "사용자 설정이 업데이트되었습니다."
+
+#: src/components/routes/system/charts/processes-chart.tsx
+#~ msgid "Zombie"
+#~ msgstr ""

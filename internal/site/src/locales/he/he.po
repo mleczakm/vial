@@ -65,6 +65,10 @@ msgstr "{count, plural, one {{countString} שעה} two {{countString} שעות} 
 msgid "{count, plural, one {{countString} minute} few {{countString} minutes} many {{countString} minutes} other {{countString} minutes}}"
 msgstr "{count, plural, one {{countString} דקה} two {{countString} דקות} other {{countString} דקות}}"
 
+#: src/components/ui/data-table-selection.tsx
+msgid "{count} selected"
+msgstr ""
+
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "{daysLeft, plural, one {# day} other {# days}}"
 msgstr "{daysLeft, plural, one {יום #} two {# ימים} other {# ימים}}"
@@ -97,9 +101,13 @@ msgstr "{totalCount, plural, one {שירות #} two {# שירותים} other {# 
 msgid "{value, plural, one {# day} other {# days}}"
 msgstr "{value, plural, one {יום #} two {יומיים} other {# ימים}}"
 
+#: src/components/alerts-history-columns.tsx
+msgid "{value, plural, one {# failed check} other {# failed checks}}"
+msgstr ""
+
 #: src/lib/utils.ts
-msgid "1 hour"
-msgstr "שעה"
+#~ msgid "1 hour"
+#~ msgstr "שעה"
 
 #. Load average
 #: src/components/routes/system/charts/load-average-chart.tsx
@@ -107,16 +115,20 @@ msgid "1 min"
 msgstr "דקה אחת"
 
 #: src/lib/utils.ts
-msgid "1 minute"
-msgstr "דקה אחת"
+#~ msgid "1 minute"
+#~ msgstr "דקה אחת"
 
 #: src/lib/utils.ts
-msgid "1 week"
-msgstr "שבוע אחד"
+#~ msgid "1 week"
+#~ msgstr "שבוע אחד"
 
 #: src/lib/utils.ts
-msgid "12 hours"
-msgstr "12 שע׳"
+msgid "1 year"
+msgstr ""
+
+#: src/lib/utils.ts
+#~ msgid "12 hours"
+#~ msgstr "12 שע׳"
 
 #. Load average
 #: src/components/routes/system/charts/load-average-chart.tsx
@@ -124,17 +136,33 @@ msgid "15 min"
 msgstr "15 דק׳"
 
 #: src/lib/utils.ts
-msgid "24 hours"
-msgstr "24 שעות"
+msgid "2 years"
+msgstr ""
 
 #: src/lib/utils.ts
-msgid "30 days"
-msgstr "30 ימים"
+#~ msgid "24 hours"
+#~ msgstr "24 שעות"
+
+#: src/lib/utils.ts
+#~ msgid "30 days"
+#~ msgstr "30 ימים"
 
 #. Load average
 #: src/components/routes/system/charts/load-average-chart.tsx
 msgid "5 min"
 msgstr "5 דק'"
+
+#: src/lib/utils.ts
+msgid "5 years"
+msgstr ""
+
+#: src/lib/utils.ts
+msgid "6 months"
+msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Accepted status codes"
+msgstr ""
 
 #. Table column
 #: src/components/routes/settings/quiet-hours.tsx
@@ -202,6 +230,10 @@ msgstr "מנהל"
 msgid "After"
 msgstr "אחרי"
 
+#: src/components/alerts/alerts-sheet.tsx
+msgid "After <0>{value, plural, one {# failed check} other {# failed checks}}</0> in a row"
+msgstr ""
+
 #: src/components/routes/settings/heartbeat.tsx
 msgid "After setting the environment variables, restart your Vial hub for changes to take effect."
 msgstr "לאחר הגדרת משתני הסביבה, יש להפעיל את ה־Vial hub שלך מחדש כדי שהשינויים ייכנסו לתוקף."
@@ -227,17 +259,38 @@ msgstr "התראות"
 #: src/components/navbar.tsx
 #: src/components/navbar.tsx
 #: src/components/routes/containers.tsx
+#: src/components/routes/settings/general.tsx
 msgid "All Containers"
 msgstr "כל הקונטיינרים"
 
 #: src/components/alerts/alerts-sheet.tsx
 #: src/components/command-palette.tsx
+#: src/components/navbar.tsx
+#: src/components/navbar.tsx
 #: src/components/routes/home.tsx
+#: src/components/routes/settings/general.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/systems-table/systems-table.tsx
 #: src/components/systems-table/systems-table.tsx
 msgid "All Systems"
 msgstr "כל המערכות"
+
+#: src/components/systems-table/systems-table-columns.tsx
+msgid "AP · client avg"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "API key"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+#: src/components/routes/settings/layout.tsx
+msgid "API Keys"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "API keys let scripts and integrations use the Vial API as your user. A key has the same access as your account and works until it expires or is revoked."
+msgstr ""
 
 #: src/components/system-actions-button.tsx
 msgid "Are you sure you want to delete {name}?"
@@ -248,23 +301,33 @@ msgstr "האם אתה בטוח שברצונך למחוק את {name}?"
 msgid "Are you sure?"
 msgstr "האם אתה בטוח?"
 
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#: src/components/network-monitors-table/network-monitors-columns.tsx
+msgid "Auto"
+msgstr ""
+
 #: src/components/copy-to-clipboard.tsx
 msgid "Automatic copy requires a secure context."
 msgstr "העתקה אוטומטית דורשת הקשר מאובטח."
-
-#: src/components/routes/system/storage-pools-table.tsx
-msgctxt "Disk space available"
-msgid "Available"
-msgstr "זמין"
 
 #. Package version available to install
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Available"
 msgstr "זמין"
 
+#: src/components/routes/system/storage-pools-table.tsx
+msgctxt "Disk space available"
+msgid "Available"
+msgstr "זמין"
+
+#: src/components/routes/settings/general.tsx
 #: src/components/routes/system/chart-card.tsx
 msgid "Average"
 msgstr "ממוצע"
+
+#: src/components/containers-table/container-charts.tsx
+msgid "Average CPU utilization"
+msgstr ""
 
 #: src/components/routes/system/charts/cpu-charts.tsx
 msgid "Average CPU utilization of containers"
@@ -322,6 +385,10 @@ msgstr "ממוצע שעה אחת"
 msgid "Backups"
 msgstr "גיבויים"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Balloon minimum"
+msgstr ""
+
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/lib/alerts.ts
 msgid "Bandwidth"
@@ -350,20 +417,12 @@ msgstr "הפך ללא פעיל"
 msgid "Before"
 msgstr "לפני"
 
-#. placeholder {0}: alert.value
-#. placeholder {1}: info.unit
+#. placeholder {0}: shown.value
+#. placeholder {1}: shown.unit
 #. placeholder {2}: alert.min
 #: src/components/active-alerts.tsx
 msgid "Below {0}{1} in last {2, plural, one {# minute} other {# minutes}}"
 msgstr "מתחת ל־{0}{1} ב{2, plural, one {דקה האחרונה} other {־# הדקות האחרונות}}"
-
-#: src/components/login/auth-form.tsx
-msgid "Vial supports OpenID Connect and many OAuth2 authentication providers."
-msgstr "Vial תומך ב-OpenID Connect ובספקי אימות רבים של OAuth2."
-
-#: src/components/routes/settings/notifications.tsx
-msgid "Vial uses <0>Shoutrrr</0> to integrate with popular notification services."
-msgstr "Vial משתמש ב-<0>Shoutrrr</0> לשילוב עם שירותי התראות פופולריים."
 
 #: src/components/add-system.tsx
 msgid "Binary"
@@ -373,6 +432,10 @@ msgstr "בינרי"
 #: src/components/routes/settings/general.tsx
 msgid "Bits (Kbps, Mbps, Gbps)"
 msgstr "ביטים (Kbps, Mbps, Gbps)"
+
+#: src/components/routes/system/charts/processes-chart.tsx
+#~ msgid "Blocked"
+#~ msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Boot state"
@@ -389,8 +452,13 @@ msgstr "הוספה מרוכזת של {foo}"
 
 #: src/components/routes/settings/general.tsx
 #: src/components/routes/settings/general.tsx
-msgid "Bytes (KB/s, MB/s, GB/s)"
-msgstr "בתים (KB/s, MB/s, GB/s)"
+#~ msgid "Bytes (KB/s, MB/s, GB/s)"
+#~ msgstr "בתים (KB/s, MB/s, GB/s)"
+
+#: src/components/routes/settings/general.tsx
+#: src/components/routes/settings/general.tsx
+msgid "Bytes (KiB/s, MiB/s, GiB/s)"
+msgstr ""
 
 #: src/components/routes/system/charts/memory-charts.tsx
 msgid "Cache / Buffers"
@@ -410,6 +478,7 @@ msgstr "יכול לעצור"
 
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
+#: src/components/routes/settings/api-keys.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/system-actions-button.tsx
 msgid "Cancel"
@@ -500,17 +569,28 @@ msgstr "בדוק את שירות ההתראות שלך"
 msgid "Checked {0}"
 msgstr "נבדק {0}"
 
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Checks that an A record exists."
+msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Checks that an AAAA record exists."
+msgstr ""
+
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "Checksum errors"
 msgstr "שגיאות סכום ביקורת"
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/systems-table/systems-table.tsx
+#: src/components/ui/data-table-selection.tsx
+#: src/components/ui/data-table-selection.tsx
 msgid "Clear"
 msgstr "נקה"
 
@@ -538,6 +618,10 @@ msgstr "לחצו על מאגר כדי להציג פרטי vdev ומערכי נת
 msgid "Click on a system to view more information."
 msgstr "לחץ על מערכת כדי לצפות במידע נוסף."
 
+#: src/components/proxmox-table/proxmox-table.tsx
+msgid "Click on a VM or container to view more information."
+msgstr ""
+
 #: src/components/ui/input-copy.tsx
 msgid "Click to copy"
 msgstr "לחץ כדי להעתיק"
@@ -554,6 +638,15 @@ msgstr "השווה למערכות אחרות"
 #: src/components/network-monitors-table/network-monitors-table.tsx
 msgid "Compare with other targets"
 msgstr "השווה ליעדים אחרים"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Configuration"
+msgstr ""
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Configuration unavailable"
+msgstr ""
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Configure how you receive alert notifications."
@@ -653,6 +746,10 @@ msgstr "העתק את פקודת ההתקנה עבור הסוכן למטה, או
 msgid "Copy the<0>docker-compose.yml</0> content for the agent below, or register agents automatically with a <1>universal token</1>."
 msgstr "העתק את תוכן ה-<0>docker-compose.yml</0> עבור הסוכן למטה, או רשום סוכנים אוטומטית עם <1>token אוניברסלי</1>."
 
+#: src/components/routes/settings/api-keys.tsx
+msgid "Copy this key now. It won't be shown again."
+msgstr ""
+
 #: src/components/token-value.tsx
 #: src/components/token-value.tsx
 msgid "Copy token"
@@ -668,6 +765,7 @@ msgid "Core"
 msgstr "ליבה"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "CPU"
@@ -676,6 +774,10 @@ msgstr "CPU"
 #: src/components/routes/system/cpu-sheet.tsx
 msgid "CPU Cores"
 msgstr "ליבות CPU"
+
+#: src/components/routes/system/cpu-sheet.tsx
+msgid "CPU Frequency"
+msgstr ""
 
 #: src/lib/alerts.ts
 msgid "CPU I/O Wait"
@@ -697,12 +799,18 @@ msgstr "זמן CPU"
 msgid "CPU Time Breakdown"
 msgstr "פירוט זמן CPU"
 
+#: src/components/containers-table/container-charts.tsx
+#: src/components/containers-table/container-charts.tsx
 #: src/components/routes/system/charts/cpu-charts.tsx
 #: src/components/routes/system/charts/cpu-charts.tsx
 #: src/components/routes/system/cpu-sheet.tsx
 #: src/lib/alerts.ts
 msgid "CPU Usage"
 msgstr "שימוש CPU"
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "CPU utilization of VMs and LXC containers"
+msgstr ""
 
 #: src/components/routes/settings/quiet-hours.tsx
 msgid "Create"
@@ -711,6 +819,11 @@ msgstr "צור"
 #: src/components/login/auth-form.tsx
 msgid "Create account"
 msgstr "צור חשבון"
+
+#: src/components/routes/settings/api-keys.tsx
+#: src/components/routes/settings/api-keys.tsx
+msgid "Create API key"
+msgstr ""
 
 #. Context: date created
 #: src/components/alerts-history-columns.tsx
@@ -773,10 +886,20 @@ msgid "Default"
 msgstr "ברירת מחדל"
 
 #: src/components/routes/settings/general.tsx
+msgid "Default chart value"
+msgstr ""
+
+#: src/components/routes/settings/general.tsx
+#: src/components/routes/settings/general.tsx
+msgid "Default page"
+msgstr ""
+
+#: src/components/routes/settings/general.tsx
 msgid "Default time period"
 msgstr "תקופת זמן ברירת מחדל"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/system/smart-table.tsx
@@ -800,15 +923,35 @@ msgstr "פרט"
 msgid "Device"
 msgstr "התקן"
 
+#: src/components/routes/system/charts/network-charts.tsx
+#: src/components/routes/system/network-sheet.tsx
+msgid "Discards Received"
+msgstr ""
+
+#: src/components/routes/system/charts/network-charts.tsx
+#: src/components/routes/system/network-sheet.tsx
+msgid "Discards Sent"
+msgstr ""
+
 #. Context: Battery state
 #: src/lib/i18n.ts
 msgid "Discharging"
 msgstr "בפריקה"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Disk"
 msgstr "דיסק"
+
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Disk I/O"
+msgstr ""
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Disk throughput of VMs and LXC containers"
+msgstr ""
 
 #: src/components/routes/settings/general.tsx
 msgid "Disk unit"
@@ -941,7 +1084,9 @@ msgstr "זמני"
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
+#: src/components/routes/settings/api-keys.tsx
 #: src/components/routes/settings/config-yaml.tsx
 #: src/components/routes/settings/heartbeat.tsx
 #: src/components/routes/settings/heartbeat.tsx
@@ -954,12 +1099,42 @@ msgstr "זמני"
 msgid "Error"
 msgstr "שגיאה"
 
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "Errors & Discards"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Errors and discards per interface"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Errors on received packets per second on each interface"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Errors on sent packets per second on each interface"
+msgstr ""
+
+#: src/components/routes/system/charts/network-charts.tsx
+#: src/components/routes/system/network-sheet.tsx
+msgid "Errors Received"
+msgstr ""
+
+#: src/components/routes/system/charts/network-charts.tsx
+#: src/components/routes/system/network-sheet.tsx
+msgid "Errors Sent"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Every API key you have created will stop working immediately, and you will be signed out of other devices."
+msgstr ""
+
 #: src/components/routes/settings/heartbeat.tsx
 msgid "Example:"
 msgstr "דוגמה:"
 
-#. placeholder {0}: alert.value
-#. placeholder {1}: info.unit
+#. placeholder {0}: shown.value
+#. placeholder {1}: shown.unit
 #. placeholder {2}: alert.min
 #: src/components/active-alerts.tsx
 msgid "Exceeds {0}{1} in last {2, plural, one {# minute} other {# minutes}}"
@@ -981,6 +1156,14 @@ msgstr "יצא פעיל"
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "Expired"
 msgstr "פג תוקף"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Expires {expires}"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Expires after"
+msgstr ""
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Expires after one hour or on hub restart."
@@ -1021,6 +1204,10 @@ msgstr "אימות נכשל"
 #: src/components/network-monitors-table/network-monitors-table.tsx
 msgid "Failed to delete monitors."
 msgstr "מחיקת המנטרים נכשלה."
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Failed to load guest details"
+msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1064,6 +1251,7 @@ msgstr "מאווררים"
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/system/chart-card.tsx
 #: src/components/routes/system/package-updates-table.tsx
@@ -1090,6 +1278,10 @@ msgstr "למשך <0>{min}</0> {min, plural, one {דקה} other {דקות}}"
 #: src/components/login/auth-form.tsx
 msgid "Forgot password?"
 msgstr "שכחת סיסמה?"
+
+#: src/components/footer-repo-link.tsx
+msgid "Fork of Beszel"
+msgstr ""
 
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
@@ -1171,15 +1363,23 @@ msgstr "הסתר חותמות זמן"
 msgid "Hide token"
 msgstr "הסתר אסימון"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "High availability"
+msgstr ""
+
 #: src/components/add-system.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
-msgctxt "Button to copy install command"
-msgid "Homebrew command"
-msgstr "פקודת Homebrew"
+#~ msgctxt "Button to copy install command"
+#~ msgid "Homebrew command"
+#~ msgstr "פקודת Homebrew"
 
 #: src/components/add-system.tsx
 msgid "Host / IP"
 msgstr "מארח / IP"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Hostname"
+msgstr ""
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "HTTP Method"
@@ -1246,6 +1446,15 @@ msgstr "מרווח (שניות)"
 msgid "Invalid email address."
 msgstr "כתובת אימייל לא תקינה."
 
+#: src/components/network-monitors-table/network-monitors-columns.tsx
+msgid "IP"
+msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#: src/components/network-monitors-table/network-monitors-columns.tsx
+msgid "IP Version"
+msgstr ""
+
 #: src/components/routes/settings/general.tsx
 msgid "Language"
 msgstr "שפה"
@@ -1292,10 +1501,15 @@ msgstr "ממוצע עומס"
 msgid "Load state"
 msgstr "מצב עומס"
 
+#: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Loading..."
 msgstr "טוען..."
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Lock"
+msgstr ""
 
 #: src/components/navbar.tsx
 #: src/components/navbar.tsx
@@ -1352,6 +1566,8 @@ msgid "Manual setup instructions"
 msgstr "הוראות התקנה ידניות"
 
 #. Chart select field. Please try to keep this short.
+#. Chart select field. Please try to keep this short.
+#: src/components/routes/settings/general.tsx
 #: src/components/routes/system/chart-card.tsx
 msgid "Max 1 min"
 msgstr "מקס 1 דק'"
@@ -1362,6 +1578,8 @@ msgid "Max 1h"
 msgstr "מקסימום שעה אחת"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/info-bar.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1378,14 +1596,24 @@ msgstr "גבול זיכרון"
 msgid "Memory Peak"
 msgstr "שיא זיכרון"
 
+#: src/components/containers-table/container-charts.tsx
+#: src/components/containers-table/container-charts.tsx
 #: src/components/routes/system/charts/memory-charts.tsx
 #: src/lib/alerts.ts
 msgid "Memory Usage"
 msgstr "שימוש בזיכרון"
 
+#: src/components/containers-table/container-charts.tsx
+msgid "Memory usage of container"
+msgstr ""
+
 #: src/components/routes/system/charts/memory-charts.tsx
 msgid "Memory usage of containers"
 msgstr "שימוש בזיכרון של קונטיינרים"
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Memory usage of VMs and LXC containers"
+msgstr ""
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
@@ -1419,12 +1647,14 @@ msgstr "נקודת עגינה"
 #: src/components/add-system.tsx
 #: src/components/alerts-history-columns.tsx
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Name"
 msgstr "שם"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Net"
 msgstr "רשת"
@@ -1433,10 +1663,18 @@ msgstr "רשת"
 msgid "Network"
 msgstr "רשת"
 
+#: src/components/containers-table/container-charts.tsx
+msgid "Network I/O"
+msgstr ""
+
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Network Monitor"
 msgstr "מנטר רשת"
+
+#: src/lib/alerts.ts
+msgid "Network Monitor Down"
+msgstr ""
 
 #: src/lib/alerts.ts
 msgid "Network Monitor Loss"
@@ -1449,8 +1687,13 @@ msgstr "אובדן מנטר רשת"
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/routes/monitors.tsx
+#: src/components/routes/settings/general.tsx
 msgid "Network Monitors"
 msgstr "מנטרי רשת"
+
+#: src/components/containers-table/container-charts.tsx
+msgid "Network traffic of container"
+msgstr ""
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Network traffic of containers"
@@ -1463,10 +1706,18 @@ msgstr "תעבורת רשת של קונטיינרים"
 msgid "Network traffic of public interfaces"
 msgstr "תעבורת רשת של ממשקים ציבוריים"
 
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Network traffic of VMs and LXC containers"
+msgstr ""
+
 #. Context: Bytes or bits
 #: src/components/routes/settings/general.tsx
 msgid "Network unit"
 msgstr "יחידת רשת"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Never"
+msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1477,6 +1728,10 @@ msgstr "לא"
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "No detail data for this pool."
 msgstr "אין נתונים מפורטים עבור מאגר זה."
+
+#: src/components/proxmox-table/proxmox-table.tsx
+msgid "No guests found."
+msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "No logs found."
@@ -1491,6 +1746,7 @@ msgstr "לא נמצאו תוצאות."
 #: src/components/containers-table/containers-table.tsx
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/smart-table.tsx
@@ -1515,6 +1771,10 @@ msgstr "לא נמצאו יעדים."
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "None"
 msgstr "ללא"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Notes"
+msgstr ""
 
 #: src/components/command-palette.tsx
 #: src/components/routes/settings/layout.tsx
@@ -1548,6 +1808,11 @@ msgstr "קונטיינר אחד או יותר אינם תקינים"
 msgid "One or more monitors exceed {0}% loss"
 msgstr "מנטר אחד או יותר חורגים מאובדן של {0}%"
 
+#. placeholder {0}: alert.value
+#: src/components/active-alerts.tsx
+msgid "One or more monitors failed {0, plural, one {# check} other {# checks}} in a row"
+msgstr ""
+
 #: src/lib/alerts.ts
 msgid "One or more services are in a failed state"
 msgstr "שירות אחד או יותר נמצאים במצב כשל"
@@ -1572,6 +1837,10 @@ msgid "Open menu"
 msgstr "פתח תפריט"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Optional. Defaults to any status code below 400."
+msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Optional. Defaults to the agent's system resolver."
 msgstr "אופציונלי. ברירת המחדל היא הפותר (resolver) של מערכת הסוכן."
 
@@ -1579,11 +1848,23 @@ msgstr "אופציונלי. ברירת המחדל היא הפותר (resolver) �
 msgid "Or continue with"
 msgstr "או המשך עם"
 
+#: src/components/systems-table/systems-table-columns.tsx
+msgid "OS"
+msgstr ""
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "OS type"
+msgstr ""
+
 #. Package version
 #: src/components/routes/system/cpu-sheet.tsx
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Other"
 msgstr "אחר"
+
+#: src/components/containers-table/containers-table.tsx
+msgid "Overview"
+msgstr ""
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "Overwrite existing alerts"
@@ -1598,10 +1879,43 @@ msgstr "חבילה"
 msgid "Package Updates"
 msgstr "עדכוני חבילות"
 
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "Packet errors and discards per second on public interfaces"
+msgstr ""
+
 #: src/components/routes/system/charts/monitors-charts.tsx
 msgid "Packet loss (%)"
 msgstr "אובדן מנות (%)"
 
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "Packets"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Packets per interface"
+msgstr ""
+
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "Packets per second on public interfaces"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Packets Received"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Packets received per second on each interface"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Packets Sent"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Packets sent per second on each interface"
+msgstr ""
+
+#: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
@@ -1614,6 +1928,10 @@ msgstr "עמוד"
 #: src/components/ui/data-table-pagination.tsx
 msgid "Page {0} of {1}"
 msgstr "עמוד {0} מתוך {1}"
+
+#: src/components/routes/settings/general.tsx
+msgid "Page that opens when you log in or visit the dashboard root."
+msgstr ""
 
 #: src/components/command-palette.tsx
 msgid "Pages / Settings"
@@ -1650,10 +1968,12 @@ msgid "Patch"
 msgstr "תיקון"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/system-actions-button.tsx
 msgid "Pause"
 msgstr "השהה"
 
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Paused"
 msgstr "מושהה"
@@ -1671,6 +1991,10 @@ msgstr "תבנית מטען (Payload)"
 msgid "Per-core average utilization"
 msgstr "ניצול ממוצע לליבה"
 
+#: src/components/routes/system/cpu-sheet.tsx
+msgid "Per-core frequency"
+msgstr ""
+
 #: src/components/routes/system/charts/disk-charts.tsx
 msgid "Percent of time the disk is busy with I/O"
 msgstr "אחוז הזמן שבו הדיסק עסוק בפעולות קלט/פלט"
@@ -1686,6 +2010,16 @@ msgstr "קבוע"
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Persistence"
 msgstr "עקביות"
+
+#. Held back by a phased update rollout
+#: src/components/routes/system/package-updates-table.tsx
+msgid "Phased"
+msgstr ""
+
+#. Held back by a phased update rollout
+#: src/components/routes/system/package-updates-table.tsx
+msgid "Phased: {phasedCount}"
+msgstr ""
 
 #: src/components/routes/system/raw-capacity-label.tsx
 msgid "Physical device space. True usable capacity is unknown. Pool disk usage alerts are disabled."
@@ -1760,15 +2094,53 @@ msgstr "ניצול מדויק בזמן הרשום"
 msgid "Preferred Language"
 msgstr "שפה מועדפת"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Pressure"
+msgstr ""
+
+#: src/components/routes/system/charts/processes-chart.tsx
+#~ msgid "Process counts by state"
+#~ msgstr ""
+
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Process started"
 msgstr "תהליך התחיל"
+
+#: src/components/routes/system/charts/gpu-charts.tsx
+#: src/components/routes/system/charts/processes-chart.tsx
+#~ msgid "Processes"
+#~ msgstr ""
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "Protocol"
 msgstr "פרוטוקול"
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Proxmox CPU Usage"
+msgstr ""
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Proxmox Disk I/O"
+msgstr ""
+
+#: src/components/command-palette.tsx
+#: src/components/navbar.tsx
+#: src/components/navbar.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
+#: src/components/routes/proxmox.tsx
+msgid "Proxmox Guests"
+msgstr ""
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Proxmox Memory Usage"
+msgstr ""
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Proxmox Network I/O"
+msgstr ""
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Public key"
@@ -1801,6 +2173,11 @@ msgid "Raw usage of storage pool {displayName}"
 msgstr "שימוש גולמי במאגר האחסון {displayName}"
 
 #. Disk read
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "read"
+msgstr ""
+
+#. Disk read
 #. Disk read
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/storage-pool-charts.tsx
@@ -1815,9 +2192,15 @@ msgstr "קריאה"
 msgid "Read errors"
 msgstr "שגיאות קריאה"
 
+#: src/components/containers-table/container-charts.tsx
+#: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Received"
 msgstr "התקבל"
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Received packets discarded per second on each interface"
+msgstr ""
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/logs-display.tsx
@@ -1874,6 +2257,7 @@ msgid "Restarts"
 msgstr "הפעלות מחדש"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/system-actions-button.tsx
 msgid "Resume"
 msgstr "המשך"
@@ -1887,6 +2271,26 @@ msgstr "הצג אסימון"
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Revision"
 msgstr "גרסת משנה"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoke"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoke all API keys"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoke all API keys?"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoke API keys"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoking invalidates all of your API keys and signs you out of other devices. Changing your password has the same effect."
+msgstr ""
 
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/disk-charts.tsx
@@ -1902,6 +2306,10 @@ msgstr "סובב token"
 #: src/components/ui/data-table-pagination.tsx
 msgid "Rows per page"
 msgstr "שורות לעמוד"
+
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Running"
+msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Runtime Metrics"
@@ -1991,7 +2399,7 @@ msgid "Select a system"
 msgstr "בחר מערכת"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
-#: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/ui/data-table-selection.tsx
 msgid "Select all"
 msgstr "בחר הכול"
 
@@ -2023,9 +2431,19 @@ msgstr "שלח פינגים יוצאים תקופתיים לשירות ניטו�
 msgid "Send test heartbeat"
 msgstr "שליחת דופק לבדיקה"
 
+#: src/components/routes/settings/api-keys.tsx
+msgid "Send the key in the <0>Authorization</0> header of each request:"
+msgstr ""
+
+#: src/components/containers-table/container-charts.tsx
+#: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Sent"
 msgstr "נשלח"
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Sent packets discarded per second on each interface"
+msgstr ""
 
 #: src/components/routes/system/smart-table.tsx
 msgid "Serial Number"
@@ -2074,6 +2492,10 @@ msgstr "התחבר"
 msgid "Signal strength of connected Wi-Fi interfaces"
 msgstr "עוצמת האות של ממשקי Wi-Fi מחוברים"
 
+#: src/components/routes/system/charts/processes-chart.tsx
+#~ msgid "Sleeping"
+#~ msgstr ""
+
 #: src/components/command-palette.tsx
 msgid "SMTP settings"
 msgstr "הגדרות SMTP"
@@ -2097,6 +2519,8 @@ msgid "State"
 msgstr "מצב"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systems-table/systems-table.tsx
@@ -2104,9 +2528,25 @@ msgstr "מצב"
 msgid "Status"
 msgstr "סטטוס"
 
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Stopped"
+msgstr ""
+
 #: src/components/systemd-table/systemd-table-columns.tsx
 msgid "Sub State"
 msgstr "מצב משני"
+
+#: src/components/footer-repo-link.tsx
+msgid "Support"
+msgstr ""
+
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Suspended"
+msgstr ""
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Swap"
+msgstr ""
 
 #: src/components/routes/system/charts/memory-charts.tsx
 msgid "Swap space used by the system"
@@ -2126,6 +2566,7 @@ msgstr "החלף ערכת נושא"
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
@@ -2168,6 +2609,11 @@ msgctxt "Tabs system layout option"
 msgid "Tabs"
 msgstr "לשוניות"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Tags"
+msgstr ""
+
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
@@ -2176,8 +2622,13 @@ msgstr "יעד"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
-msgid "target[,protocol[,port[,interval[,server]]]]"
+msgid "target[,protocol[,port[,interval[,server[,ipv4|ipv6[,statusCodes]]]]]]"
 msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#~ msgid "target[,protocol[,port[,interval[,server]]]]"
+#~ msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Tasks"
@@ -2304,6 +2755,7 @@ msgstr "הזמן הכולל שהושקע בקריאה/כתיבה (יכול לח�
 msgid "Total: {0}"
 msgstr "סה\"כ: {0}"
 
+#: src/components/routes/system/smart-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Triggered by"
 msgstr "הופעל על ידי"
@@ -2345,6 +2797,10 @@ msgid "Triggers when battery charge drops below a threshold"
 msgstr "מופעל כאשר טעינת הסוללה יורדת מתחת לסף"
 
 #: src/lib/alerts.ts
+msgid "Triggers when checks fail several times in a row"
+msgstr ""
+
+#: src/lib/alerts.ts
 msgid "Triggers when combined up/down exceeds a threshold"
 msgstr "מופעל כאשר השילוב של למעלה/למטה עולה על סף"
 
@@ -2380,12 +2836,17 @@ msgstr "מופעל כאשר הסטטוס מתחלף בין למעלה ולמטה
 msgid "Triggers when usage of any disk exceeds a threshold"
 msgstr "מופעל כאשר שימוש בכל דיסק עולה על סף"
 
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "Type"
 msgstr "סוג"
+
+#: src/components/proxmox-table/proxmox-table.tsx
+msgid "Unable to get Proxmox guests from {names}. Check the agent logs for details."
+msgstr ""
 
 #: src/lib/alerts.ts
 msgid "Unhealthy"
@@ -2407,6 +2868,7 @@ msgid "Universal token"
 msgstr "token אוניברסלי"
 
 #. Context: Battery state
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 #: src/lib/i18n.ts
@@ -2440,6 +2902,7 @@ msgstr "עדכן"
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
@@ -2459,11 +2922,14 @@ msgstr "עדכונים"
 msgid "Upload"
 msgstr "העלאה"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/info-bar.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Uptime"
 msgstr "זמן פעילות"
 
+#: src/components/containers-table/containers-table.tsx
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/gpu-charts.tsx
@@ -2500,9 +2966,25 @@ msgctxt "Disk I/O utilization"
 msgid "Utilization"
 msgstr "ניצולת"
 
+#: src/components/routes/system/charts/gpu-charts.tsx
+#~ msgid "Utilization by container, service, or process"
+#~ msgstr ""
+
 #: src/components/alerts-history-columns.tsx
 msgid "Value"
 msgstr "ערך"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "vCPUs"
+msgstr ""
+
+#: src/components/login/auth-form.tsx
+msgid "Vial supports OpenID Connect and many OAuth2 authentication providers."
+msgstr "Vial תומך ב-OpenID Connect ובספקי אימות רבים של OAuth2."
+
+#: src/components/routes/settings/notifications.tsx
+msgid "Vial uses <0>Shoutrrr</0> to integrate with popular notification services."
+msgstr "Vial משתמש ב-<0>Shoutrrr</0> לשילוב עם שירותי התראות פופולריים."
 
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/routes/system/info-bar.tsx
@@ -2572,9 +3054,14 @@ msgstr "אות Wi-Fi"
 
 #: src/components/add-system.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
-msgctxt "Button to copy install command"
-msgid "Windows command"
-msgstr "פקודת Windows"
+#~ msgctxt "Button to copy install command"
+#~ msgid "Windows command"
+#~ msgstr "פקודת Windows"
+
+#. Disk write
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "write"
+msgstr ""
 
 #. Disk write
 #. Disk write
@@ -2608,3 +3095,7 @@ msgstr "כן"
 #: src/components/routes/settings/layout.tsx
 msgid "Your user settings have been updated."
 msgstr "הגדרות המשתמש שלך עודכנו."
+
+#: src/components/routes/system/charts/processes-chart.tsx
+#~ msgid "Zombie"
+#~ msgstr ""

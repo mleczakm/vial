@@ -65,6 +65,10 @@ msgstr "{count, plural, one {{countString} giờ} other {{countString} giờ}}"
 msgid "{count, plural, one {{countString} minute} few {{countString} minutes} many {{countString} minutes} other {{countString} minutes}}"
 msgstr "{count, plural, one {{countString} phút} few {{countString} phút} many {{countString} phút} other {{countString} phút}}"
 
+#: src/components/ui/data-table-selection.tsx
+msgid "{count} selected"
+msgstr ""
+
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "{daysLeft, plural, one {# day} other {# days}}"
 msgstr "{daysLeft, plural, other {# ngày}}"
@@ -97,9 +101,13 @@ msgstr "{totalCount, plural, other {# dịch vụ}}"
 msgid "{value, plural, one {# day} other {# days}}"
 msgstr "{value, plural, other {# ngày}}"
 
+#: src/components/alerts-history-columns.tsx
+msgid "{value, plural, one {# failed check} other {# failed checks}}"
+msgstr ""
+
 #: src/lib/utils.ts
-msgid "1 hour"
-msgstr "1 giờ"
+#~ msgid "1 hour"
+#~ msgstr "1 giờ"
 
 #. Load average
 #: src/components/routes/system/charts/load-average-chart.tsx
@@ -107,16 +115,20 @@ msgid "1 min"
 msgstr "1 phút"
 
 #: src/lib/utils.ts
-msgid "1 minute"
-msgstr "1 phút"
+#~ msgid "1 minute"
+#~ msgstr "1 phút"
 
 #: src/lib/utils.ts
-msgid "1 week"
-msgstr "1 tuần"
+#~ msgid "1 week"
+#~ msgstr "1 tuần"
 
 #: src/lib/utils.ts
-msgid "12 hours"
-msgstr "12 giờ"
+msgid "1 year"
+msgstr ""
+
+#: src/lib/utils.ts
+#~ msgid "12 hours"
+#~ msgstr "12 giờ"
 
 #. Load average
 #: src/components/routes/system/charts/load-average-chart.tsx
@@ -124,17 +136,33 @@ msgid "15 min"
 msgstr "15 phút"
 
 #: src/lib/utils.ts
-msgid "24 hours"
-msgstr "24 giờ"
+msgid "2 years"
+msgstr ""
 
 #: src/lib/utils.ts
-msgid "30 days"
-msgstr "30 ngày"
+#~ msgid "24 hours"
+#~ msgstr "24 giờ"
+
+#: src/lib/utils.ts
+#~ msgid "30 days"
+#~ msgstr "30 ngày"
 
 #. Load average
 #: src/components/routes/system/charts/load-average-chart.tsx
 msgid "5 min"
 msgstr "5 phút"
+
+#: src/lib/utils.ts
+msgid "5 years"
+msgstr ""
+
+#: src/lib/utils.ts
+msgid "6 months"
+msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Accepted status codes"
+msgstr ""
 
 #. Table column
 #: src/components/routes/settings/quiet-hours.tsx
@@ -202,6 +230,10 @@ msgstr "Quản trị viên"
 msgid "After"
 msgstr "Sau"
 
+#: src/components/alerts/alerts-sheet.tsx
+msgid "After <0>{value, plural, one {# failed check} other {# failed checks}}</0> in a row"
+msgstr ""
+
 #: src/components/routes/settings/heartbeat.tsx
 msgid "After setting the environment variables, restart your Vial hub for changes to take effect."
 msgstr "Sau khi thiết lập các biến môi trường, hãy khởi động lại hub Vial để các thay đổi có hiệu lực."
@@ -227,17 +259,38 @@ msgstr "Cảnh báo"
 #: src/components/navbar.tsx
 #: src/components/navbar.tsx
 #: src/components/routes/containers.tsx
+#: src/components/routes/settings/general.tsx
 msgid "All Containers"
 msgstr "Tất cả container"
 
 #: src/components/alerts/alerts-sheet.tsx
 #: src/components/command-palette.tsx
+#: src/components/navbar.tsx
+#: src/components/navbar.tsx
 #: src/components/routes/home.tsx
+#: src/components/routes/settings/general.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/systems-table/systems-table.tsx
 #: src/components/systems-table/systems-table.tsx
 msgid "All Systems"
 msgstr "Tất cả Hệ thống"
+
+#: src/components/systems-table/systems-table-columns.tsx
+msgid "AP · client avg"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "API key"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+#: src/components/routes/settings/layout.tsx
+msgid "API Keys"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "API keys let scripts and integrations use the Vial API as your user. A key has the same access as your account and works until it expires or is revoked."
+msgstr ""
 
 #: src/components/system-actions-button.tsx
 msgid "Are you sure you want to delete {name}?"
@@ -248,23 +301,33 @@ msgstr "Bạn có chắc chắn muốn xóa {name} không?"
 msgid "Are you sure?"
 msgstr "Bạn có chắc không?"
 
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#: src/components/network-monitors-table/network-monitors-columns.tsx
+msgid "Auto"
+msgstr ""
+
 #: src/components/copy-to-clipboard.tsx
 msgid "Automatic copy requires a secure context."
 msgstr "Sao chép tự động yêu cầu một ngữ cảnh an toàn."
-
-#: src/components/routes/system/storage-pools-table.tsx
-msgctxt "Disk space available"
-msgid "Available"
-msgstr "Khả dụng"
 
 #. Package version available to install
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Available"
 msgstr "Khả dụng"
 
+#: src/components/routes/system/storage-pools-table.tsx
+msgctxt "Disk space available"
+msgid "Available"
+msgstr "Khả dụng"
+
+#: src/components/routes/settings/general.tsx
 #: src/components/routes/system/chart-card.tsx
 msgid "Average"
 msgstr "Trung bình"
+
+#: src/components/containers-table/container-charts.tsx
+msgid "Average CPU utilization"
+msgstr ""
 
 #: src/components/routes/system/charts/cpu-charts.tsx
 msgid "Average CPU utilization of containers"
@@ -322,6 +385,10 @@ msgstr "TB 1 giờ"
 msgid "Backups"
 msgstr "Sao lưu"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Balloon minimum"
+msgstr ""
+
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/lib/alerts.ts
 msgid "Bandwidth"
@@ -350,20 +417,12 @@ msgstr "Đã trở thành không hoạt động"
 msgid "Before"
 msgstr "Trước"
 
-#. placeholder {0}: alert.value
-#. placeholder {1}: info.unit
+#. placeholder {0}: shown.value
+#. placeholder {1}: shown.unit
 #. placeholder {2}: alert.min
 #: src/components/active-alerts.tsx
 msgid "Below {0}{1} in last {2, plural, one {# minute} other {# minutes}}"
 msgstr "Dưới {0}{1} trong {2, plural, one {# phút} other {# phút}} qua"
-
-#: src/components/login/auth-form.tsx
-msgid "Vial supports OpenID Connect and many OAuth2 authentication providers."
-msgstr "Vial hỗ trợ OpenID Connect và nhiều nhà cung cấp xác thực OAuth2."
-
-#: src/components/routes/settings/notifications.tsx
-msgid "Vial uses <0>Shoutrrr</0> to integrate with popular notification services."
-msgstr "Vial sử dụng <0>Shoutrrr</0> để tích hợp với các dịch vụ thông báo phổ biến."
 
 #: src/components/add-system.tsx
 msgid "Binary"
@@ -373,6 +432,10 @@ msgstr "Nhị phân"
 #: src/components/routes/settings/general.tsx
 msgid "Bits (Kbps, Mbps, Gbps)"
 msgstr "Bit (Kbps, Mbps, Gbps)"
+
+#: src/components/routes/system/charts/processes-chart.tsx
+#~ msgid "Blocked"
+#~ msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Boot state"
@@ -389,8 +452,13 @@ msgstr "Thêm hàng loạt {foo}"
 
 #: src/components/routes/settings/general.tsx
 #: src/components/routes/settings/general.tsx
-msgid "Bytes (KB/s, MB/s, GB/s)"
-msgstr "Byte (KB/giây, MB/giây, GB/giây)"
+#~ msgid "Bytes (KB/s, MB/s, GB/s)"
+#~ msgstr "Byte (KB/giây, MB/giây, GB/giây)"
+
+#: src/components/routes/settings/general.tsx
+#: src/components/routes/settings/general.tsx
+msgid "Bytes (KiB/s, MiB/s, GiB/s)"
+msgstr ""
 
 #: src/components/routes/system/charts/memory-charts.tsx
 msgid "Cache / Buffers"
@@ -410,6 +478,7 @@ msgstr "Có thể dừng"
 
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
+#: src/components/routes/settings/api-keys.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/system-actions-button.tsx
 msgid "Cancel"
@@ -500,17 +569,28 @@ msgstr "Kiểm tra dịch vụ thông báo của bạn"
 msgid "Checked {0}"
 msgstr "Đã kiểm tra {0}"
 
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Checks that an A record exists."
+msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Checks that an AAAA record exists."
+msgstr ""
+
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "Checksum errors"
 msgstr "Lỗi checksum"
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/systems-table/systems-table.tsx
+#: src/components/ui/data-table-selection.tsx
+#: src/components/ui/data-table-selection.tsx
 msgid "Clear"
 msgstr "Xóa"
 
@@ -538,6 +618,10 @@ msgstr "Nhấp vào pool để xem chi tiết về vdev và dataset."
 msgid "Click on a system to view more information."
 msgstr "Nhấp vào hệ thống để xem thêm thông tin."
 
+#: src/components/proxmox-table/proxmox-table.tsx
+msgid "Click on a VM or container to view more information."
+msgstr ""
+
 #: src/components/ui/input-copy.tsx
 msgid "Click to copy"
 msgstr "Nhấp để sao chép"
@@ -554,6 +638,15 @@ msgstr "So sánh với các hệ thống khác"
 #: src/components/network-monitors-table/network-monitors-table.tsx
 msgid "Compare with other targets"
 msgstr "So sánh với các mục tiêu khác"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Configuration"
+msgstr ""
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Configuration unavailable"
+msgstr ""
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Configure how you receive alert notifications."
@@ -653,6 +746,10 @@ msgstr "Sao chép lệnh cài đặt cho tác nhân bên dưới hoặc tự đ�
 msgid "Copy the<0>docker-compose.yml</0> content for the agent below, or register agents automatically with a <1>universal token</1>."
 msgstr "Sao chép nội dung <0>docker-compose.yml</0> cho tác nhân bên dưới hoặc tự động đăng ký tác nhân bằng <1>token chung</1>."
 
+#: src/components/routes/settings/api-keys.tsx
+msgid "Copy this key now. It won't be shown again."
+msgstr ""
+
 #: src/components/token-value.tsx
 #: src/components/token-value.tsx
 msgid "Copy token"
@@ -668,6 +765,7 @@ msgid "Core"
 msgstr "Lõi"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "CPU"
@@ -676,6 +774,10 @@ msgstr "CPU"
 #: src/components/routes/system/cpu-sheet.tsx
 msgid "CPU Cores"
 msgstr "Nhân CPU"
+
+#: src/components/routes/system/cpu-sheet.tsx
+msgid "CPU Frequency"
+msgstr ""
 
 #: src/lib/alerts.ts
 msgid "CPU I/O Wait"
@@ -697,12 +799,18 @@ msgstr "Thời gian CPU"
 msgid "CPU Time Breakdown"
 msgstr "Phân tích thời gian CPU"
 
+#: src/components/containers-table/container-charts.tsx
+#: src/components/containers-table/container-charts.tsx
 #: src/components/routes/system/charts/cpu-charts.tsx
 #: src/components/routes/system/charts/cpu-charts.tsx
 #: src/components/routes/system/cpu-sheet.tsx
 #: src/lib/alerts.ts
 msgid "CPU Usage"
 msgstr "Sử dụng CPU"
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "CPU utilization of VMs and LXC containers"
+msgstr ""
 
 #: src/components/routes/settings/quiet-hours.tsx
 msgid "Create"
@@ -711,6 +819,11 @@ msgstr "Tạo"
 #: src/components/login/auth-form.tsx
 msgid "Create account"
 msgstr "Tạo tài khoản"
+
+#: src/components/routes/settings/api-keys.tsx
+#: src/components/routes/settings/api-keys.tsx
+msgid "Create API key"
+msgstr ""
 
 #. Context: date created
 #: src/components/alerts-history-columns.tsx
@@ -773,10 +886,20 @@ msgid "Default"
 msgstr "Mặc định"
 
 #: src/components/routes/settings/general.tsx
+msgid "Default chart value"
+msgstr ""
+
+#: src/components/routes/settings/general.tsx
+#: src/components/routes/settings/general.tsx
+msgid "Default page"
+msgstr ""
+
+#: src/components/routes/settings/general.tsx
 msgid "Default time period"
 msgstr "Thời gian mặc định"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/system/smart-table.tsx
@@ -800,15 +923,35 @@ msgstr "Chi tiết"
 msgid "Device"
 msgstr "Thiết bị"
 
+#: src/components/routes/system/charts/network-charts.tsx
+#: src/components/routes/system/network-sheet.tsx
+msgid "Discards Received"
+msgstr ""
+
+#: src/components/routes/system/charts/network-charts.tsx
+#: src/components/routes/system/network-sheet.tsx
+msgid "Discards Sent"
+msgstr ""
+
 #. Context: Battery state
 #: src/lib/i18n.ts
 msgid "Discharging"
 msgstr "Đang xả"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Disk"
 msgstr "Đĩa"
+
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Disk I/O"
+msgstr ""
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Disk throughput of VMs and LXC containers"
+msgstr ""
 
 #: src/components/routes/settings/general.tsx
 msgid "Disk unit"
@@ -941,7 +1084,9 @@ msgstr "Tạm thời"
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
+#: src/components/routes/settings/api-keys.tsx
 #: src/components/routes/settings/config-yaml.tsx
 #: src/components/routes/settings/heartbeat.tsx
 #: src/components/routes/settings/heartbeat.tsx
@@ -954,12 +1099,42 @@ msgstr "Tạm thời"
 msgid "Error"
 msgstr "Lỗi"
 
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "Errors & Discards"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Errors and discards per interface"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Errors on received packets per second on each interface"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Errors on sent packets per second on each interface"
+msgstr ""
+
+#: src/components/routes/system/charts/network-charts.tsx
+#: src/components/routes/system/network-sheet.tsx
+msgid "Errors Received"
+msgstr ""
+
+#: src/components/routes/system/charts/network-charts.tsx
+#: src/components/routes/system/network-sheet.tsx
+msgid "Errors Sent"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Every API key you have created will stop working immediately, and you will be signed out of other devices."
+msgstr ""
+
 #: src/components/routes/settings/heartbeat.tsx
 msgid "Example:"
 msgstr "Ví dụ:"
 
-#. placeholder {0}: alert.value
-#. placeholder {1}: info.unit
+#. placeholder {0}: shown.value
+#. placeholder {1}: shown.unit
 #. placeholder {2}: alert.min
 #: src/components/active-alerts.tsx
 msgid "Exceeds {0}{1} in last {2, plural, one {# minute} other {# minutes}}"
@@ -981,6 +1156,14 @@ msgstr "Đã thoát khi hoạt động"
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "Expired"
 msgstr "Đã hết hạn"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Expires {expires}"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Expires after"
+msgstr ""
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Expires after one hour or on hub restart."
@@ -1021,6 +1204,10 @@ msgstr "Xác thực thất bại"
 #: src/components/network-monitors-table/network-monitors-table.tsx
 msgid "Failed to delete monitors."
 msgstr "Không thể xóa các trình giám sát."
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Failed to load guest details"
+msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1064,6 +1251,7 @@ msgstr "Quạt"
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/system/chart-card.tsx
 #: src/components/routes/system/package-updates-table.tsx
@@ -1090,6 +1278,10 @@ msgstr "Trong <0>{min}</0> {min, plural, one {phút} other {phút}}"
 #: src/components/login/auth-form.tsx
 msgid "Forgot password?"
 msgstr "Quên mật khẩu?"
+
+#: src/components/footer-repo-link.tsx
+msgid "Fork of Beszel"
+msgstr ""
 
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
@@ -1171,15 +1363,23 @@ msgstr "Ẩn dấu thời gian"
 msgid "Hide token"
 msgstr "Ẩn token"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "High availability"
+msgstr ""
+
 #: src/components/add-system.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
-msgctxt "Button to copy install command"
-msgid "Homebrew command"
-msgstr "Lệnh Homebrew"
+#~ msgctxt "Button to copy install command"
+#~ msgid "Homebrew command"
+#~ msgstr "Lệnh Homebrew"
 
 #: src/components/add-system.tsx
 msgid "Host / IP"
 msgstr "Máy chủ / IP"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Hostname"
+msgstr ""
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "HTTP Method"
@@ -1246,6 +1446,15 @@ msgstr "Khoảng thời gian (giây)"
 msgid "Invalid email address."
 msgstr "Địa chỉ email không hợp lệ."
 
+#: src/components/network-monitors-table/network-monitors-columns.tsx
+msgid "IP"
+msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#: src/components/network-monitors-table/network-monitors-columns.tsx
+msgid "IP Version"
+msgstr ""
+
 #: src/components/routes/settings/general.tsx
 msgid "Language"
 msgstr "Ngôn ngữ"
@@ -1292,10 +1501,15 @@ msgstr "Tải TB"
 msgid "Load state"
 msgstr "Trạng thái tải"
 
+#: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Loading..."
 msgstr "Đang tải..."
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Lock"
+msgstr ""
 
 #: src/components/navbar.tsx
 #: src/components/navbar.tsx
@@ -1352,6 +1566,8 @@ msgid "Manual setup instructions"
 msgstr "Hướng dẫn cài đặt thủ công"
 
 #. Chart select field. Please try to keep this short.
+#. Chart select field. Please try to keep this short.
+#: src/components/routes/settings/general.tsx
 #: src/components/routes/system/chart-card.tsx
 msgid "Max 1 min"
 msgstr "Tối đa 1 phút"
@@ -1362,6 +1578,8 @@ msgid "Max 1h"
 msgstr "Tối đa 1 giờ"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/info-bar.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1378,14 +1596,24 @@ msgstr "Giới hạn bộ nhớ"
 msgid "Memory Peak"
 msgstr "Đỉnh bộ nhớ"
 
+#: src/components/containers-table/container-charts.tsx
+#: src/components/containers-table/container-charts.tsx
 #: src/components/routes/system/charts/memory-charts.tsx
 #: src/lib/alerts.ts
 msgid "Memory Usage"
 msgstr "Sử dụng Bộ nhớ"
 
+#: src/components/containers-table/container-charts.tsx
+msgid "Memory usage of container"
+msgstr ""
+
 #: src/components/routes/system/charts/memory-charts.tsx
 msgid "Memory usage of containers"
 msgstr "Mức sử dụng bộ nhớ của các container"
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Memory usage of VMs and LXC containers"
+msgstr ""
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
@@ -1419,12 +1647,14 @@ msgstr "Điểm gắn kết"
 #: src/components/add-system.tsx
 #: src/components/alerts-history-columns.tsx
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Name"
 msgstr "Tên"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Net"
 msgstr "Mạng"
@@ -1433,10 +1663,18 @@ msgstr "Mạng"
 msgid "Network"
 msgstr "Mạng"
 
+#: src/components/containers-table/container-charts.tsx
+msgid "Network I/O"
+msgstr ""
+
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Network Monitor"
 msgstr "Trình giám sát mạng"
+
+#: src/lib/alerts.ts
+msgid "Network Monitor Down"
+msgstr ""
 
 #: src/lib/alerts.ts
 msgid "Network Monitor Loss"
@@ -1449,8 +1687,13 @@ msgstr "Mất gói của trình giám sát mạng"
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/routes/monitors.tsx
+#: src/components/routes/settings/general.tsx
 msgid "Network Monitors"
 msgstr "Các trình giám sát mạng"
+
+#: src/components/containers-table/container-charts.tsx
+msgid "Network traffic of container"
+msgstr ""
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Network traffic of containers"
@@ -1463,10 +1706,18 @@ msgstr "Lưu lượng mạng của các container"
 msgid "Network traffic of public interfaces"
 msgstr "Lưu lượng mạng của các giao diện công cộng"
 
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Network traffic of VMs and LXC containers"
+msgstr ""
+
 #. Context: Bytes or bits
 #: src/components/routes/settings/general.tsx
 msgid "Network unit"
 msgstr "Đơn vị mạng"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Never"
+msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1477,6 +1728,10 @@ msgstr "Không"
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "No detail data for this pool."
 msgstr "Không có dữ liệu chi tiết cho pool này."
+
+#: src/components/proxmox-table/proxmox-table.tsx
+msgid "No guests found."
+msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "No logs found."
@@ -1491,6 +1746,7 @@ msgstr "Không tìm thấy kết quả."
 #: src/components/containers-table/containers-table.tsx
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/smart-table.tsx
@@ -1515,6 +1771,10 @@ msgstr "Không tìm thấy mục tiêu."
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "None"
 msgstr "Không có"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Notes"
+msgstr ""
 
 #: src/components/command-palette.tsx
 #: src/components/routes/settings/layout.tsx
@@ -1548,6 +1808,11 @@ msgstr "Một hoặc nhiều container đang ở trạng thái không khỏe m�
 msgid "One or more monitors exceed {0}% loss"
 msgstr "Một hoặc nhiều trình giám sát có tỷ lệ mất gói vượt quá {0}%"
 
+#. placeholder {0}: alert.value
+#: src/components/active-alerts.tsx
+msgid "One or more monitors failed {0, plural, one {# check} other {# checks}} in a row"
+msgstr ""
+
 #: src/lib/alerts.ts
 msgid "One or more services are in a failed state"
 msgstr "Một hoặc nhiều dịch vụ đang ở trạng thái thất bại"
@@ -1572,6 +1837,10 @@ msgid "Open menu"
 msgstr "Mở menu"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Optional. Defaults to any status code below 400."
+msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Optional. Defaults to the agent's system resolver."
 msgstr "Tùy chọn. Mặc định dùng resolver hệ thống của agent."
 
@@ -1579,11 +1848,23 @@ msgstr "Tùy chọn. Mặc định dùng resolver hệ thống của agent."
 msgid "Or continue with"
 msgstr "Hoặc tiếp tục với"
 
+#: src/components/systems-table/systems-table-columns.tsx
+msgid "OS"
+msgstr ""
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "OS type"
+msgstr ""
+
 #. Package version
 #: src/components/routes/system/cpu-sheet.tsx
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Other"
 msgstr "Khác"
+
+#: src/components/containers-table/containers-table.tsx
+msgid "Overview"
+msgstr ""
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "Overwrite existing alerts"
@@ -1598,10 +1879,43 @@ msgstr "Gói"
 msgid "Package Updates"
 msgstr "Cập nhật gói"
 
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "Packet errors and discards per second on public interfaces"
+msgstr ""
+
 #: src/components/routes/system/charts/monitors-charts.tsx
 msgid "Packet loss (%)"
 msgstr "Mất gói (%)"
 
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "Packets"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Packets per interface"
+msgstr ""
+
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "Packets per second on public interfaces"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Packets Received"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Packets received per second on each interface"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Packets Sent"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Packets sent per second on each interface"
+msgstr ""
+
+#: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
@@ -1614,6 +1928,10 @@ msgstr "Trang"
 #: src/components/ui/data-table-pagination.tsx
 msgid "Page {0} of {1}"
 msgstr "Trang {0} trên {1}"
+
+#: src/components/routes/settings/general.tsx
+msgid "Page that opens when you log in or visit the dashboard root."
+msgstr ""
 
 #: src/components/command-palette.tsx
 msgid "Pages / Settings"
@@ -1650,10 +1968,12 @@ msgid "Patch"
 msgstr "Bản vá"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/system-actions-button.tsx
 msgid "Pause"
 msgstr "Tạm dừng"
 
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Paused"
 msgstr "Đã tạm dừng"
@@ -1671,6 +1991,10 @@ msgstr "Định dạng tải trọng (payload)"
 msgid "Per-core average utilization"
 msgstr "Tỷ lệ sử dụng trung bình mỗi nhân"
 
+#: src/components/routes/system/cpu-sheet.tsx
+msgid "Per-core frequency"
+msgstr ""
+
 #: src/components/routes/system/charts/disk-charts.tsx
 msgid "Percent of time the disk is busy with I/O"
 msgstr "Phần trăm thời gian đĩa bận rộn với các hoạt động I/O"
@@ -1686,6 +2010,16 @@ msgstr "Vĩnh viễn"
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Persistence"
 msgstr "Tính bền vững"
+
+#. Held back by a phased update rollout
+#: src/components/routes/system/package-updates-table.tsx
+msgid "Phased"
+msgstr ""
+
+#. Held back by a phased update rollout
+#: src/components/routes/system/package-updates-table.tsx
+msgid "Phased: {phasedCount}"
+msgstr ""
 
 #: src/components/routes/system/raw-capacity-label.tsx
 msgid "Physical device space. True usable capacity is unknown. Pool disk usage alerts are disabled."
@@ -1760,15 +2094,53 @@ msgstr "Sử dụng chính xác tại thời điểm ghi nhận"
 msgid "Preferred Language"
 msgstr "Ngôn ngữ Ưa thích"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Pressure"
+msgstr ""
+
+#: src/components/routes/system/charts/processes-chart.tsx
+#~ msgid "Process counts by state"
+#~ msgstr ""
+
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Process started"
 msgstr "Tiến trình đã khởi động"
+
+#: src/components/routes/system/charts/gpu-charts.tsx
+#: src/components/routes/system/charts/processes-chart.tsx
+#~ msgid "Processes"
+#~ msgstr ""
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "Protocol"
 msgstr "Giao thức"
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Proxmox CPU Usage"
+msgstr ""
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Proxmox Disk I/O"
+msgstr ""
+
+#: src/components/command-palette.tsx
+#: src/components/navbar.tsx
+#: src/components/navbar.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
+#: src/components/routes/proxmox.tsx
+msgid "Proxmox Guests"
+msgstr ""
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Proxmox Memory Usage"
+msgstr ""
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Proxmox Network I/O"
+msgstr ""
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Public key"
@@ -1801,6 +2173,11 @@ msgid "Raw usage of storage pool {displayName}"
 msgstr "Mức sử dụng thô của pool lưu trữ {displayName}"
 
 #. Disk read
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "read"
+msgstr ""
+
+#. Disk read
 #. Disk read
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/storage-pool-charts.tsx
@@ -1815,9 +2192,15 @@ msgstr "Đọc"
 msgid "Read errors"
 msgstr "Lỗi đọc"
 
+#: src/components/containers-table/container-charts.tsx
+#: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Received"
 msgstr "Đã nhận"
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Received packets discarded per second on each interface"
+msgstr ""
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/logs-display.tsx
@@ -1874,6 +2257,7 @@ msgid "Restarts"
 msgstr "Khởi động lại"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/system-actions-button.tsx
 msgid "Resume"
 msgstr "Tiếp tục"
@@ -1887,6 +2271,26 @@ msgstr "Hiện token"
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Revision"
 msgstr "Bản sửa đổi"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoke"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoke all API keys"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoke all API keys?"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoke API keys"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoking invalidates all of your API keys and signs you out of other devices. Changing your password has the same effect."
+msgstr ""
 
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/disk-charts.tsx
@@ -1902,6 +2306,10 @@ msgstr "Xoay vòng token"
 #: src/components/ui/data-table-pagination.tsx
 msgid "Rows per page"
 msgstr "Số hàng mỗi trang"
+
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Running"
+msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Runtime Metrics"
@@ -1991,7 +2399,7 @@ msgid "Select a system"
 msgstr "Chọn một hệ thống"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
-#: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/ui/data-table-selection.tsx
 msgid "Select all"
 msgstr "Chọn tất cả"
 
@@ -2023,9 +2431,19 @@ msgstr "Gửi các ping gửi đi định kỳ đến dịch vụ giám sát bê
 msgid "Send test heartbeat"
 msgstr "Gửi heartbeat thử nghiệm"
 
+#: src/components/routes/settings/api-keys.tsx
+msgid "Send the key in the <0>Authorization</0> header of each request:"
+msgstr ""
+
+#: src/components/containers-table/container-charts.tsx
+#: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Sent"
 msgstr "Đã gửi"
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Sent packets discarded per second on each interface"
+msgstr ""
 
 #: src/components/routes/system/smart-table.tsx
 msgid "Serial Number"
@@ -2074,6 +2492,10 @@ msgstr "Đăng nhập"
 msgid "Signal strength of connected Wi-Fi interfaces"
 msgstr "Cường độ tín hiệu của các giao diện Wi-Fi đã kết nối"
 
+#: src/components/routes/system/charts/processes-chart.tsx
+#~ msgid "Sleeping"
+#~ msgstr ""
+
 #: src/components/command-palette.tsx
 msgid "SMTP settings"
 msgstr "Cài đặt SMTP"
@@ -2097,6 +2519,8 @@ msgid "State"
 msgstr "Trạng thái"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systems-table/systems-table.tsx
@@ -2104,9 +2528,25 @@ msgstr "Trạng thái"
 msgid "Status"
 msgstr "Trạng thái"
 
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Stopped"
+msgstr ""
+
 #: src/components/systemd-table/systemd-table-columns.tsx
 msgid "Sub State"
 msgstr "Trạng thái phụ"
+
+#: src/components/footer-repo-link.tsx
+msgid "Support"
+msgstr ""
+
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Suspended"
+msgstr ""
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Swap"
+msgstr ""
 
 #: src/components/routes/system/charts/memory-charts.tsx
 msgid "Swap space used by the system"
@@ -2126,6 +2566,7 @@ msgstr "Đổi giao diện"
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
@@ -2168,6 +2609,11 @@ msgctxt "Tabs system layout option"
 msgid "Tabs"
 msgstr "Tab"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Tags"
+msgstr ""
+
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
@@ -2176,8 +2622,13 @@ msgstr "Mục tiêu"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
-msgid "target[,protocol[,port[,interval[,server]]]]"
+msgid "target[,protocol[,port[,interval[,server[,ipv4|ipv6[,statusCodes]]]]]]"
 msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#~ msgid "target[,protocol[,port[,interval[,server]]]]"
+#~ msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Tasks"
@@ -2304,6 +2755,7 @@ msgstr "Tổng thời gian đọc/ghi (có thể vượt quá 100%)"
 msgid "Total: {0}"
 msgstr "Tổng: {0}"
 
+#: src/components/routes/system/smart-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Triggered by"
 msgstr "Được kích hoạt bởi"
@@ -2345,6 +2797,10 @@ msgid "Triggers when battery charge drops below a threshold"
 msgstr "Kích hoạt khi mức pin giảm xuống dưới ngưỡng"
 
 #: src/lib/alerts.ts
+msgid "Triggers when checks fail several times in a row"
+msgstr ""
+
+#: src/lib/alerts.ts
 msgid "Triggers when combined up/down exceeds a threshold"
 msgstr "Kích hoạt khi kết hợp lên/xuống vượt quá ngưỡng"
 
@@ -2380,12 +2836,17 @@ msgstr "Kích hoạt khi trạng thái chuyển đổi giữa lên và xuống"
 msgid "Triggers when usage of any disk exceeds a threshold"
 msgstr "Kích hoạt khi sử dụng bất kỳ đĩa nào vượt quá ngưỡng"
 
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "Type"
 msgstr "Loại"
+
+#: src/components/proxmox-table/proxmox-table.tsx
+msgid "Unable to get Proxmox guests from {names}. Check the agent logs for details."
+msgstr ""
 
 #: src/lib/alerts.ts
 msgid "Unhealthy"
@@ -2407,6 +2868,7 @@ msgid "Universal token"
 msgstr "Token chung"
 
 #. Context: Battery state
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 #: src/lib/i18n.ts
@@ -2440,6 +2902,7 @@ msgstr "Cập nhật"
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
@@ -2459,11 +2922,14 @@ msgstr "Cập nhật"
 msgid "Upload"
 msgstr "Tải lên"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/info-bar.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Uptime"
 msgstr "Thời gian hoạt động"
 
+#: src/components/containers-table/containers-table.tsx
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/gpu-charts.tsx
@@ -2500,9 +2966,25 @@ msgctxt "Disk I/O utilization"
 msgid "Utilization"
 msgstr "Sử dụng"
 
+#: src/components/routes/system/charts/gpu-charts.tsx
+#~ msgid "Utilization by container, service, or process"
+#~ msgstr ""
+
 #: src/components/alerts-history-columns.tsx
 msgid "Value"
 msgstr "Giá trị"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "vCPUs"
+msgstr ""
+
+#: src/components/login/auth-form.tsx
+msgid "Vial supports OpenID Connect and many OAuth2 authentication providers."
+msgstr "Vial hỗ trợ OpenID Connect và nhiều nhà cung cấp xác thực OAuth2."
+
+#: src/components/routes/settings/notifications.tsx
+msgid "Vial uses <0>Shoutrrr</0> to integrate with popular notification services."
+msgstr "Vial sử dụng <0>Shoutrrr</0> để tích hợp với các dịch vụ thông báo phổ biến."
 
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/routes/system/info-bar.tsx
@@ -2572,9 +3054,14 @@ msgstr "Tín hiệu Wi-Fi"
 
 #: src/components/add-system.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
-msgctxt "Button to copy install command"
-msgid "Windows command"
-msgstr "Lệnh Windows"
+#~ msgctxt "Button to copy install command"
+#~ msgid "Windows command"
+#~ msgstr "Lệnh Windows"
+
+#. Disk write
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "write"
+msgstr ""
 
 #. Disk write
 #. Disk write
@@ -2608,3 +3095,7 @@ msgstr "Có"
 #: src/components/routes/settings/layout.tsx
 msgid "Your user settings have been updated."
 msgstr "Cài đặt người dùng của bạn đã được cập nhật."
+
+#: src/components/routes/system/charts/processes-chart.tsx
+#~ msgid "Zombie"
+#~ msgstr ""

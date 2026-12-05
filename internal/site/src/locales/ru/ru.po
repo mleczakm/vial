@@ -65,6 +65,10 @@ msgstr "{count, plural, one {{countString} час} other {{countString} часо
 msgid "{count, plural, one {{countString} minute} few {{countString} minutes} many {{countString} minutes} other {{countString} minutes}}"
 msgstr "{count, plural, one {{countString} минута} few {{countString} минут} many {{countString} минут} other {{countString} минуты}}"
 
+#: src/components/ui/data-table-selection.tsx
+msgid "{count} selected"
+msgstr ""
+
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "{daysLeft, plural, one {# day} other {# days}}"
 msgstr "{daysLeft, plural, one {# день} other {# дней}}"
@@ -97,9 +101,13 @@ msgstr "{totalCount, plural, one {# сервис} other {# сервисов}}"
 msgid "{value, plural, one {# day} other {# days}}"
 msgstr "{value, plural, one {# день} few {# дня} many {# дней} other {# дня}}"
 
+#: src/components/alerts-history-columns.tsx
+msgid "{value, plural, one {# failed check} other {# failed checks}}"
+msgstr ""
+
 #: src/lib/utils.ts
-msgid "1 hour"
-msgstr "1 час"
+#~ msgid "1 hour"
+#~ msgstr "1 час"
 
 #. Load average
 #: src/components/routes/system/charts/load-average-chart.tsx
@@ -107,16 +115,20 @@ msgid "1 min"
 msgstr "1 мин"
 
 #: src/lib/utils.ts
-msgid "1 minute"
-msgstr "1 минута"
+#~ msgid "1 minute"
+#~ msgstr "1 минута"
 
 #: src/lib/utils.ts
-msgid "1 week"
-msgstr "1 неделя"
+#~ msgid "1 week"
+#~ msgstr "1 неделя"
 
 #: src/lib/utils.ts
-msgid "12 hours"
-msgstr "12 часов"
+msgid "1 year"
+msgstr ""
+
+#: src/lib/utils.ts
+#~ msgid "12 hours"
+#~ msgstr "12 часов"
 
 #. Load average
 #: src/components/routes/system/charts/load-average-chart.tsx
@@ -124,17 +136,33 @@ msgid "15 min"
 msgstr "15 мин"
 
 #: src/lib/utils.ts
-msgid "24 hours"
-msgstr "24 часа"
+msgid "2 years"
+msgstr ""
 
 #: src/lib/utils.ts
-msgid "30 days"
-msgstr "30 дней"
+#~ msgid "24 hours"
+#~ msgstr "24 часа"
+
+#: src/lib/utils.ts
+#~ msgid "30 days"
+#~ msgstr "30 дней"
 
 #. Load average
 #: src/components/routes/system/charts/load-average-chart.tsx
 msgid "5 min"
 msgstr "5 мин"
+
+#: src/lib/utils.ts
+msgid "5 years"
+msgstr ""
+
+#: src/lib/utils.ts
+msgid "6 months"
+msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Accepted status codes"
+msgstr ""
 
 #. Table column
 #: src/components/routes/settings/quiet-hours.tsx
@@ -202,6 +230,10 @@ msgstr "Администратор"
 msgid "After"
 msgstr "После"
 
+#: src/components/alerts/alerts-sheet.tsx
+msgid "After <0>{value, plural, one {# failed check} other {# failed checks}}</0> in a row"
+msgstr ""
+
 #: src/components/routes/settings/heartbeat.tsx
 msgid "After setting the environment variables, restart your Vial hub for changes to take effect."
 msgstr "После установки переменных окружения перезапустите хаб Vial, чтобы изменения вступили в силу."
@@ -227,17 +259,38 @@ msgstr "Оповещения"
 #: src/components/navbar.tsx
 #: src/components/navbar.tsx
 #: src/components/routes/containers.tsx
+#: src/components/routes/settings/general.tsx
 msgid "All Containers"
 msgstr "Все контейнеры"
 
 #: src/components/alerts/alerts-sheet.tsx
 #: src/components/command-palette.tsx
+#: src/components/navbar.tsx
+#: src/components/navbar.tsx
 #: src/components/routes/home.tsx
+#: src/components/routes/settings/general.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/systems-table/systems-table.tsx
 #: src/components/systems-table/systems-table.tsx
 msgid "All Systems"
 msgstr "Все системы"
+
+#: src/components/systems-table/systems-table-columns.tsx
+msgid "AP · client avg"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "API key"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+#: src/components/routes/settings/layout.tsx
+msgid "API Keys"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "API keys let scripts and integrations use the Vial API as your user. A key has the same access as your account and works until it expires or is revoked."
+msgstr ""
 
 #: src/components/system-actions-button.tsx
 msgid "Are you sure you want to delete {name}?"
@@ -248,23 +301,33 @@ msgstr "Вы уверены, что хотите удалить {name}?"
 msgid "Are you sure?"
 msgstr "Вы уверены?"
 
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#: src/components/network-monitors-table/network-monitors-columns.tsx
+msgid "Auto"
+msgstr ""
+
 #: src/components/copy-to-clipboard.tsx
 msgid "Automatic copy requires a secure context."
 msgstr "Автоматическое копирование требует безопасного контекста."
-
-#: src/components/routes/system/storage-pools-table.tsx
-msgctxt "Disk space available"
-msgid "Available"
-msgstr "Доступно"
 
 #. Package version available to install
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Available"
 msgstr "Доступно"
 
+#: src/components/routes/system/storage-pools-table.tsx
+msgctxt "Disk space available"
+msgid "Available"
+msgstr "Доступно"
+
+#: src/components/routes/settings/general.tsx
 #: src/components/routes/system/chart-card.tsx
 msgid "Average"
 msgstr "Среднее"
+
+#: src/components/containers-table/container-charts.tsx
+msgid "Average CPU utilization"
+msgstr ""
 
 #: src/components/routes/system/charts/cpu-charts.tsx
 msgid "Average CPU utilization of containers"
@@ -322,6 +385,10 @@ msgstr "Сред. за 1 ч"
 msgid "Backups"
 msgstr "Резервные копии"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Balloon minimum"
+msgstr ""
+
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/lib/alerts.ts
 msgid "Bandwidth"
@@ -350,20 +417,12 @@ msgstr "Стал неактивным"
 msgid "Before"
 msgstr "До"
 
-#. placeholder {0}: alert.value
-#. placeholder {1}: info.unit
+#. placeholder {0}: shown.value
+#. placeholder {1}: shown.unit
 #. placeholder {2}: alert.min
 #: src/components/active-alerts.tsx
 msgid "Below {0}{1} in last {2, plural, one {# minute} other {# minutes}}"
 msgstr "Менее {0}{1} за {2, plural, one {# минуту} other {# минут}}"
-
-#: src/components/login/auth-form.tsx
-msgid "Vial supports OpenID Connect and many OAuth2 authentication providers."
-msgstr "Vial поддерживает OpenID Connect и множество поставщиков аутентификации OAuth2."
-
-#: src/components/routes/settings/notifications.tsx
-msgid "Vial uses <0>Shoutrrr</0> to integrate with popular notification services."
-msgstr "Vial использует <0>Shoutrrr</0> для интеграции с популярными сервисами уведомлений."
 
 #: src/components/add-system.tsx
 msgid "Binary"
@@ -373,6 +432,10 @@ msgstr "Двоичный"
 #: src/components/routes/settings/general.tsx
 msgid "Bits (Kbps, Mbps, Gbps)"
 msgstr "Биты (Кбит/с, Мбит/с, Гбит/с)"
+
+#: src/components/routes/system/charts/processes-chart.tsx
+#~ msgid "Blocked"
+#~ msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Boot state"
@@ -389,8 +452,13 @@ msgstr "Массовое добавление {foo}"
 
 #: src/components/routes/settings/general.tsx
 #: src/components/routes/settings/general.tsx
-msgid "Bytes (KB/s, MB/s, GB/s)"
-msgstr "Байты (Кбайт/с, Мбайт/с, Гбайт/с)"
+#~ msgid "Bytes (KB/s, MB/s, GB/s)"
+#~ msgstr "Байты (Кбайт/с, Мбайт/с, Гбайт/с)"
+
+#: src/components/routes/settings/general.tsx
+#: src/components/routes/settings/general.tsx
+msgid "Bytes (KiB/s, MiB/s, GiB/s)"
+msgstr ""
 
 #: src/components/routes/system/charts/memory-charts.tsx
 msgid "Cache / Buffers"
@@ -410,6 +478,7 @@ msgstr "Может остановить"
 
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
+#: src/components/routes/settings/api-keys.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/system-actions-button.tsx
 msgid "Cancel"
@@ -500,17 +569,28 @@ msgstr "Проверьте ваш сервис уведомлений"
 msgid "Checked {0}"
 msgstr "Проверено {0}"
 
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Checks that an A record exists."
+msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Checks that an AAAA record exists."
+msgstr ""
+
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "Checksum errors"
 msgstr "Ошибки контрольной суммы"
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/systems-table/systems-table.tsx
+#: src/components/ui/data-table-selection.tsx
+#: src/components/ui/data-table-selection.tsx
 msgid "Clear"
 msgstr "Очистить"
 
@@ -538,6 +618,10 @@ msgstr "Нажмите на пул, чтобы просмотреть сведе
 msgid "Click on a system to view more information."
 msgstr "Нажмите на систему для просмотра дополнительной информации."
 
+#: src/components/proxmox-table/proxmox-table.tsx
+msgid "Click on a VM or container to view more information."
+msgstr ""
+
 #: src/components/ui/input-copy.tsx
 msgid "Click to copy"
 msgstr "Нажмите, чтобы скопировать"
@@ -554,6 +638,15 @@ msgstr "Сравнить с другими системами"
 #: src/components/network-monitors-table/network-monitors-table.tsx
 msgid "Compare with other targets"
 msgstr "Сравнить с другими целями"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Configuration"
+msgstr ""
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Configuration unavailable"
+msgstr ""
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Configure how you receive alert notifications."
@@ -653,6 +746,10 @@ msgstr "Скопируйте команду для установки агент
 msgid "Copy the<0>docker-compose.yml</0> content for the agent below, or register agents automatically with a <1>universal token</1>."
 msgstr "Скопируйте содержимое <0>docker-compose.yml</0> для агента ниже, или зарегистрируйте агентов автоматически с помощью <1>универсального токена</1>."
 
+#: src/components/routes/settings/api-keys.tsx
+msgid "Copy this key now. It won't be shown again."
+msgstr ""
+
 #: src/components/token-value.tsx
 #: src/components/token-value.tsx
 msgid "Copy token"
@@ -668,6 +765,7 @@ msgid "Core"
 msgstr "Ядро"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "CPU"
@@ -676,6 +774,10 @@ msgstr "ЦП"
 #: src/components/routes/system/cpu-sheet.tsx
 msgid "CPU Cores"
 msgstr "Ядра CPU"
+
+#: src/components/routes/system/cpu-sheet.tsx
+msgid "CPU Frequency"
+msgstr ""
 
 #: src/lib/alerts.ts
 msgid "CPU I/O Wait"
@@ -697,12 +799,18 @@ msgstr "Время CPU"
 msgid "CPU Time Breakdown"
 msgstr "Распределение времени CPU"
 
+#: src/components/containers-table/container-charts.tsx
+#: src/components/containers-table/container-charts.tsx
 #: src/components/routes/system/charts/cpu-charts.tsx
 #: src/components/routes/system/charts/cpu-charts.tsx
 #: src/components/routes/system/cpu-sheet.tsx
 #: src/lib/alerts.ts
 msgid "CPU Usage"
 msgstr "Использование CPU"
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "CPU utilization of VMs and LXC containers"
+msgstr ""
 
 #: src/components/routes/settings/quiet-hours.tsx
 msgid "Create"
@@ -711,6 +819,11 @@ msgstr "Создать"
 #: src/components/login/auth-form.tsx
 msgid "Create account"
 msgstr "Создать аккаунт"
+
+#: src/components/routes/settings/api-keys.tsx
+#: src/components/routes/settings/api-keys.tsx
+msgid "Create API key"
+msgstr ""
 
 #. Context: date created
 #: src/components/alerts-history-columns.tsx
@@ -773,10 +886,20 @@ msgid "Default"
 msgstr "По умолчанию"
 
 #: src/components/routes/settings/general.tsx
+msgid "Default chart value"
+msgstr ""
+
+#: src/components/routes/settings/general.tsx
+#: src/components/routes/settings/general.tsx
+msgid "Default page"
+msgstr ""
+
+#: src/components/routes/settings/general.tsx
 msgid "Default time period"
 msgstr "Период по умолчанию"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/system/smart-table.tsx
@@ -800,15 +923,35 @@ msgstr "Подробности"
 msgid "Device"
 msgstr "Устройство"
 
+#: src/components/routes/system/charts/network-charts.tsx
+#: src/components/routes/system/network-sheet.tsx
+msgid "Discards Received"
+msgstr ""
+
+#: src/components/routes/system/charts/network-charts.tsx
+#: src/components/routes/system/network-sheet.tsx
+msgid "Discards Sent"
+msgstr ""
+
 #. Context: Battery state
 #: src/lib/i18n.ts
 msgid "Discharging"
 msgstr "Разряжается"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Disk"
 msgstr "Диск"
+
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Disk I/O"
+msgstr ""
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Disk throughput of VMs and LXC containers"
+msgstr ""
 
 #: src/components/routes/settings/general.tsx
 msgid "Disk unit"
@@ -941,7 +1084,9 @@ msgstr "Эфемерный"
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
+#: src/components/routes/settings/api-keys.tsx
 #: src/components/routes/settings/config-yaml.tsx
 #: src/components/routes/settings/heartbeat.tsx
 #: src/components/routes/settings/heartbeat.tsx
@@ -954,12 +1099,42 @@ msgstr "Эфемерный"
 msgid "Error"
 msgstr "Ошибка"
 
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "Errors & Discards"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Errors and discards per interface"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Errors on received packets per second on each interface"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Errors on sent packets per second on each interface"
+msgstr ""
+
+#: src/components/routes/system/charts/network-charts.tsx
+#: src/components/routes/system/network-sheet.tsx
+msgid "Errors Received"
+msgstr ""
+
+#: src/components/routes/system/charts/network-charts.tsx
+#: src/components/routes/system/network-sheet.tsx
+msgid "Errors Sent"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Every API key you have created will stop working immediately, and you will be signed out of other devices."
+msgstr ""
+
 #: src/components/routes/settings/heartbeat.tsx
 msgid "Example:"
 msgstr "Пример:"
 
-#. placeholder {0}: alert.value
-#. placeholder {1}: info.unit
+#. placeholder {0}: shown.value
+#. placeholder {1}: shown.unit
 #. placeholder {2}: alert.min
 #: src/components/active-alerts.tsx
 msgid "Exceeds {0}{1} in last {2, plural, one {# minute} other {# minutes}}"
@@ -981,6 +1156,14 @@ msgstr "Завершился активным"
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "Expired"
 msgstr "Срок истек"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Expires {expires}"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Expires after"
+msgstr ""
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Expires after one hour or on hub restart."
@@ -1021,6 +1204,10 @@ msgstr "Не удалось аутентифицировать"
 #: src/components/network-monitors-table/network-monitors-table.tsx
 msgid "Failed to delete monitors."
 msgstr "Не удалось удалить мониторы."
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Failed to load guest details"
+msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1064,6 +1251,7 @@ msgstr "Вентиляторы"
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/system/chart-card.tsx
 #: src/components/routes/system/package-updates-table.tsx
@@ -1090,6 +1278,10 @@ msgstr "На <0>{min}</0> {min, plural, one {минуту} other {минут}}"
 #: src/components/login/auth-form.tsx
 msgid "Forgot password?"
 msgstr "Забыли пароль?"
+
+#: src/components/footer-repo-link.tsx
+msgid "Fork of Beszel"
+msgstr ""
 
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
@@ -1171,15 +1363,23 @@ msgstr "Скрыть метки времени"
 msgid "Hide token"
 msgstr "Скрыть токен"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "High availability"
+msgstr ""
+
 #: src/components/add-system.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
-msgctxt "Button to copy install command"
-msgid "Homebrew command"
-msgstr "Команда Homebrew"
+#~ msgctxt "Button to copy install command"
+#~ msgid "Homebrew command"
+#~ msgstr "Команда Homebrew"
 
 #: src/components/add-system.tsx
 msgid "Host / IP"
 msgstr "Хост / IP"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Hostname"
+msgstr ""
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "HTTP Method"
@@ -1246,6 +1446,15 @@ msgstr "Интервал (секунды)"
 msgid "Invalid email address."
 msgstr "Неверный адрес электронной почты."
 
+#: src/components/network-monitors-table/network-monitors-columns.tsx
+msgid "IP"
+msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#: src/components/network-monitors-table/network-monitors-columns.tsx
+msgid "IP Version"
+msgstr ""
+
 #: src/components/routes/settings/general.tsx
 msgid "Language"
 msgstr "Язык"
@@ -1292,10 +1501,15 @@ msgstr "Ср. загрузка"
 msgid "Load state"
 msgstr "Состояние загрузки"
 
+#: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Loading..."
 msgstr "Загрузка..."
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Lock"
+msgstr ""
 
 #: src/components/navbar.tsx
 #: src/components/navbar.tsx
@@ -1352,6 +1566,8 @@ msgid "Manual setup instructions"
 msgstr "Инструкции по ручной установке"
 
 #. Chart select field. Please try to keep this short.
+#. Chart select field. Please try to keep this short.
+#: src/components/routes/settings/general.tsx
 #: src/components/routes/system/chart-card.tsx
 msgid "Max 1 min"
 msgstr "Макс 1 мин"
@@ -1362,6 +1578,8 @@ msgid "Max 1h"
 msgstr "Макс. за 1 ч"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/info-bar.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1378,14 +1596,24 @@ msgstr "Лимит памяти"
 msgid "Memory Peak"
 msgstr "Пик памяти"
 
+#: src/components/containers-table/container-charts.tsx
+#: src/components/containers-table/container-charts.tsx
 #: src/components/routes/system/charts/memory-charts.tsx
 #: src/lib/alerts.ts
 msgid "Memory Usage"
 msgstr "Использование памяти"
 
+#: src/components/containers-table/container-charts.tsx
+msgid "Memory usage of container"
+msgstr ""
+
 #: src/components/routes/system/charts/memory-charts.tsx
 msgid "Memory usage of containers"
 msgstr "Использование памяти контейнерами"
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Memory usage of VMs and LXC containers"
+msgstr ""
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
@@ -1419,12 +1647,14 @@ msgstr "Точка монтирования"
 #: src/components/add-system.tsx
 #: src/components/alerts-history-columns.tsx
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Name"
 msgstr "Имя"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Net"
 msgstr "Сеть"
@@ -1433,10 +1663,18 @@ msgstr "Сеть"
 msgid "Network"
 msgstr "Сеть"
 
+#: src/components/containers-table/container-charts.tsx
+msgid "Network I/O"
+msgstr ""
+
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Network Monitor"
 msgstr "Сетевой монитор"
+
+#: src/lib/alerts.ts
+msgid "Network Monitor Down"
+msgstr ""
 
 #: src/lib/alerts.ts
 msgid "Network Monitor Loss"
@@ -1449,8 +1687,13 @@ msgstr "Потери сетевого монитора"
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/routes/monitors.tsx
+#: src/components/routes/settings/general.tsx
 msgid "Network Monitors"
 msgstr "Сетевые мониторы"
+
+#: src/components/containers-table/container-charts.tsx
+msgid "Network traffic of container"
+msgstr ""
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Network traffic of containers"
@@ -1463,10 +1706,18 @@ msgstr "Сетевой трафик контейнеров"
 msgid "Network traffic of public interfaces"
 msgstr "Сетевой трафик публичных интерфейсов"
 
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Network traffic of VMs and LXC containers"
+msgstr ""
+
 #. Context: Bytes or bits
 #: src/components/routes/settings/general.tsx
 msgid "Network unit"
 msgstr "Единицы измерения скорости сети"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Never"
+msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1477,6 +1728,10 @@ msgstr "Нет"
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "No detail data for this pool."
 msgstr "Подробные данные для этого пула отсутствуют."
+
+#: src/components/proxmox-table/proxmox-table.tsx
+msgid "No guests found."
+msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "No logs found."
@@ -1491,6 +1746,7 @@ msgstr "Результаты не найдены."
 #: src/components/containers-table/containers-table.tsx
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/smart-table.tsx
@@ -1515,6 +1771,10 @@ msgstr "Цели не найдены."
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "None"
 msgstr "Нет"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Notes"
+msgstr ""
 
 #: src/components/command-palette.tsx
 #: src/components/routes/settings/layout.tsx
@@ -1548,6 +1808,11 @@ msgstr "Один или несколько контейнеров находят
 msgid "One or more monitors exceed {0}% loss"
 msgstr "На одном или нескольких мониторах потери превышают {0}%"
 
+#. placeholder {0}: alert.value
+#: src/components/active-alerts.tsx
+msgid "One or more monitors failed {0, plural, one {# check} other {# checks}} in a row"
+msgstr ""
+
 #: src/lib/alerts.ts
 msgid "One or more services are in a failed state"
 msgstr "Одна или несколько служб находятся в состоянии сбоя"
@@ -1572,6 +1837,10 @@ msgid "Open menu"
 msgstr "Открыть меню"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Optional. Defaults to any status code below 400."
+msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Optional. Defaults to the agent's system resolver."
 msgstr "Необязательно. По умолчанию используется системный резолвер агента."
 
@@ -1579,11 +1848,23 @@ msgstr "Необязательно. По умолчанию использует
 msgid "Or continue with"
 msgstr "Или продолжить с"
 
+#: src/components/systems-table/systems-table-columns.tsx
+msgid "OS"
+msgstr ""
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "OS type"
+msgstr ""
+
 #. Package version
 #: src/components/routes/system/cpu-sheet.tsx
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Other"
 msgstr "Другое"
+
+#: src/components/containers-table/containers-table.tsx
+msgid "Overview"
+msgstr ""
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "Overwrite existing alerts"
@@ -1598,10 +1879,43 @@ msgstr "Пакет"
 msgid "Package Updates"
 msgstr "Обновления пакетов"
 
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "Packet errors and discards per second on public interfaces"
+msgstr ""
+
 #: src/components/routes/system/charts/monitors-charts.tsx
 msgid "Packet loss (%)"
 msgstr "Потеря пакетов (%)"
 
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "Packets"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Packets per interface"
+msgstr ""
+
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "Packets per second on public interfaces"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Packets Received"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Packets received per second on each interface"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Packets Sent"
+msgstr ""
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Packets sent per second on each interface"
+msgstr ""
+
+#: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
@@ -1614,6 +1928,10 @@ msgstr "Страница"
 #: src/components/ui/data-table-pagination.tsx
 msgid "Page {0} of {1}"
 msgstr "Страница {0} из {1}"
+
+#: src/components/routes/settings/general.tsx
+msgid "Page that opens when you log in or visit the dashboard root."
+msgstr ""
 
 #: src/components/command-palette.tsx
 msgid "Pages / Settings"
@@ -1650,10 +1968,12 @@ msgid "Patch"
 msgstr "Патч"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/system-actions-button.tsx
 msgid "Pause"
 msgstr "Пауза"
 
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Paused"
 msgstr "Пауза"
@@ -1671,6 +1991,10 @@ msgstr "Формат полезной нагрузки"
 msgid "Per-core average utilization"
 msgstr "Среднее использование на ядро"
 
+#: src/components/routes/system/cpu-sheet.tsx
+msgid "Per-core frequency"
+msgstr ""
+
 #: src/components/routes/system/charts/disk-charts.tsx
 msgid "Percent of time the disk is busy with I/O"
 msgstr "Процент времени, в течение которого диск занят вводом/выводом"
@@ -1686,6 +2010,16 @@ msgstr "Постоянный"
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Persistence"
 msgstr "Устойчивость"
+
+#. Held back by a phased update rollout
+#: src/components/routes/system/package-updates-table.tsx
+msgid "Phased"
+msgstr ""
+
+#. Held back by a phased update rollout
+#: src/components/routes/system/package-updates-table.tsx
+msgid "Phased: {phasedCount}"
+msgstr ""
 
 #: src/components/routes/system/raw-capacity-label.tsx
 msgid "Physical device space. True usable capacity is unknown. Pool disk usage alerts are disabled."
@@ -1760,15 +2094,53 @@ msgstr "Использование по времени"
 msgid "Preferred Language"
 msgstr "Предпочтительный язык"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Pressure"
+msgstr ""
+
+#: src/components/routes/system/charts/processes-chart.tsx
+#~ msgid "Process counts by state"
+#~ msgstr ""
+
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Process started"
 msgstr "Процесс запущен"
+
+#: src/components/routes/system/charts/gpu-charts.tsx
+#: src/components/routes/system/charts/processes-chart.tsx
+#~ msgid "Processes"
+#~ msgstr ""
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "Protocol"
 msgstr "Протокол"
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Proxmox CPU Usage"
+msgstr ""
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Proxmox Disk I/O"
+msgstr ""
+
+#: src/components/command-palette.tsx
+#: src/components/navbar.tsx
+#: src/components/navbar.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
+#: src/components/proxmox-table/proxmox-table.tsx
+#: src/components/routes/proxmox.tsx
+msgid "Proxmox Guests"
+msgstr ""
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Proxmox Memory Usage"
+msgstr ""
+
+#: src/components/routes/system/charts/proxmox-charts.tsx
+msgid "Proxmox Network I/O"
+msgstr ""
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Public key"
@@ -1801,6 +2173,11 @@ msgid "Raw usage of storage pool {displayName}"
 msgstr "Сырое использование пула хранения {displayName}"
 
 #. Disk read
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "read"
+msgstr ""
+
+#. Disk read
 #. Disk read
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/storage-pool-charts.tsx
@@ -1815,9 +2192,15 @@ msgstr "Чтение"
 msgid "Read errors"
 msgstr "Ошибки чтения"
 
+#: src/components/containers-table/container-charts.tsx
+#: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Received"
 msgstr "Получено"
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Received packets discarded per second on each interface"
+msgstr ""
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/logs-display.tsx
@@ -1874,6 +2257,7 @@ msgid "Restarts"
 msgstr "Перезапуски"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/system-actions-button.tsx
 msgid "Resume"
 msgstr "Возобновить"
@@ -1887,6 +2271,26 @@ msgstr "Показать токен"
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Revision"
 msgstr "Ревизия"
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoke"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoke all API keys"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoke all API keys?"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoke API keys"
+msgstr ""
+
+#: src/components/routes/settings/api-keys.tsx
+msgid "Revoking invalidates all of your API keys and signs you out of other devices. Changing your password has the same effect."
+msgstr ""
 
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/disk-charts.tsx
@@ -1902,6 +2306,10 @@ msgstr "Сменить токен"
 #: src/components/ui/data-table-pagination.tsx
 msgid "Rows per page"
 msgstr "Строк на странице"
+
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Running"
+msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Runtime Metrics"
@@ -1991,7 +2399,7 @@ msgid "Select a system"
 msgstr "Выберите систему"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
-#: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/ui/data-table-selection.tsx
 msgid "Select all"
 msgstr "Выбрать всё"
 
@@ -2023,9 +2431,19 @@ msgstr "Отправляйте периодические исходящие п�
 msgid "Send test heartbeat"
 msgstr "Отправить тестовый heartbeat"
 
+#: src/components/routes/settings/api-keys.tsx
+msgid "Send the key in the <0>Authorization</0> header of each request:"
+msgstr ""
+
+#: src/components/containers-table/container-charts.tsx
+#: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Sent"
 msgstr "Отправлено"
+
+#: src/components/routes/system/network-sheet.tsx
+msgid "Sent packets discarded per second on each interface"
+msgstr ""
 
 #: src/components/routes/system/smart-table.tsx
 msgid "Serial Number"
@@ -2074,6 +2492,10 @@ msgstr "Войти"
 msgid "Signal strength of connected Wi-Fi interfaces"
 msgstr "Уровень сигнала подключенных интерфейсов Wi-Fi"
 
+#: src/components/routes/system/charts/processes-chart.tsx
+#~ msgid "Sleeping"
+#~ msgstr ""
+
 #: src/components/command-palette.tsx
 msgid "SMTP settings"
 msgstr "Настройки SMTP"
@@ -2097,6 +2519,8 @@ msgid "State"
 msgstr "Состояние"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systems-table/systems-table.tsx
@@ -2104,9 +2528,25 @@ msgstr "Состояние"
 msgid "Status"
 msgstr "Статус"
 
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Stopped"
+msgstr ""
+
 #: src/components/systemd-table/systemd-table-columns.tsx
 msgid "Sub State"
 msgstr "Подсостояние"
+
+#: src/components/footer-repo-link.tsx
+msgid "Support"
+msgstr ""
+
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Suspended"
+msgstr ""
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "Swap"
+msgstr ""
 
 #: src/components/routes/system/charts/memory-charts.tsx
 msgid "Swap space used by the system"
@@ -2126,6 +2566,7 @@ msgstr "Переключить тему"
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
@@ -2168,6 +2609,11 @@ msgctxt "Tabs system layout option"
 msgid "Tabs"
 msgstr "Вкладки"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
+msgid "Tags"
+msgstr ""
+
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
@@ -2176,8 +2622,13 @@ msgstr "Цель"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
-msgid "target[,protocol[,port[,interval[,server]]]]"
-msgstr "target[,protocol[,port[,interval[,server]]]]"
+msgid "target[,protocol[,port[,interval[,server[,ipv4|ipv6[,statusCodes]]]]]]"
+msgstr ""
+
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#: src/components/network-monitors-table/monitor-dialog.tsx
+#~ msgid "target[,protocol[,port[,interval[,server]]]]"
+#~ msgstr "target[,protocol[,port[,interval[,server]]]]"
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Tasks"
@@ -2304,6 +2755,7 @@ msgstr "Общее время, потраченное на чтение/запи
 msgid "Total: {0}"
 msgstr "Всего: {0}"
 
+#: src/components/routes/system/smart-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Triggered by"
 msgstr "Запущено"
@@ -2345,6 +2797,10 @@ msgid "Triggers when battery charge drops below a threshold"
 msgstr "Срабатывает, когда заряд батареи опускается ниже порога"
 
 #: src/lib/alerts.ts
+msgid "Triggers when checks fail several times in a row"
+msgstr ""
+
+#: src/lib/alerts.ts
 msgid "Triggers when combined up/down exceeds a threshold"
 msgstr "Срабатывает, когда комбинированный вход/выход превышает порог"
 
@@ -2380,12 +2836,17 @@ msgstr "Срабатывает, когда статус переключаетс
 msgid "Triggers when usage of any disk exceeds a threshold"
 msgstr "Срабатывает, когда нагрузка на любой из дисков превышает порог"
 
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "Type"
 msgstr "Тип"
+
+#: src/components/proxmox-table/proxmox-table.tsx
+msgid "Unable to get Proxmox guests from {names}. Check the agent logs for details."
+msgstr ""
 
 #: src/lib/alerts.ts
 msgid "Unhealthy"
@@ -2407,6 +2868,7 @@ msgid "Universal token"
 msgstr "Универсальный токен"
 
 #. Context: Battery state
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 #: src/lib/i18n.ts
@@ -2440,6 +2902,7 @@ msgstr "Обновить"
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
@@ -2459,11 +2922,14 @@ msgstr "Обновления"
 msgid "Upload"
 msgstr "Отдача"
 
+#: src/components/proxmox-table/guest-sheet.tsx
+#: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/info-bar.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Uptime"
 msgstr "Время работы"
 
+#: src/components/containers-table/containers-table.tsx
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/gpu-charts.tsx
@@ -2500,9 +2966,25 @@ msgctxt "Disk I/O utilization"
 msgid "Utilization"
 msgstr "Использование"
 
+#: src/components/routes/system/charts/gpu-charts.tsx
+#~ msgid "Utilization by container, service, or process"
+#~ msgstr ""
+
 #: src/components/alerts-history-columns.tsx
 msgid "Value"
 msgstr "Значение"
+
+#: src/components/proxmox-table/guest-sheet.tsx
+msgid "vCPUs"
+msgstr ""
+
+#: src/components/login/auth-form.tsx
+msgid "Vial supports OpenID Connect and many OAuth2 authentication providers."
+msgstr "Vial поддерживает OpenID Connect и множество поставщиков аутентификации OAuth2."
+
+#: src/components/routes/settings/notifications.tsx
+msgid "Vial uses <0>Shoutrrr</0> to integrate with popular notification services."
+msgstr "Vial использует <0>Shoutrrr</0> для интеграции с популярными сервисами уведомлений."
 
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/routes/system/info-bar.tsx
@@ -2572,9 +3054,14 @@ msgstr "Сигнал Wi-Fi"
 
 #: src/components/add-system.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
-msgctxt "Button to copy install command"
-msgid "Windows command"
-msgstr "Команда Windows"
+#~ msgctxt "Button to copy install command"
+#~ msgid "Windows command"
+#~ msgstr "Команда Windows"
+
+#. Disk write
+#: src/components/routes/system/charts/network-charts.tsx
+msgid "write"
+msgstr ""
 
 #. Disk write
 #. Disk write
@@ -2608,3 +3095,7 @@ msgstr "Да"
 #: src/components/routes/settings/layout.tsx
 msgid "Your user settings have been updated."
 msgstr "Ваши настройки пользователя были обновлены."
+
+#: src/components/routes/system/charts/processes-chart.tsx
+#~ msgid "Zombie"
+#~ msgstr ""

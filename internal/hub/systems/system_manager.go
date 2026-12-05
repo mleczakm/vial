@@ -302,8 +302,7 @@ func (sm *SystemManager) AddSystem(sys *System) error {
 	sm.systems.Set(sys.Id, sys)
 
 	// Start monitoring in background
-	sm.updaters.Go(sys.StartUpdater)
-	utils.SafeGo("system updater", sys.StartUpdater)
+	sm.updaters.Go(func() { utils.RunSafe("system updater", sys.StartUpdater) })
 	return nil
 }
 

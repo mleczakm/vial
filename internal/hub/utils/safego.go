@@ -17,16 +17,20 @@ import (
 // reason a background task panics is that the database is being torn down
 // underneath it. stderr is the only sink that still works at that point.
 func SafeGo(task string, fn func()) {
-	go func() {
-		defer func() {
-			if r := recover(); r != nil {
-				slog.Error("recovered from panic in background task",
-					"task", task,
-					"panic", r,
-					"stack", string(debug.Stack()),
-				)
-			}
-		}()
-		fn()
+	go RunSafe(task, fn)
+}
+
+// RunSafe runs fn on the calling goroutine and recovers from any panic it raises.
+// Use it inside goroutines that are tracked some other way, such as a WaitGroup.
+func RunSafe(task string, fn func()) {
+	defer func() {
+		if r := recover(); r != nil {
+			slog.Error("recovered from panic in background task",
+				"task", task,
+				"panic", r,
+				"stack", string(debug.Stack()),
+			)
+		}
 	}()
+	fn()
 }

@@ -19,7 +19,7 @@ require (
 	github.com/nicholas-fedor/shoutrrr v0.23.0
 	github.com/opencontainers/go-digest v1.0.0
 	github.com/safchain/ethtool v0.7.0
-	github.com/shirou/gopsutil/v4 v4.26.10
+	github.com/shirou/gopsutil/v4 v4.26.11
 	github.com/spf13/cast v1.10.0
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.1.0

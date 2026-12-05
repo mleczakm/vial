@@ -65,6 +65,15 @@ Each is merged unchanged unless noted; Vial resolved conflicts where a PR no lon
 | [henrygd/beszel#2968](https://github.com/henrygd/beszel/pull/2968) | feat(agent): OpenBSD package updates with syspatch and pkg_add | @50bvd |
 | [henrygd/beszel#2973](https://github.com/henrygd/beszel/pull/2973) | fix(hub): scope container records to their system | @svenvg93 |
 | [henrygd/beszel#2974](https://github.com/henrygd/beszel/pull/2974) | Fix frozen one-minute Proxmox charts after the last guest stops | @pcbeingused33 |
+| [henrygd/beszel#1885](https://github.com/henrygd/beszel/pull/1885) | feat(hub): add fixed CPU Y-axis scale setting | @svenvg93 |
+| [henrygd/beszel#1886](https://github.com/henrygd/beszel/pull/1886) | feat(agent): collect and display stopped/exited containers | @svenvg93 |
+| [henrygd/beszel#2014](https://github.com/henrygd/beszel/pull/2014) | feat(hub): single node mode | @svenvg93 |
+| [henrygd/beszel#2429](https://github.com/henrygd/beszel/pull/2429) | feat(agent): send 5 ICMP echoes per network monitor check | @svenvg93 |
+| [henrygd/beszel#2664](https://github.com/henrygd/beszel/pull/2664) | feat(monitors): add optional name to network monitors (bulk import: status codes are field 7, name field 8) | @svenvg93 |
+| [henrygd/beszel#2855](https://github.com/henrygd/beszel/pull/2855) | feat(site): add optional cores / threads column to systems table | @svenvg93 |
+| [henrygd/beszel#2949](https://github.com/henrygd/beszel/pull/2949) | feat(site): make URLs in container and systemd logs clickable (http/https only) | @svenvg93 |
+| [henrygd/beszel#2964](https://github.com/henrygd/beszel/pull/2964) | feat: detect OpenBSD as its own operating system | @50bvd |
+| [henrygd/beszel#2898](https://github.com/henrygd/beszel/pull/2898), [#2900](https://github.com/henrygd/beszel/pull/2900), [#2955](https://github.com/henrygd/beszel/pull/2955) | Dependency bumps: golang.org/x/net 0.63.0, pocketbase 0.42.3, shoutrrr 0.25.1 (dbx 1.14.0, #2954, is incompatible with pocketbase 0.42.3 and not applied) | dependabot |
 
 ## Fixed upstream issues
 
@@ -81,3 +90,12 @@ Each is merged unchanged unless noted; Vial resolved conflicts where a PR no lon
 - `update` commands and the hub's "new version" check use [mleczakm/vial releases](https://github.com/mleczakm/vial/releases).
 - Install scripts and Add System snippets install Vial; Homebrew, Scoop, WinGet and Debian packages are not published.
 - Footer links to Beszel and to [suppi.pl/mleczakm](https://suppi.pl/mleczakm).
+- No built-in third-party update mirror: Beszel's `gh.beszel.dev` default is removed. `--china-mirrors` / `--mirror`
+  need an explicit proxy you trust (`VIAL_MIRROR_HOST` for `vial` / `vial-agent update`), because a mirror serves
+  both the archive and its checksum.
+
+## Security review
+
+Every PR merged into Vial is read for security before merging: no new dependencies except from known upstream
+modules, no new outbound hosts, no TLS/auth weakening, and a check of `exec`, file-permission, install-script and
+HTML-injection changes. A PR that fails this review is not ported.

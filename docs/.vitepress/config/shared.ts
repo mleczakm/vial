@@ -12,7 +12,7 @@ export const shared = defineConfig({
 		'en/:rest*': ':rest*',
 	},
 	head: [
-		['link', { rel: 'icon', type: 'image/svg+xml', href: '/vial/icon.svg' }],
+		['link', { rel: 'icon', type: 'image/svg+xml', href: '/vial/icon.svg?v=2' }],
 		['meta', { property: 'og:type', content: 'website' }],
 		['meta', { property: 'og:site_name', content: 'Vial' }],
 		['meta', { property: 'og:title', content: 'Vial | Simple, lightweight server monitoring (a Beszel fork)' }],

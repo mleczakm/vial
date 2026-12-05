@@ -68,7 +68,7 @@ msgstr "{count, plural, other {{countString} daqiqa}}"
 
 #: src/components/ui/data-table-selection.tsx
 msgid "{count} selected"
-msgstr ""
+msgstr "{count} ta tanlandi"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "{daysLeft, plural, one {# day} other {# days}}"
@@ -76,19 +76,19 @@ msgstr "{daysLeft, plural, one {# kun} other {# kun}}"
 
 #: src/lib/utils.ts
 msgid "{diffDays, plural, one {{diffDays} day ago} other {{diffDays} days ago}}"
-msgstr ""
+msgstr "{diffDays, plural, one {{diffDays} kun oldin} other {{diffDays} kun oldin}}"
 
 #: src/lib/utils.ts
 msgid "{diffHours, plural, one {{diffHours} hour ago} other {{diffHours} hours ago}}"
-msgstr ""
+msgstr "{diffHours, plural, one {{diffHours} soat oldin} other {{diffHours} soat oldin}}"
 
 #: src/lib/utils.ts
 msgid "{diffMinutes, plural, one {{diffMinutes} minute ago} other {{diffMinutes} minutes ago}}"
-msgstr ""
+msgstr "{diffMinutes, plural, one {{diffMinutes} daqiqa oldin} other {{diffMinutes} daqiqa oldin}}"
 
 #: src/lib/utils.ts
 msgid "{diffSeconds, plural, one {{diffSeconds} second ago} other {{diffSeconds} seconds ago}}"
-msgstr ""
+msgstr "{diffSeconds, plural, one {{diffSeconds} soniya oldin} other {{diffSeconds} soniya oldin}}"
 
 #: src/components/routes/system/charts/disk-charts.tsx
 msgid "{diskName} I/O"
@@ -96,7 +96,7 @@ msgstr "{diskName} I/O"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "{min, plural, one {minute} other {minutes}}"
-msgstr ""
+msgstr "{min, plural, one {daqiqa} other {daqiqa}}"
 
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "{numFailed, plural, one {# failed service} other {# failed services}}"
@@ -104,12 +104,12 @@ msgstr "{numFailed, plural, one {# ta xizmat ishlamayapti} other {# ta xizmat is
 
 #: src/components/active-alerts.tsx
 msgid "{resolvedCount, plural, one {# resolved alert is kept until dismissed} other {# resolved alerts are kept until dismissed}}"
-msgstr ""
+msgstr "{resolvedCount, plural, one {# ta hal qilingan ogohlantirish rad etmaguningizcha saqlanadi} other {# ta hal qilingan ogohlantirish rad etmaguningizcha saqlanadi}}"
 
 #: src/components/active-alerts.tsx
 #: src/components/active-alerts.tsx
 msgid "{resolvedCount, plural, one {# resolved alert} other {# resolved alerts}}"
-msgstr ""
+msgstr "{resolvedCount, plural, one {# ta hal qilingan ogohlantirish} other {# ta hal qilingan ogohlantirish}}"
 
 #: src/components/active-alerts.tsx
 msgid "{systemCount, plural, one {Across # system} other {Across # systems}}"
@@ -135,19 +135,19 @@ msgstr "{value, plural, one {# kun} other {# kun}}"
 
 #: src/components/alerts-history-columns.tsx
 msgid "{value, plural, one {# failed check} other {# failed checks}}"
-msgstr ""
+msgstr "{value, plural, one {# ta muvaffaqiyatsiz tekshiruv} other {# ta muvaffaqiyatsiz tekshiruv}}"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "{value, plural, one {day} other {days}}"
-msgstr ""
+msgstr "{value, plural, one {kun} other {kun}}"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "{value, plural, one {hour} other {hours}}"
-msgstr ""
+msgstr "{value, plural, one {soat} other {soat}}"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "{value, plural, one {minute} other {minutes}}"
-msgstr ""
+msgstr "{value, plural, one {daqiqa} other {daqiqa}}"
 
 #. CPU chart Y-axis scale option
 #: src/components/routes/settings/general.tsx
@@ -173,7 +173,7 @@ msgstr "1 daq"
 
 #: src/lib/utils.ts
 msgid "1 year"
-msgstr ""
+msgstr "1 yil"
 
 #: src/lib/utils.ts
 #~ msgid "12 hours"
@@ -186,7 +186,7 @@ msgstr "15 daq"
 
 #: src/lib/utils.ts
 msgid "2 years"
-msgstr ""
+msgstr "2 yil"
 
 #: src/lib/utils.ts
 #~ msgid "24 hours"
@@ -203,19 +203,19 @@ msgstr "5 daq"
 
 #: src/lib/utils.ts
 msgid "5 years"
-msgstr ""
+msgstr "5 yil"
 
 #: src/lib/utils.ts
 msgid "6 months"
-msgstr ""
+msgstr "6 oy"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "A monitor with this name already exists on this system."
-msgstr ""
+msgstr "Bu tizimda bunday nomli monitor allaqachon mavjud."
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Accepted status codes"
-msgstr ""
+msgstr "Qabul qilinadigan holat kodlari"
 
 #. Table column
 #: src/components/routes/settings/quiet-hours.tsx
@@ -285,7 +285,7 @@ msgstr "Keyin"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "After <0>{value, plural, one {# failed check} other {# failed checks}}</0> in a row"
-msgstr ""
+msgstr "Ketma-ket <0>{value, plural, one {# ta muvaffaqiyatsiz tekshiruvdan} other {# ta muvaffaqiyatsiz tekshiruvdan}}</0> keyin"
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "After setting the environment variables, restart your Vial hub for changes to take effect."
@@ -309,7 +309,7 @@ msgstr "Ogohlantirishlar"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Alerts disappear from Active Alerts as soon as they resolve."
-msgstr ""
+msgstr "Ogohlantirishlar hal qilinishi bilan faol ogohlantirishlardan yo'qoladi."
 
 #: src/components/command-palette.tsx
 #: src/components/containers-table/containers-table.tsx
@@ -334,20 +334,20 @@ msgstr "Barcha tizimlar"
 
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "AP · client avg"
-msgstr ""
+msgstr "AP · mijozlar o'rtachasi"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "API key"
-msgstr ""
+msgstr "API kaliti"
 
 #: src/components/routes/settings/api-keys.tsx
 #: src/components/routes/settings/layout.tsx
 msgid "API Keys"
-msgstr ""
+msgstr "API kalitlari"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "API keys let scripts and integrations use the Vial API as your user. A key has the same access as your account and works until it expires or is revoked."
-msgstr ""
+msgstr "API kalitlari skriptlar va integratsiyalarga Vial API'sidan sizning foydalanuvchingiz sifatida foydalanish imkonini beradi. Kalit hisobingiz bilan bir xil ruxsatga ega va muddati tugaguncha yoki bekor qilinguncha ishlaydi."
 
 #: src/components/system-actions-button.tsx
 msgid "Are you sure you want to delete {name}?"
@@ -384,7 +384,7 @@ msgstr "O'rtacha"
 
 #: src/components/containers-table/container-charts.tsx
 msgid "Average CPU utilization"
-msgstr ""
+msgstr "Protsessorning o'rtacha yuklanishi"
 
 #: src/components/routes/system/charts/cpu-charts.tsx
 msgid "Average CPU utilization of containers"
@@ -444,7 +444,7 @@ msgstr "Zaxira nusxalar"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Balloon minimum"
-msgstr ""
+msgstr "Balloon minimumi"
 
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/lib/alerts.ts
@@ -515,7 +515,7 @@ msgstr "{foo} ni ommaviy qo‘shish"
 #: src/components/routes/settings/general.tsx
 #: src/components/routes/settings/general.tsx
 msgid "Bytes (KiB/s, MiB/s, GiB/s)"
-msgstr ""
+msgstr "Bayt (KiB/s, MiB/s, GiB/s)"
 
 #: src/components/routes/system/charts/memory-charts.tsx
 msgid "Cache / Buffers"
@@ -628,11 +628,11 @@ msgstr "Tekshirilgan: {0}"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Checks that an A record exists."
-msgstr ""
+msgstr "A yozuvi mavjudligini tekshiradi."
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Checks that an AAAA record exists."
-msgstr ""
+msgstr "AAAA yozuvi mavjudligini tekshiradi."
 
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "Checksum errors"
@@ -640,7 +640,7 @@ msgstr "Nazorat summasi xatolari"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Choose what happens in Active Alerts when a system comes back online or a value returns below its threshold. Resolved notifications are sent either way."
-msgstr ""
+msgstr "Tizim qayta onlayn bo'lganda yoki qiymat chegaradan pastga qaytganda faol ogohlantirishlarda nima bo'lishini tanlang. Hal qilingani haqidagi bildirishnomalar har ikki holatda ham yuboriladi."
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
@@ -661,7 +661,7 @@ msgstr "Barchasini tozalash"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Clear it automatically"
-msgstr ""
+msgstr "Avtomatik o'chirish"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Clear matches"
@@ -685,7 +685,7 @@ msgstr "Batafsil ma'lumot uchun tizimni bosing."
 
 #: src/components/proxmox-table/proxmox-table.tsx
 msgid "Click on a VM or container to view more information."
-msgstr ""
+msgstr "Qo'shimcha ma'lumot ko'rish uchun virtual mashina yoki konteynerni bosing."
 
 #: src/components/ui/input-copy.tsx
 msgid "Click to copy"
@@ -712,11 +712,11 @@ msgstr "Boshqa nishonlar bilan solishtirish"
 #: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Configuration"
-msgstr ""
+msgstr "Konfiguratsiya"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Configuration unavailable"
-msgstr ""
+msgstr "Konfiguratsiya mavjud emas"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Configure how you receive alert notifications."
@@ -818,7 +818,7 @@ msgstr "Agent uchun<0>docker-compose.yml</0> mazmunini pastdan nusxalang yoki ag
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Copy this key now. It won't be shown again."
-msgstr ""
+msgstr "Bu kalitni hozir nusxalang. U boshqa ko'rsatilmaydi."
 
 #: src/components/token-value.tsx
 #: src/components/token-value.tsx
@@ -837,7 +837,7 @@ msgstr "Asosiy"
 #. Systems table column showing CPU cores / threads
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Cores"
-msgstr ""
+msgstr "Yadrolar"
 
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/proxmox-table/proxmox-table-columns.tsx
@@ -852,7 +852,7 @@ msgstr "CPU yadrolar"
 
 #: src/components/routes/system/cpu-sheet.tsx
 msgid "CPU Frequency"
-msgstr ""
+msgstr "Protsessor chastotasi"
 
 #: src/lib/alerts.ts
 msgid "CPU I/O Wait"
@@ -885,11 +885,11 @@ msgstr "CPU yuklanishi"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "CPU utilization of VMs and LXC containers"
-msgstr ""
+msgstr "Virtual mashinalar va LXC konteynerlarining protsessor yuklanishi"
 
 #: src/components/routes/settings/general.tsx
 msgid "CPU Y-axis scale"
-msgstr ""
+msgstr "Protsessor Y o'qi shkalasi"
 
 #: src/components/routes/settings/quiet-hours.tsx
 msgid "Create"
@@ -902,7 +902,7 @@ msgstr "Hisob yaratish"
 #: src/components/routes/settings/api-keys.tsx
 #: src/components/routes/settings/api-keys.tsx
 msgid "Create API key"
-msgstr ""
+msgstr "API kaliti yaratish"
 
 #. Context: date created
 #: src/components/alerts-history-columns.tsx
@@ -966,12 +966,12 @@ msgstr "Standart"
 
 #: src/components/routes/settings/general.tsx
 msgid "Default chart value"
-msgstr ""
+msgstr "Grafikning standart qiymati"
 
 #: src/components/routes/settings/general.tsx
 #: src/components/routes/settings/general.tsx
 msgid "Default page"
-msgstr ""
+msgstr "Standart sahifa"
 
 #: src/components/routes/settings/general.tsx
 msgid "Default time period"
@@ -1005,12 +1005,12 @@ msgstr "Qurilma"
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/network-sheet.tsx
 msgid "Discards Received"
-msgstr ""
+msgstr "Qabul qilingan tashlab yuborilganlar"
 
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/network-sheet.tsx
 msgid "Discards Sent"
-msgstr ""
+msgstr "Yuborilgan tashlab yuborilganlar"
 
 #. Context: Battery state
 #: src/lib/i18n.ts
@@ -1026,11 +1026,11 @@ msgstr "Disk"
 
 #: src/components/proxmox-table/proxmox-table-columns.tsx
 msgid "Disk I/O"
-msgstr ""
+msgstr "Disk I/O"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Disk throughput of VMs and LXC containers"
-msgstr ""
+msgstr "Virtual mashinalar va LXC konteynerlarining disk o'tkazuvchanligi"
 
 #: src/components/routes/settings/general.tsx
 msgid "Disk unit"
@@ -1098,7 +1098,7 @@ msgstr "Davomiylik"
 
 #: src/components/routes/settings/general.tsx
 msgid "Dynamic"
-msgstr ""
+msgstr "Dinamik"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
@@ -1132,7 +1132,7 @@ msgstr "Bo'sh"
 
 #: src/components/routes/settings/general.tsx
 msgid "Enable single node mode"
-msgstr ""
+msgstr "Yagona tugun rejimini yoqish"
 
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
@@ -1188,29 +1188,29 @@ msgstr "Xato"
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Errors & Discards"
-msgstr ""
+msgstr "Xatolar va tashlab yuborilgan paketlar"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Errors and discards per interface"
-msgstr ""
+msgstr "Interfeys bo'yicha xatolar va tashlab yuborilgan paketlar"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Errors on received packets per second on each interface"
-msgstr ""
+msgstr "Har bir interfeysda soniyasiga qabul qilingan paketlardagi xatolar"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Errors on sent packets per second on each interface"
-msgstr ""
+msgstr "Har bir interfeysda soniyasiga yuborilgan paketlardagi xatolar"
 
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/network-sheet.tsx
 msgid "Errors Received"
-msgstr ""
+msgstr "Qabul qilishdagi xatolar"
 
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/network-sheet.tsx
 msgid "Errors Sent"
-msgstr ""
+msgstr "Yuborishdagi xatolar"
 
 #. TCP connection state
 #: src/components/routes/system/charts/tcp-connections-chart.tsx
@@ -1219,7 +1219,7 @@ msgstr ""
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Every API key you have created will stop working immediately, and you will be signed out of other devices."
-msgstr ""
+msgstr "Siz yaratgan barcha API kalitlari darhol ishlashdan to'xtaydi va boshqa qurilmalardan chiqarilasiz."
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "Example:"
@@ -1251,11 +1251,11 @@ msgstr "Muddati tugagan"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Expires {expires}"
-msgstr ""
+msgstr "Muddati tugaydi: {expires}"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Expires after"
-msgstr ""
+msgstr "Muddati tugashi"
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Expires after one hour or on hub restart."
@@ -1299,7 +1299,7 @@ msgstr "Monitorlarni o‘chirish amalga oshmadi."
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Failed to load guest details"
-msgstr ""
+msgstr "Mehmon ma'lumotlarini yuklab bo'lmadi"
 
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1366,7 +1366,7 @@ msgstr "Proshivka"
 #. placeholder {0}: durationUnit ? ( <DurationUnitLabel unit={durationUnit.unit} value={durationDisplayValue} /> ) : ( <Plural value={min} one="minute" other="minutes" /> )
 #: src/components/alerts/alerts-sheet.tsx
 msgid "For <0>{durationDisplayValue}</0> {0}"
-msgstr ""
+msgstr "<0>{durationDisplayValue}</0> davomida {0}"
 
 #: src/components/alerts/alerts-sheet.tsx
 #~ msgid "For <0>{min}</0> {min, plural, one {minute} other {minutes}}"
@@ -1378,7 +1378,7 @@ msgstr "Parolni unutdingizmi?"
 
 #: src/components/footer-repo-link.tsx
 msgid "Fork of Beszel"
-msgstr ""
+msgstr "Beszel'ning fork'i"
 
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
@@ -1462,7 +1462,7 @@ msgstr "Tokenni yashirish"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "High availability"
-msgstr ""
+msgstr "Yuqori mavjudlik"
 
 #: src/components/add-system.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
@@ -1476,7 +1476,7 @@ msgstr "Xost / IP"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Hostname"
-msgstr ""
+msgstr "Xost nomi"
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "HTTP Method"
@@ -1550,15 +1550,15 @@ msgstr ""
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "IP Version"
-msgstr ""
+msgstr "IP versiyasi"
 
 #: src/lib/utils.ts
 msgid "just now"
-msgstr ""
+msgstr "hozirgina"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Keep it until dismissed"
-msgstr ""
+msgstr "Rad etgunimcha saqlash"
 
 #: src/components/routes/settings/general.tsx
 msgid "Language"
@@ -1567,7 +1567,7 @@ msgstr "Til"
 #. Column header for last updated timestamp
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Last Seen"
-msgstr ""
+msgstr "Oxirgi marta ko'rilgan"
 
 #: src/components/systems-table/systems-table.tsx
 msgid "Layout"
@@ -1619,7 +1619,7 @@ msgstr "Yuklanmoqda..."
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Lock"
-msgstr ""
+msgstr "Qulf"
 
 #: src/components/navbar.tsx
 #: src/components/navbar.tsx
@@ -1715,7 +1715,7 @@ msgstr "Xotira ishlatilishi"
 
 #: src/components/containers-table/container-charts.tsx
 msgid "Memory usage of container"
-msgstr ""
+msgstr "Konteynerning xotira ishlatilishi"
 
 #: src/components/routes/system/charts/memory-charts.tsx
 msgid "Memory usage of containers"
@@ -1723,7 +1723,7 @@ msgstr "Konteynerlarning xotira ishlatilishi"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Memory usage of VMs and LXC containers"
-msgstr ""
+msgstr "Virtual mashinalar va LXC konteynerlarining xotira ishlatilishi"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
@@ -1778,7 +1778,7 @@ msgstr "Tarmoq"
 
 #: src/components/containers-table/container-charts.tsx
 msgid "Network I/O"
-msgstr ""
+msgstr "Tarmoq I/O"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -1787,7 +1787,7 @@ msgstr "Tarmoq monitori"
 
 #: src/lib/alerts.ts
 msgid "Network Monitor Down"
-msgstr ""
+msgstr "Tarmoq monitori ishlamayapti"
 
 #: src/lib/alerts.ts
 msgid "Network Monitor Loss"
@@ -1806,7 +1806,7 @@ msgstr "Tarmoq monitorlari"
 
 #: src/components/containers-table/container-charts.tsx
 msgid "Network traffic of container"
-msgstr ""
+msgstr "Konteynerning tarmoq trafigi"
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Network traffic of containers"
@@ -1821,7 +1821,7 @@ msgstr "Ommaviy interfeyslarning tarmoq trafigi"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Network traffic of VMs and LXC containers"
-msgstr ""
+msgstr "Virtual mashinalar va LXC konteynerlarining tarmoq trafigi"
 
 #. Context: Bytes or bits
 #: src/components/routes/settings/general.tsx
@@ -1830,7 +1830,7 @@ msgstr "Tarmoq birligi"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Never"
-msgstr ""
+msgstr "Hech qachon"
 
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1844,7 +1844,7 @@ msgstr "Bu pool uchun batafsil ma’lumot mavjud emas."
 
 #: src/components/proxmox-table/proxmox-table.tsx
 msgid "No guests found."
-msgstr ""
+msgstr "Mehmonlar topilmadi."
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "No logs found."
@@ -1887,7 +1887,7 @@ msgstr "Yo‘q"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Notes"
-msgstr ""
+msgstr "Eslatmalar"
 
 #: src/components/command-palette.tsx
 #: src/components/routes/settings/layout.tsx
@@ -1901,7 +1901,7 @@ msgstr "Bildirishnomalarda konteyner jurnallarining so‘nggi parchalari bo‘li
 
 #: src/components/routes/system/charts/tcp-connections-chart.tsx
 msgid "Number of TCP sockets by state"
-msgstr ""
+msgstr "Holat bo'yicha TCP soketlar soni"
 
 #: src/components/login/auth-form.tsx
 msgid "OAuth 2 / OIDC support"
@@ -1928,7 +1928,7 @@ msgstr "Bir yoki bir nechta monitor {0}% yo‘qotishdan oshdi"
 #. placeholder {0}: alert.value
 #: src/components/active-alerts.tsx
 msgid "One or more monitors failed {0, plural, one {# check} other {# checks}} in a row"
-msgstr ""
+msgstr "Bir yoki bir nechta monitor ketma-ket {0, plural, one {# ta tekshiruvda} other {# ta tekshiruvda}} muvaffaqiyatsiz bo'ldi"
 
 #: src/lib/alerts.ts
 msgid "One or more services are in a failed state"
@@ -1955,11 +1955,11 @@ msgstr "Menyuni ochish"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Optional"
-msgstr ""
+msgstr "Ixtiyoriy"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Optional. Defaults to any status code below 400."
-msgstr ""
+msgstr "Ixtiyoriy. Standart bo'yicha 400 dan past har qanday holat kodi."
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Optional. Defaults to the agent's system resolver."
@@ -1975,7 +1975,7 @@ msgstr ""
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "OS type"
-msgstr ""
+msgstr "OT turi"
 
 #. Package version
 #: src/components/routes/system/cpu-sheet.tsx
@@ -1985,7 +1985,7 @@ msgstr "Boshqa"
 
 #: src/components/containers-table/containers-table.tsx
 msgid "Overview"
-msgstr ""
+msgstr "Umumiy ko'rinish"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "Overwrite existing alerts"
@@ -1998,7 +1998,7 @@ msgstr "Paket"
 
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Package details will be refreshed when the system is back online."
-msgstr ""
+msgstr "Tizim qayta onlayn bo'lganda paket ma'lumotlari yangilanadi."
 
 #: src/components/routes/system/package-updates-table.tsx
 #: src/lib/alerts.ts
@@ -2007,11 +2007,11 @@ msgstr "Paket yangilanishlari"
 
 #: src/lib/alerts.ts
 msgid "Package updates are available"
-msgstr ""
+msgstr "Paket yangilanishlari mavjud"
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Packet errors and discards per second on public interfaces"
-msgstr ""
+msgstr "Ommaviy interfeyslarda soniyasiga paket xatolari va tashlab yuborilganlar"
 
 #: src/components/routes/system/charts/monitors-charts.tsx
 msgid "Packet loss (%)"
@@ -2019,31 +2019,31 @@ msgstr "Paket yo‘qotilishi (%)"
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Packets"
-msgstr ""
+msgstr "Paketlar"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Packets per interface"
-msgstr ""
+msgstr "Interfeys bo'yicha paketlar"
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Packets per second on public interfaces"
-msgstr ""
+msgstr "Ommaviy interfeyslarda soniyasiga paketlar"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Packets Received"
-msgstr ""
+msgstr "Qabul qilingan paketlar"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Packets received per second on each interface"
-msgstr ""
+msgstr "Har bir interfeysda soniyasiga qabul qilingan paketlar"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Packets Sent"
-msgstr ""
+msgstr "Yuborilgan paketlar"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Packets sent per second on each interface"
-msgstr ""
+msgstr "Har bir interfeysda soniyasiga yuborilgan paketlar"
 
 #: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
@@ -2061,7 +2061,7 @@ msgstr "{0} / {1} sahifa"
 
 #: src/components/routes/settings/general.tsx
 msgid "Page that opens when you log in or visit the dashboard root."
-msgstr ""
+msgstr "Tizimga kirganingizda yoki boshqaruv paneli ildiziga o'tganingizda ochiladigan sahifa."
 
 #: src/components/command-palette.tsx
 msgid "Pages / Settings"
@@ -2123,7 +2123,7 @@ msgstr "Har yadro uchun o'rtacha yuklanish"
 
 #: src/components/routes/system/cpu-sheet.tsx
 msgid "Per-core frequency"
-msgstr ""
+msgstr "Yadro bo'yicha chastota"
 
 #: src/components/routes/system/charts/disk-charts.tsx
 msgid "Percent of time the disk is busy with I/O"
@@ -2144,12 +2144,12 @@ msgstr "Saqlash"
 #. Held back by a phased update rollout
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Phased"
-msgstr ""
+msgstr "Bosqichma-bosqich"
 
 #. Held back by a phased update rollout
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Phased: {phasedCount}"
-msgstr ""
+msgstr "Bosqichma-bosqich: {phasedCount}"
 
 #: src/components/routes/system/raw-capacity-label.tsx
 msgid "Physical device space. True usable capacity is unknown. Pool disk usage alerts are disabled."
@@ -2226,7 +2226,7 @@ msgstr "Afzal til"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Pressure"
-msgstr ""
+msgstr "Bosim"
 
 #: src/components/routes/system/charts/processes-chart.tsx
 #~ msgid "Process counts by state"
@@ -2249,11 +2249,11 @@ msgstr "Protokol"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Proxmox CPU Usage"
-msgstr ""
+msgstr "Proxmox protsessor ishlatilishi"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Proxmox Disk I/O"
-msgstr ""
+msgstr "Proxmox disk I/O"
 
 #: src/components/command-palette.tsx
 #: src/components/navbar.tsx
@@ -2262,15 +2262,15 @@ msgstr ""
 #: src/components/proxmox-table/proxmox-table.tsx
 #: src/components/routes/proxmox.tsx
 msgid "Proxmox Guests"
-msgstr ""
+msgstr "Proxmox mehmonlari"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Proxmox Memory Usage"
-msgstr ""
+msgstr "Proxmox xotira ishlatilishi"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Proxmox Network I/O"
-msgstr ""
+msgstr "Proxmox tarmoq I/O"
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Public key"
@@ -2305,7 +2305,7 @@ msgstr "{displayName} saqlash pool'ining xom ishlatilishi"
 #. Disk read
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "read"
-msgstr ""
+msgstr "o'qish"
 
 #. Disk read
 #. Disk read
@@ -2324,17 +2324,17 @@ msgstr "O‘qish xatolari"
 
 #: src/lib/alerts.ts
 msgid "Reboot"
-msgstr ""
+msgstr "Qayta ishga tushirish"
 
 #: src/components/routes/system/info-bar.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Reboot required"
-msgstr ""
+msgstr "Qayta ishga tushirish kerak"
 
 #: src/lib/alerts.ts
 msgid "Reboot Required"
-msgstr ""
+msgstr "Qayta ishga tushirish kerak"
 
 #: src/components/containers-table/container-charts.tsx
 #: src/components/routes/system/charts/network-charts.tsx
@@ -2344,11 +2344,11 @@ msgstr "Qabul qilindi"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Received packets discarded per second on each interface"
-msgstr ""
+msgstr "Har bir interfeysda soniyasiga tashlab yuborilgan qabul qilingan paketlar"
 
 #: src/components/routes/settings/general.tsx
 msgid "Redirect to the system dashboard automatically when only one system is configured."
-msgstr ""
+msgstr "Faqat bitta tizim sozlangan bo'lsa, avtomatik ravishda tizim boshqaruv paneliga yo'naltirish."
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/logs-display.tsx
@@ -2391,15 +2391,15 @@ msgstr "Hal qilindi"
 
 #: src/components/active-alerts.tsx
 msgid "Resolved {resolved} after {duration}"
-msgstr ""
+msgstr "Hal qilindi {resolved}, {duration} dan keyin"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Resolved alerts"
-msgstr ""
+msgstr "Hal qilingan ogohlantirishlar"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Resolved alerts stay in Active Alerts, marked as resolved, until you dismiss them."
-msgstr ""
+msgstr "Hal qilingan ogohlantirishlar siz rad etmaguningizcha «hal qilingan» deb belgilangan holda faol ogohlantirishlarda qoladi."
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
@@ -2434,23 +2434,23 @@ msgstr "Revizya"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Revoke"
-msgstr ""
+msgstr "Bekor qilish"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Revoke all API keys"
-msgstr ""
+msgstr "Barcha API kalitlarini bekor qilish"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Revoke all API keys?"
-msgstr ""
+msgstr "Barcha API kalitlari bekor qilinsinmi?"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Revoke API keys"
-msgstr ""
+msgstr "API kalitlarini bekor qilish"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Revoking invalidates all of your API keys and signs you out of other devices. Changing your password has the same effect."
-msgstr ""
+msgstr "Bekor qilish barcha API kalitlaringizni yaroqsiz qiladi va boshqa qurilmalardan chiqaradi. Parolni o'zgartirish ham xuddi shunday natija beradi."
 
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/disk-charts.tsx
@@ -2469,7 +2469,7 @@ msgstr "Sahifadagi qatorlar"
 
 #: src/components/proxmox-table/proxmox-table-columns.tsx
 msgid "Running"
-msgstr ""
+msgstr "Ishlayapti"
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Runtime Metrics"
@@ -2593,7 +2593,7 @@ msgstr "Test heartbeat yuborish"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Send the key in the <0>Authorization</0> header of each request:"
-msgstr ""
+msgstr "Kalitni har bir so'rovning <0>Authorization</0> sarlavhasida yuboring:"
 
 #: src/components/containers-table/container-charts.tsx
 #: src/components/routes/system/charts/network-charts.tsx
@@ -2603,7 +2603,7 @@ msgstr "Yuborildi"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Sent packets discarded per second on each interface"
-msgstr ""
+msgstr "Har bir interfeysda soniyasiga tashlab yuborilgan yuborilgan paketlar"
 
 #: src/components/routes/system/smart-table.tsx
 msgid "Serial Number"
@@ -2654,7 +2654,7 @@ msgstr "Ulangan Wi-Fi interfeyslarining signal kuchi"
 
 #: src/components/routes/settings/general.tsx
 msgid "Single node mode"
-msgstr ""
+msgstr "Yagona tugun rejimi"
 
 #: src/components/routes/system/charts/processes-chart.tsx
 #~ msgid "Sleeping"
@@ -2694,7 +2694,7 @@ msgstr "Holat"
 
 #: src/components/proxmox-table/proxmox-table-columns.tsx
 msgid "Stopped"
-msgstr ""
+msgstr "To'xtatilgan"
 
 #: src/components/systemd-table/systemd-table-columns.tsx
 msgid "Sub State"
@@ -2702,11 +2702,11 @@ msgstr "Kichik holat"
 
 #: src/components/footer-repo-link.tsx
 msgid "Support"
-msgstr ""
+msgstr "Qo'llab-quvvatlash"
 
 #: src/components/proxmox-table/proxmox-table-columns.tsx
 msgid "Suspended"
-msgstr ""
+msgstr "To'xtatib qo'yilgan"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/systems-table/systems-table-columns.tsx
@@ -2787,7 +2787,7 @@ msgstr "Yorliqlar"
 #: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/proxmox-table/proxmox-table-columns.tsx
 msgid "Tags"
-msgstr ""
+msgstr "Teglar"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
@@ -2816,12 +2816,12 @@ msgstr "Vazifalar"
 
 #: src/components/routes/system/charts/tcp-connections-chart.tsx
 msgid "TCP Connections"
-msgstr ""
+msgstr "TCP ulanishlari"
 
 #: src/components/routes/system/charts/tcp-connections-chart.tsx
 #: src/components/routes/system/charts/tcp-connections-chart.tsx
 msgid "TCP connections of public interfaces"
-msgstr ""
+msgstr "Ommaviy interfeyslarning TCP ulanishlari"
 
 #. Temperature label in systems table
 #: src/components/routes/system/smart-table.tsx
@@ -2860,7 +2860,7 @@ msgstr "Barcha tizimlar ishlayotganida umumiy holat <0>yaxshi</0>, ogohlantirish
 
 #: src/lib/alerts.ts
 msgid "The system needs a reboot"
-msgstr ""
+msgstr "Tizimni qayta ishga tushirish kerak"
 
 #: src/components/login/forgot-pass-form.tsx
 msgid "Then log into the backend and reset your user account password in the users table."
@@ -2998,7 +2998,7 @@ msgstr "Batareya zaryadi chegaradan pastga tushganda ishga tushadi"
 
 #: src/lib/alerts.ts
 msgid "Triggers when checks fail several times in a row"
-msgstr ""
+msgstr "Tekshiruvlar ketma-ket bir necha marta muvaffaqiyatsiz bo'lganda ishga tushadi"
 
 #: src/lib/alerts.ts
 msgid "Triggers when combined up/down exceeds a threshold"
@@ -3030,7 +3030,7 @@ msgstr "Bir soatlik yo‘qotish chegaradan oshganda ishga tushadi"
 
 #: src/lib/alerts.ts
 msgid "Triggers when package updates remain available"
-msgstr ""
+msgstr "Paket yangilanishlari mavjud bo'lib qolganda ishga tushadi"
 
 #: src/lib/alerts.ts
 msgid "Triggers when status switches between up and down"
@@ -3038,11 +3038,11 @@ msgstr "Holat ishlayapti/ishlamayapti o'rtasida o'zgarganda ishga tushadi"
 
 #: src/lib/alerts.ts
 msgid "Triggers when the system needs a reboot to finish applying updates"
-msgstr ""
+msgstr "Yangilanishlarni qo'llashni yakunlash uchun tizimni qayta ishga tushirish kerak bo'lganda ishga tushadi"
 
 #: src/lib/alerts.ts
 msgid "Triggers when the system restarts unexpectedly"
-msgstr ""
+msgstr "Tizim kutilmaganda qayta ishga tushganda ishga tushadi"
 
 #: src/lib/alerts.ts
 msgid "Triggers when usage of any disk exceeds a threshold"
@@ -3058,7 +3058,7 @@ msgstr "Tur"
 
 #: src/components/proxmox-table/proxmox-table.tsx
 msgid "Unable to get Proxmox guests from {names}. Check the agent logs for details."
-msgstr ""
+msgstr "{names} dan Proxmox mehmonlarini olib bo'lmadi. Batafsil ma'lumot uchun agent jurnallarini tekshiring."
 
 #: src/lib/alerts.ts
 msgid "Unhealthy"
@@ -3189,7 +3189,7 @@ msgstr "Qiymat"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "vCPUs"
-msgstr ""
+msgstr "vCPU"
 
 #: src/components/login/auth-form.tsx
 msgid "Vial supports OpenID Connect and many OAuth2 authentication providers."
@@ -3256,7 +3256,7 @@ msgstr "Webhook / Push bildirishnomalar"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "When an alert resolves"
-msgstr ""
+msgstr "Ogohlantirish hal qilinganda"
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "When enabled, this token allows agents to self-register without prior system creation."
@@ -3279,7 +3279,7 @@ msgstr "Wi-Fi signali"
 #. Disk write
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "write"
-msgstr ""
+msgstr "yozish"
 
 #. Disk write
 #. Disk write

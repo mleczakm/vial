@@ -68,7 +68,7 @@ msgstr "{count, plural, one {{countString} دقیقه} few {{countString} دقی
 
 #: src/components/ui/data-table-selection.tsx
 msgid "{count} selected"
-msgstr ""
+msgstr "{count} مورد انتخاب شد"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "{daysLeft, plural, one {# day} other {# days}}"
@@ -76,19 +76,19 @@ msgstr "{daysLeft, plural, one {# روز} other {# روز}}"
 
 #: src/lib/utils.ts
 msgid "{diffDays, plural, one {{diffDays} day ago} other {{diffDays} days ago}}"
-msgstr ""
+msgstr "{diffDays, plural, one {{diffDays} روز پیش} other {{diffDays} روز پیش}}"
 
 #: src/lib/utils.ts
 msgid "{diffHours, plural, one {{diffHours} hour ago} other {{diffHours} hours ago}}"
-msgstr ""
+msgstr "{diffHours, plural, one {{diffHours} ساعت پیش} other {{diffHours} ساعت پیش}}"
 
 #: src/lib/utils.ts
 msgid "{diffMinutes, plural, one {{diffMinutes} minute ago} other {{diffMinutes} minutes ago}}"
-msgstr ""
+msgstr "{diffMinutes, plural, one {{diffMinutes} دقیقه پیش} other {{diffMinutes} دقیقه پیش}}"
 
 #: src/lib/utils.ts
 msgid "{diffSeconds, plural, one {{diffSeconds} second ago} other {{diffSeconds} seconds ago}}"
-msgstr ""
+msgstr "{diffSeconds, plural, one {{diffSeconds} ثانیه پیش} other {{diffSeconds} ثانیه پیش}}"
 
 #: src/components/routes/system/charts/disk-charts.tsx
 msgid "{diskName} I/O"
@@ -96,7 +96,7 @@ msgstr "ورودی/خروجی {diskName}"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "{min, plural, one {minute} other {minutes}}"
-msgstr ""
+msgstr "{min, plural, one {دقیقه} other {دقیقه}}"
 
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "{numFailed, plural, one {# failed service} other {# failed services}}"
@@ -104,12 +104,12 @@ msgstr "{numFailed, plural, one {# سرویس ناموفق} other {# سرویس 
 
 #: src/components/active-alerts.tsx
 msgid "{resolvedCount, plural, one {# resolved alert is kept until dismissed} other {# resolved alerts are kept until dismissed}}"
-msgstr ""
+msgstr "{resolvedCount, plural, one {# هشدار حل‌شده تا زمانی که آن را رد نکنید نگه داشته می‌شود} other {# هشدار حل‌شده تا زمانی که آن‌ها را رد نکنید نگه داشته می‌شوند}}"
 
 #: src/components/active-alerts.tsx
 #: src/components/active-alerts.tsx
 msgid "{resolvedCount, plural, one {# resolved alert} other {# resolved alerts}}"
-msgstr ""
+msgstr "{resolvedCount, plural, one {# هشدار حل‌شده} other {# هشدار حل‌شده}}"
 
 #: src/components/active-alerts.tsx
 msgid "{systemCount, plural, one {Across # system} other {Across # systems}}"
@@ -135,19 +135,19 @@ msgstr "{value, plural, one {# روز} other {# روز}}"
 
 #: src/components/alerts-history-columns.tsx
 msgid "{value, plural, one {# failed check} other {# failed checks}}"
-msgstr ""
+msgstr "{value, plural, one {# بررسی ناموفق} other {# بررسی ناموفق}}"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "{value, plural, one {day} other {days}}"
-msgstr ""
+msgstr "{value, plural, one {روز} other {روز}}"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "{value, plural, one {hour} other {hours}}"
-msgstr ""
+msgstr "{value, plural, one {ساعت} other {ساعت}}"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "{value, plural, one {minute} other {minutes}}"
-msgstr ""
+msgstr "{value, plural, one {دقیقه} other {دقیقه}}"
 
 #. CPU chart Y-axis scale option
 #: src/components/routes/settings/general.tsx
@@ -173,7 +173,7 @@ msgstr "۱ دقیقه"
 
 #: src/lib/utils.ts
 msgid "1 year"
-msgstr ""
+msgstr "۱ سال"
 
 #: src/lib/utils.ts
 #~ msgid "12 hours"
@@ -186,7 +186,7 @@ msgstr "۱۵ دقیقه"
 
 #: src/lib/utils.ts
 msgid "2 years"
-msgstr ""
+msgstr "۲ سال"
 
 #: src/lib/utils.ts
 #~ msgid "24 hours"
@@ -203,19 +203,19 @@ msgstr "۵ دقیقه"
 
 #: src/lib/utils.ts
 msgid "5 years"
-msgstr ""
+msgstr "۵ سال"
 
 #: src/lib/utils.ts
 msgid "6 months"
-msgstr ""
+msgstr "۶ ماه"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "A monitor with this name already exists on this system."
-msgstr ""
+msgstr "مانیتوری با این نام از قبل در این سیستم وجود دارد."
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Accepted status codes"
-msgstr ""
+msgstr "کدهای وضعیت پذیرفته‌شده"
 
 #. Table column
 #: src/components/routes/settings/quiet-hours.tsx
@@ -285,7 +285,7 @@ msgstr "بعد از"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "After <0>{value, plural, one {# failed check} other {# failed checks}}</0> in a row"
-msgstr ""
+msgstr "پس از <0>{value, plural, one {# بررسی ناموفق} other {# بررسی ناموفق}}</0> پیاپی"
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "After setting the environment variables, restart your Vial hub for changes to take effect."
@@ -309,7 +309,7 @@ msgstr "هشدارها"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Alerts disappear from Active Alerts as soon as they resolve."
-msgstr ""
+msgstr "هشدارها به محض حل شدن از هشدارهای فعال ناپدید می‌شوند."
 
 #: src/components/command-palette.tsx
 #: src/components/containers-table/containers-table.tsx
@@ -334,20 +334,20 @@ msgstr "همه سیستم‌ها"
 
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "AP · client avg"
-msgstr ""
+msgstr "AP · میانگین کلاینت‌ها"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "API key"
-msgstr ""
+msgstr "کلید API"
 
 #: src/components/routes/settings/api-keys.tsx
 #: src/components/routes/settings/layout.tsx
 msgid "API Keys"
-msgstr ""
+msgstr "کلیدهای API"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "API keys let scripts and integrations use the Vial API as your user. A key has the same access as your account and works until it expires or is revoked."
-msgstr ""
+msgstr "کلیدهای API به اسکریپت‌ها و یکپارچه‌سازی‌ها اجازه می‌دهند به‌عنوان کاربر شما از API ویال استفاده کنند. هر کلید همان دسترسی حساب شما را دارد و تا زمان انقضا یا ابطال کار می‌کند."
 
 #: src/components/system-actions-button.tsx
 msgid "Are you sure you want to delete {name}?"
@@ -384,7 +384,7 @@ msgstr "میانگین"
 
 #: src/components/containers-table/container-charts.tsx
 msgid "Average CPU utilization"
-msgstr ""
+msgstr "میانگین استفاده از پردازنده"
 
 #: src/components/routes/system/charts/cpu-charts.tsx
 msgid "Average CPU utilization of containers"
@@ -444,7 +444,7 @@ msgstr "پشتیبان‌گیری‌ها"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Balloon minimum"
-msgstr ""
+msgstr "حداقل بالون"
 
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/lib/alerts.ts
@@ -515,7 +515,7 @@ msgstr "افزودن گروهی {foo}"
 #: src/components/routes/settings/general.tsx
 #: src/components/routes/settings/general.tsx
 msgid "Bytes (KiB/s, MiB/s, GiB/s)"
-msgstr ""
+msgstr "بایت (KiB/s, MiB/s, GiB/s)"
 
 #: src/components/routes/system/charts/memory-charts.tsx
 msgid "Cache / Buffers"
@@ -628,11 +628,11 @@ msgstr "بررسی شده {0}"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Checks that an A record exists."
-msgstr ""
+msgstr "بررسی می‌کند که رکورد A وجود دارد."
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Checks that an AAAA record exists."
-msgstr ""
+msgstr "بررسی می‌کند که رکورد AAAA وجود دارد."
 
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "Checksum errors"
@@ -640,7 +640,7 @@ msgstr "خطاهای مجموع بررسی"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Choose what happens in Active Alerts when a system comes back online or a value returns below its threshold. Resolved notifications are sent either way."
-msgstr ""
+msgstr "انتخاب کنید وقتی سیستمی دوباره آنلاین می‌شود یا مقداری به زیر آستانه برمی‌گردد، در هشدارهای فعال چه اتفاقی بیفتد. اعلان‌های حل‌شدن در هر دو حالت ارسال می‌شوند."
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
@@ -661,7 +661,7 @@ msgstr "پاک کردن همه"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Clear it automatically"
-msgstr ""
+msgstr "به‌صورت خودکار پاک شود"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Clear matches"
@@ -685,7 +685,7 @@ msgstr "برای مشاهده اطلاعات بیشتر روی یک سیستم �
 
 #: src/components/proxmox-table/proxmox-table.tsx
 msgid "Click on a VM or container to view more information."
-msgstr ""
+msgstr "برای مشاهده اطلاعات بیشتر روی یک ماشین مجازی یا کانتینر کلیک کنید."
 
 #: src/components/ui/input-copy.tsx
 msgid "Click to copy"
@@ -712,11 +712,11 @@ msgstr "مقایسه با اهداف دیگر"
 #: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Configuration"
-msgstr ""
+msgstr "پیکربندی"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Configuration unavailable"
-msgstr ""
+msgstr "پیکربندی در دسترس نیست"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Configure how you receive alert notifications."
@@ -818,7 +818,7 @@ msgstr "محتوای <0>docker-compose.yml</0> عامل زیر را کپی کن�
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Copy this key now. It won't be shown again."
-msgstr ""
+msgstr "همین حالا این کلید را کپی کنید. دوباره نمایش داده نخواهد شد."
 
 #: src/components/token-value.tsx
 #: src/components/token-value.tsx
@@ -837,7 +837,7 @@ msgstr "هسته"
 #. Systems table column showing CPU cores / threads
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Cores"
-msgstr ""
+msgstr "هسته‌ها"
 
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/proxmox-table/proxmox-table-columns.tsx
@@ -852,7 +852,7 @@ msgstr "هسته‌های CPU"
 
 #: src/components/routes/system/cpu-sheet.tsx
 msgid "CPU Frequency"
-msgstr ""
+msgstr "فرکانس پردازنده"
 
 #: src/lib/alerts.ts
 msgid "CPU I/O Wait"
@@ -885,11 +885,11 @@ msgstr "میزان استفاده از پردازنده"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "CPU utilization of VMs and LXC containers"
-msgstr ""
+msgstr "استفاده از پردازنده توسط ماشین‌های مجازی و کانتینرهای LXC"
 
 #: src/components/routes/settings/general.tsx
 msgid "CPU Y-axis scale"
-msgstr ""
+msgstr "مقیاس محور Y پردازنده"
 
 #: src/components/routes/settings/quiet-hours.tsx
 msgid "Create"
@@ -902,7 +902,7 @@ msgstr "ایجاد حساب کاربری"
 #: src/components/routes/settings/api-keys.tsx
 #: src/components/routes/settings/api-keys.tsx
 msgid "Create API key"
-msgstr ""
+msgstr "ایجاد کلید API"
 
 #. Context: date created
 #: src/components/alerts-history-columns.tsx
@@ -966,12 +966,12 @@ msgstr "پیش‌فرض"
 
 #: src/components/routes/settings/general.tsx
 msgid "Default chart value"
-msgstr ""
+msgstr "مقدار پیش‌فرض نمودار"
 
 #: src/components/routes/settings/general.tsx
 #: src/components/routes/settings/general.tsx
 msgid "Default page"
-msgstr ""
+msgstr "صفحه پیش‌فرض"
 
 #: src/components/routes/settings/general.tsx
 msgid "Default time period"
@@ -1005,12 +1005,12 @@ msgstr "دستگاه"
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/network-sheet.tsx
 msgid "Discards Received"
-msgstr ""
+msgstr "دریافتیِ دورریخته‌شده"
 
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/network-sheet.tsx
 msgid "Discards Sent"
-msgstr ""
+msgstr "ارسالیِ دورریخته‌شده"
 
 #. Context: Battery state
 #: src/lib/i18n.ts
@@ -1026,11 +1026,11 @@ msgstr "دیسک"
 
 #: src/components/proxmox-table/proxmox-table-columns.tsx
 msgid "Disk I/O"
-msgstr ""
+msgstr "ورودی/خروجی دیسک"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Disk throughput of VMs and LXC containers"
-msgstr ""
+msgstr "توان عملیاتی دیسک ماشین‌های مجازی و کانتینرهای LXC"
 
 #: src/components/routes/settings/general.tsx
 msgid "Disk unit"
@@ -1098,7 +1098,7 @@ msgstr "مدت زمان"
 
 #: src/components/routes/settings/general.tsx
 msgid "Dynamic"
-msgstr ""
+msgstr "پویا"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/routes/settings/quiet-hours.tsx
@@ -1132,7 +1132,7 @@ msgstr "خالی"
 
 #: src/components/routes/settings/general.tsx
 msgid "Enable single node mode"
-msgstr ""
+msgstr "فعال‌سازی حالت تک‌گره"
 
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
@@ -1188,29 +1188,29 @@ msgstr "خطا"
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Errors & Discards"
-msgstr ""
+msgstr "خطاها و بسته‌های دورریخته‌شده"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Errors and discards per interface"
-msgstr ""
+msgstr "خطاها و بسته‌های دورریخته‌شده برای هر رابط"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Errors on received packets per second on each interface"
-msgstr ""
+msgstr "خطاهای بسته‌های دریافتی در ثانیه در هر رابط"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Errors on sent packets per second on each interface"
-msgstr ""
+msgstr "خطاهای بسته‌های ارسالی در ثانیه در هر رابط"
 
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/network-sheet.tsx
 msgid "Errors Received"
-msgstr ""
+msgstr "خطاهای دریافت"
 
 #: src/components/routes/system/charts/network-charts.tsx
 #: src/components/routes/system/network-sheet.tsx
 msgid "Errors Sent"
-msgstr ""
+msgstr "خطاهای ارسال"
 
 #. TCP connection state
 #: src/components/routes/system/charts/tcp-connections-chart.tsx
@@ -1219,7 +1219,7 @@ msgstr ""
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Every API key you have created will stop working immediately, and you will be signed out of other devices."
-msgstr ""
+msgstr "همه کلیدهای API که ساخته‌اید بلافاصله از کار می‌افتند و از دستگاه‌های دیگر خارج می‌شوید."
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "Example:"
@@ -1251,11 +1251,11 @@ msgstr "منقضی شده"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Expires {expires}"
-msgstr ""
+msgstr "انقضا {expires}"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Expires after"
-msgstr ""
+msgstr "انقضا پس از"
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Expires after one hour or on hub restart."
@@ -1299,7 +1299,7 @@ msgstr "حذف مانیتورها ناموفق بود."
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Failed to load guest details"
-msgstr ""
+msgstr "بارگیری جزئیات مهمان ناموفق بود"
 
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1366,7 +1366,7 @@ msgstr "فرم‌ویر"
 #. placeholder {0}: durationUnit ? ( <DurationUnitLabel unit={durationUnit.unit} value={durationDisplayValue} /> ) : ( <Plural value={min} one="minute" other="minutes" /> )
 #: src/components/alerts/alerts-sheet.tsx
 msgid "For <0>{durationDisplayValue}</0> {0}"
-msgstr ""
+msgstr "به مدت <0>{durationDisplayValue}</0> {0}"
 
 #: src/components/alerts/alerts-sheet.tsx
 #~ msgid "For <0>{min}</0> {min, plural, one {minute} other {minutes}}"
@@ -1378,7 +1378,7 @@ msgstr "رمز عبور را فراموش کرده‌اید؟"
 
 #: src/components/footer-repo-link.tsx
 msgid "Fork of Beszel"
-msgstr ""
+msgstr "انشعابی از Beszel"
 
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
@@ -1462,7 +1462,7 @@ msgstr "پنهان کردن توکن"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "High availability"
-msgstr ""
+msgstr "دسترس‌پذیری بالا"
 
 #: src/components/add-system.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
@@ -1476,7 +1476,7 @@ msgstr "میزبان / IP"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Hostname"
-msgstr ""
+msgstr "نام میزبان"
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "HTTP Method"
@@ -1550,15 +1550,15 @@ msgstr ""
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "IP Version"
-msgstr ""
+msgstr "نسخه IP"
 
 #: src/lib/utils.ts
 msgid "just now"
-msgstr ""
+msgstr "همین الان"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Keep it until dismissed"
-msgstr ""
+msgstr "تا زمان رد کردن نگه داشته شود"
 
 #: src/components/routes/settings/general.tsx
 msgid "Language"
@@ -1567,7 +1567,7 @@ msgstr "زبان"
 #. Column header for last updated timestamp
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Last Seen"
-msgstr ""
+msgstr "آخرین مشاهده"
 
 #: src/components/systems-table/systems-table.tsx
 msgid "Layout"
@@ -1619,7 +1619,7 @@ msgstr "در حال بارگذاری..."
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Lock"
-msgstr ""
+msgstr "قفل"
 
 #: src/components/navbar.tsx
 #: src/components/navbar.tsx
@@ -1715,7 +1715,7 @@ msgstr "میزان استفاده از حافظه"
 
 #: src/components/containers-table/container-charts.tsx
 msgid "Memory usage of container"
-msgstr ""
+msgstr "استفاده از حافظه توسط کانتینر"
 
 #: src/components/routes/system/charts/memory-charts.tsx
 msgid "Memory usage of containers"
@@ -1723,7 +1723,7 @@ msgstr "میزان استفاده حافظه کانتینرها"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Memory usage of VMs and LXC containers"
-msgstr ""
+msgstr "استفاده از حافظه توسط ماشین‌های مجازی و کانتینرهای LXC"
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
@@ -1778,7 +1778,7 @@ msgstr "شبکه"
 
 #: src/components/containers-table/container-charts.tsx
 msgid "Network I/O"
-msgstr ""
+msgstr "ورودی/خروجی شبکه"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -1787,7 +1787,7 @@ msgstr "مانیتور شبکه"
 
 #: src/lib/alerts.ts
 msgid "Network Monitor Down"
-msgstr ""
+msgstr "مانیتور شبکه از کار افتاده است"
 
 #: src/lib/alerts.ts
 msgid "Network Monitor Loss"
@@ -1806,7 +1806,7 @@ msgstr "مانیتورهای شبکه"
 
 #: src/components/containers-table/container-charts.tsx
 msgid "Network traffic of container"
-msgstr ""
+msgstr "ترافیک شبکه کانتینر"
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Network traffic of containers"
@@ -1821,7 +1821,7 @@ msgstr "ترافیک شبکه رابط‌های عمومی"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Network traffic of VMs and LXC containers"
-msgstr ""
+msgstr "ترافیک شبکه ماشین‌های مجازی و کانتینرهای LXC"
 
 #. Context: Bytes or bits
 #: src/components/routes/settings/general.tsx
@@ -1830,7 +1830,7 @@ msgstr "واحد شبکه"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Never"
-msgstr ""
+msgstr "هرگز"
 
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1844,7 +1844,7 @@ msgstr "دادهٔ جزئی برای این استخر موجود نیست."
 
 #: src/components/proxmox-table/proxmox-table.tsx
 msgid "No guests found."
-msgstr ""
+msgstr "مهمانی یافت نشد."
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "No logs found."
@@ -1887,7 +1887,7 @@ msgstr "هیچ‌کدام"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Notes"
-msgstr ""
+msgstr "یادداشت‌ها"
 
 #: src/components/command-palette.tsx
 #: src/components/routes/settings/layout.tsx
@@ -1901,7 +1901,7 @@ msgstr "اعلان‌ها ممکن است شامل بخش‌هایی از گزا
 
 #: src/components/routes/system/charts/tcp-connections-chart.tsx
 msgid "Number of TCP sockets by state"
-msgstr ""
+msgstr "تعداد سوکت‌های TCP بر اساس وضعیت"
 
 #: src/components/login/auth-form.tsx
 msgid "OAuth 2 / OIDC support"
@@ -1928,7 +1928,7 @@ msgstr "یک یا چند مانیتور از افت {0}% فراتر رفته‌�
 #. placeholder {0}: alert.value
 #: src/components/active-alerts.tsx
 msgid "One or more monitors failed {0, plural, one {# check} other {# checks}} in a row"
-msgstr ""
+msgstr "یک یا چند مانیتور در {0, plural, one {# بررسی} other {# بررسی}} پیاپی ناموفق بودند"
 
 #: src/lib/alerts.ts
 msgid "One or more services are in a failed state"
@@ -1955,11 +1955,11 @@ msgstr "باز کردن منو"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Optional"
-msgstr ""
+msgstr "اختیاری"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Optional. Defaults to any status code below 400."
-msgstr ""
+msgstr "اختیاری. پیش‌فرض هر کد وضعیت زیر ۴۰۰ است."
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Optional. Defaults to the agent's system resolver."
@@ -1975,7 +1975,7 @@ msgstr ""
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "OS type"
-msgstr ""
+msgstr "نوع سیستم‌عامل"
 
 #. Package version
 #: src/components/routes/system/cpu-sheet.tsx
@@ -1985,7 +1985,7 @@ msgstr "سایر"
 
 #: src/components/containers-table/containers-table.tsx
 msgid "Overview"
-msgstr ""
+msgstr "نمای کلی"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "Overwrite existing alerts"
@@ -1998,7 +1998,7 @@ msgstr "بسته"
 
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Package details will be refreshed when the system is back online."
-msgstr ""
+msgstr "جزئیات بسته‌ها وقتی سیستم دوباره آنلاین شود به‌روزرسانی می‌شوند."
 
 #: src/components/routes/system/package-updates-table.tsx
 #: src/lib/alerts.ts
@@ -2007,11 +2007,11 @@ msgstr "به‌روزرسانی بسته‌ها"
 
 #: src/lib/alerts.ts
 msgid "Package updates are available"
-msgstr ""
+msgstr "به‌روزرسانی بسته‌ها در دسترس است"
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Packet errors and discards per second on public interfaces"
-msgstr ""
+msgstr "خطاها و بسته‌های دورریخته‌شده در ثانیه در رابط‌های عمومی"
 
 #: src/components/routes/system/charts/monitors-charts.tsx
 msgid "Packet loss (%)"
@@ -2019,31 +2019,31 @@ msgstr "افت بسته‌ها (%)"
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Packets"
-msgstr ""
+msgstr "بسته‌ها"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Packets per interface"
-msgstr ""
+msgstr "بسته‌ها برای هر رابط"
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Packets per second on public interfaces"
-msgstr ""
+msgstr "بسته‌ها در ثانیه در رابط‌های عمومی"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Packets Received"
-msgstr ""
+msgstr "بسته‌های دریافتی"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Packets received per second on each interface"
-msgstr ""
+msgstr "بسته‌های دریافتی در ثانیه در هر رابط"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Packets Sent"
-msgstr ""
+msgstr "بسته‌های ارسالی"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Packets sent per second on each interface"
-msgstr ""
+msgstr "بسته‌های ارسالی در ثانیه در هر رابط"
 
 #: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
@@ -2061,7 +2061,7 @@ msgstr "صفحه {0} از {1}"
 
 #: src/components/routes/settings/general.tsx
 msgid "Page that opens when you log in or visit the dashboard root."
-msgstr ""
+msgstr "صفحه‌ای که هنگام ورود یا مراجعه به ریشه داشبورد باز می‌شود."
 
 #: src/components/command-palette.tsx
 msgid "Pages / Settings"
@@ -2123,7 +2123,7 @@ msgstr "میانگین استفاده در هر هسته"
 
 #: src/components/routes/system/cpu-sheet.tsx
 msgid "Per-core frequency"
-msgstr ""
+msgstr "فرکانس هر هسته"
 
 #: src/components/routes/system/charts/disk-charts.tsx
 msgid "Percent of time the disk is busy with I/O"
@@ -2144,12 +2144,12 @@ msgstr "ماندگاری"
 #. Held back by a phased update rollout
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Phased"
-msgstr ""
+msgstr "مرحله‌ای"
 
 #. Held back by a phased update rollout
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Phased: {phasedCount}"
-msgstr ""
+msgstr "مرحله‌ای: {phasedCount}"
 
 #: src/components/routes/system/raw-capacity-label.tsx
 msgid "Physical device space. True usable capacity is unknown. Pool disk usage alerts are disabled."
@@ -2226,7 +2226,7 @@ msgstr "زبان ترجیحی"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Pressure"
-msgstr ""
+msgstr "فشار"
 
 #: src/components/routes/system/charts/processes-chart.tsx
 #~ msgid "Process counts by state"
@@ -2249,11 +2249,11 @@ msgstr "پروتکل"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Proxmox CPU Usage"
-msgstr ""
+msgstr "استفاده از پردازنده Proxmox"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Proxmox Disk I/O"
-msgstr ""
+msgstr "ورودی/خروجی دیسک Proxmox"
 
 #: src/components/command-palette.tsx
 #: src/components/navbar.tsx
@@ -2262,15 +2262,15 @@ msgstr ""
 #: src/components/proxmox-table/proxmox-table.tsx
 #: src/components/routes/proxmox.tsx
 msgid "Proxmox Guests"
-msgstr ""
+msgstr "مهمان‌های Proxmox"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Proxmox Memory Usage"
-msgstr ""
+msgstr "استفاده از حافظه Proxmox"
 
 #: src/components/routes/system/charts/proxmox-charts.tsx
 msgid "Proxmox Network I/O"
-msgstr ""
+msgstr "ورودی/خروجی شبکه Proxmox"
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Public key"
@@ -2305,7 +2305,7 @@ msgstr "استفاده خام از استخر ذخیره‌سازی {displayName
 #. Disk read
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "read"
-msgstr ""
+msgstr "خواندن"
 
 #. Disk read
 #. Disk read
@@ -2324,17 +2324,17 @@ msgstr "خطاهای خواندن"
 
 #: src/lib/alerts.ts
 msgid "Reboot"
-msgstr ""
+msgstr "راه‌اندازی مجدد"
 
 #: src/components/routes/system/info-bar.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Reboot required"
-msgstr ""
+msgstr "راه‌اندازی مجدد لازم است"
 
 #: src/lib/alerts.ts
 msgid "Reboot Required"
-msgstr ""
+msgstr "راه‌اندازی مجدد لازم است"
 
 #: src/components/containers-table/container-charts.tsx
 #: src/components/routes/system/charts/network-charts.tsx
@@ -2344,11 +2344,11 @@ msgstr "دریافت شد"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Received packets discarded per second on each interface"
-msgstr ""
+msgstr "بسته‌های دریافتیِ دورریخته‌شده در ثانیه در هر رابط"
 
 #: src/components/routes/settings/general.tsx
 msgid "Redirect to the system dashboard automatically when only one system is configured."
-msgstr ""
+msgstr "وقتی فقط یک سیستم پیکربندی شده باشد، به‌صورت خودکار به داشبورد آن سیستم هدایت شود."
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/logs-display.tsx
@@ -2391,15 +2391,15 @@ msgstr "حل شده"
 
 #: src/components/active-alerts.tsx
 msgid "Resolved {resolved} after {duration}"
-msgstr ""
+msgstr "حل‌شده {resolved} پس از {duration}"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Resolved alerts"
-msgstr ""
+msgstr "هشدارهای حل‌شده"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Resolved alerts stay in Active Alerts, marked as resolved, until you dismiss them."
-msgstr ""
+msgstr "هشدارهای حل‌شده با برچسب «حل‌شده» در هشدارهای فعال می‌مانند تا آن‌ها را رد کنید."
 
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
@@ -2434,23 +2434,23 @@ msgstr "بازنگری"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Revoke"
-msgstr ""
+msgstr "ابطال"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Revoke all API keys"
-msgstr ""
+msgstr "ابطال همه کلیدهای API"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Revoke all API keys?"
-msgstr ""
+msgstr "همه کلیدهای API باطل شوند؟"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Revoke API keys"
-msgstr ""
+msgstr "ابطال کلیدهای API"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Revoking invalidates all of your API keys and signs you out of other devices. Changing your password has the same effect."
-msgstr ""
+msgstr "ابطال، همه کلیدهای API شما را بی‌اعتبار می‌کند و شما را از دستگاه‌های دیگر خارج می‌کند. تغییر گذرواژه نیز همین اثر را دارد."
 
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/disk-charts.tsx
@@ -2469,7 +2469,7 @@ msgstr "ردیف در هر صفحه"
 
 #: src/components/proxmox-table/proxmox-table-columns.tsx
 msgid "Running"
-msgstr ""
+msgstr "در حال اجرا"
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Runtime Metrics"
@@ -2593,7 +2593,7 @@ msgstr "ارسال ضربان قلب آزمایشی"
 
 #: src/components/routes/settings/api-keys.tsx
 msgid "Send the key in the <0>Authorization</0> header of each request:"
-msgstr ""
+msgstr "کلید را در سرآیند <0>Authorization</0> هر درخواست ارسال کنید:"
 
 #: src/components/containers-table/container-charts.tsx
 #: src/components/routes/system/charts/network-charts.tsx
@@ -2603,7 +2603,7 @@ msgstr "ارسال شد"
 
 #: src/components/routes/system/network-sheet.tsx
 msgid "Sent packets discarded per second on each interface"
-msgstr ""
+msgstr "بسته‌های ارسالیِ دورریخته‌شده در ثانیه در هر رابط"
 
 #: src/components/routes/system/smart-table.tsx
 msgid "Serial Number"
@@ -2654,7 +2654,7 @@ msgstr "قدرت سیگنال رابط‌های Wi-Fi متصل"
 
 #: src/components/routes/settings/general.tsx
 msgid "Single node mode"
-msgstr ""
+msgstr "حالت تک‌گره"
 
 #: src/components/routes/system/charts/processes-chart.tsx
 #~ msgid "Sleeping"
@@ -2694,7 +2694,7 @@ msgstr "وضعیت"
 
 #: src/components/proxmox-table/proxmox-table-columns.tsx
 msgid "Stopped"
-msgstr ""
+msgstr "متوقف"
 
 #: src/components/systemd-table/systemd-table-columns.tsx
 msgid "Sub State"
@@ -2702,11 +2702,11 @@ msgstr "وضعیت فرعی"
 
 #: src/components/footer-repo-link.tsx
 msgid "Support"
-msgstr ""
+msgstr "حمایت"
 
 #: src/components/proxmox-table/proxmox-table-columns.tsx
 msgid "Suspended"
-msgstr ""
+msgstr "معلق"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/systems-table/systems-table-columns.tsx
@@ -2787,7 +2787,7 @@ msgstr "تب‌ها"
 #: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/proxmox-table/proxmox-table-columns.tsx
 msgid "Tags"
-msgstr ""
+msgstr "برچسب‌ها"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
@@ -2816,12 +2816,12 @@ msgstr "وظایف"
 
 #: src/components/routes/system/charts/tcp-connections-chart.tsx
 msgid "TCP Connections"
-msgstr ""
+msgstr "اتصال‌های TCP"
 
 #: src/components/routes/system/charts/tcp-connections-chart.tsx
 #: src/components/routes/system/charts/tcp-connections-chart.tsx
 msgid "TCP connections of public interfaces"
-msgstr ""
+msgstr "اتصال‌های TCP رابط‌های عمومی"
 
 #. Temperature label in systems table
 #: src/components/routes/system/smart-table.tsx
@@ -2860,7 +2860,7 @@ msgstr "وضعیت کلی زمانی <0>ok</0> است که همه سیستم‌�
 
 #: src/lib/alerts.ts
 msgid "The system needs a reboot"
-msgstr ""
+msgstr "سیستم نیاز به راه‌اندازی مجدد دارد"
 
 #: src/components/login/forgot-pass-form.tsx
 msgid "Then log into the backend and reset your user account password in the users table."
@@ -2998,7 +2998,7 @@ msgstr "زمانی که شارژ باتری زیر آستانه قرار می‌
 
 #: src/lib/alerts.ts
 msgid "Triggers when checks fail several times in a row"
-msgstr ""
+msgstr "وقتی بررسی‌ها چند بار پیاپی ناموفق شوند فعال می‌شود"
 
 #: src/lib/alerts.ts
 msgid "Triggers when combined up/down exceeds a threshold"
@@ -3030,7 +3030,7 @@ msgstr "زمانی فعال می‌شود که افت یک‌ساعته از آ�
 
 #: src/lib/alerts.ts
 msgid "Triggers when package updates remain available"
-msgstr ""
+msgstr "وقتی به‌روزرسانی بسته‌ها در دسترس بمانند فعال می‌شود"
 
 #: src/lib/alerts.ts
 msgid "Triggers when status switches between up and down"
@@ -3038,11 +3038,11 @@ msgstr "هنگامی که وضعیت بین بالا و پایین تغییر م
 
 #: src/lib/alerts.ts
 msgid "Triggers when the system needs a reboot to finish applying updates"
-msgstr ""
+msgstr "وقتی سیستم برای تکمیل اعمال به‌روزرسانی‌ها نیاز به راه‌اندازی مجدد داشته باشد فعال می‌شود"
 
 #: src/lib/alerts.ts
 msgid "Triggers when the system restarts unexpectedly"
-msgstr ""
+msgstr "وقتی سیستم به‌طور غیرمنتظره راه‌اندازی مجدد شود فعال می‌شود"
 
 #: src/lib/alerts.ts
 msgid "Triggers when usage of any disk exceeds a threshold"
@@ -3058,7 +3058,7 @@ msgstr "نوع"
 
 #: src/components/proxmox-table/proxmox-table.tsx
 msgid "Unable to get Proxmox guests from {names}. Check the agent logs for details."
-msgstr ""
+msgstr "دریافت مهمان‌های Proxmox از {names} ممکن نبود. برای جزئیات، لاگ‌های عامل را بررسی کنید."
 
 #: src/lib/alerts.ts
 msgid "Unhealthy"
@@ -3189,7 +3189,7 @@ msgstr "مقدار"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "vCPUs"
-msgstr ""
+msgstr "vCPUها"
 
 #: src/components/login/auth-form.tsx
 msgid "Vial supports OpenID Connect and many OAuth2 authentication providers."
@@ -3256,7 +3256,7 @@ msgstr "اعلان‌های Webhook / Push"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "When an alert resolves"
-msgstr ""
+msgstr "وقتی هشداری حل می‌شود"
 
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "When enabled, this token allows agents to self-register without prior system creation."
@@ -3279,7 +3279,7 @@ msgstr "سیگنال Wi-Fi"
 #. Disk write
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "write"
-msgstr ""
+msgstr "نوشتن"
 
 #. Disk write
 #. Disk write

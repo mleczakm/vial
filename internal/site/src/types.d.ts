@@ -404,7 +404,7 @@ export interface AlertRecord extends RecordModel {
 
 export interface AlertsHistoryRecord extends RecordModel {
 	monitor_name?: string
-	alert: string
+	alert_id: string
 	user: string
 	system: string
 	name: string
@@ -487,6 +487,10 @@ export interface UserSettings {
 	displayMode?: "default" | "tabs"
 	/** page opened on initial load of the root URL and after login, defaults to the systems page */
 	defaultPage?: DefaultPage
+	/** "clear" (default) removes an alert from active alerts once it resolves, "keep" keeps it until dismissed */
+	resolvedAlerts?: "clear" | "keep"
+	/** with resolvedAlerts "keep", alerts resolved at or before this time have been dismissed */
+	resolvedAlertsDismissed?: string
 }
 
 type ChartDataContainer = {

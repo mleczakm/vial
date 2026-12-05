@@ -227,8 +227,10 @@ type Info struct {
 	// ProxmoxConfigured is set even if the last poll failed, so the UI can keep showing Proxmox data.
 	ProxmoxConfigured bool `json:"pvc,omitzero" cbor:"29,keyasint,omitempty"`
 	// Vial-only fields use cbor keys from 100 so they never collide with keys Beszel allocates later.
-	GpuMemUsed  float64 `json:"gm,omitzero" cbor:"100,keyasint,omitempty"`  // GPU memory used (MB), upstream PR #2111
-	GpuMemTotal float64 `json:"gmt,omitzero" cbor:"101,keyasint,omitempty"` // GPU memory total (MB), upstream PR #2111
+	GpuMemUsed         float64 `json:"gm,omitzero" cbor:"100,keyasint,omitempty"`  // GPU memory used (MB), upstream PR #2111
+	GpuMemTotal        float64 `json:"gmt,omitzero" cbor:"101,keyasint,omitempty"` // GPU memory total (MB), upstream PR #2111
+	BandwidthBytesSent uint64  `json:"bs,omitzero" cbor:"103,keyasint,omitzero"`   // upstream PR #2010
+	BandwidthBytesRecv uint64  `json:"br,omitzero" cbor:"104,keyasint,omitzero"`   // upstream PR #2010
 }
 
 // Data that does not change during process lifetime and is not needed in All Systems table

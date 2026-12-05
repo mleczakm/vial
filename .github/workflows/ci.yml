@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Set up bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Build web UI
+        run: |
+          bun install --no-save --cwd ./internal/site
+          bun run --cwd ./internal/site build
+
+      - name: Vet
+        run: go vet -tags='testing no_ui' ./...
+
+      - name: Test
+        run: go test -tags='testing no_ui' ./...
+
+      - name: Build hub and agent
+        run: make build SKIP_WEB=true

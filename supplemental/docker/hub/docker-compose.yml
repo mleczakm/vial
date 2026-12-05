@@ -3,7 +3,7 @@
 
 services:
   beszel:
-    image: "henrygd/beszel"
+    image: "ghcr.io/mleczakm/vial/beszel"
     container_name: "beszel"
     restart: unless-stopped
     ports:

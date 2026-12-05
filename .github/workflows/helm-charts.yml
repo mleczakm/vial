@@ -15,7 +15,7 @@ permissions:
   packages: write
 
 env:
-  OCI_REGISTRY: ghcr.io/henrygd/beszel-charts
+  OCI_REGISTRY: ghcr.io/mleczakm/vial-charts
 
 jobs:
   changes:

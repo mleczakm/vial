@@ -6,9 +6,13 @@ import "github.com/blang/semver"
 
 const (
 	// Version is the current version of the application.
-	Version = "0.21.2"
+	Version = "0.22.0"
 	// AppName is the name of the application.
 	AppName = "beszel"
+	// ReleaseOwner and ReleaseRepo identify the GitHub repository that
+	// publishes releases used by `update` (Vial, a Beszel fork).
+	ReleaseOwner = "mleczakm"
+	ReleaseRepo  = "vial"
 )
 
 // MinVersionCbor is the minimum supported version for CBOR compatibility.

@@ -1,13 +1,33 @@
-# Beszel
+# Vial
+
+> **Vial is a fork of [Beszel](https://github.com/henrygd/beszel)** by [henrygd](https://github.com/henrygd).
+> It tracks upstream `main` and adds fixes and features from open upstream pull requests and issues
+> that have not (yet) landed in Beszel.
+
+**Migration from Beszel is 1:1.** Vial keeps Beszel's binary names (`beszel`, `beszel-agent`), environment
+variables, data directory, database schema, ports and hub ↔ agent protocol. Swap the image or binary and
+keep everything else; a Beszel hub can talk to a Vial agent and vice versa.
+
+| | Beszel | Vial |
+| --- | --- | --- |
+| Hub image | `henrygd/beszel` | `ghcr.io/mleczakm/vial/beszel` |
+| Agent image | `henrygd/beszel-agent` | `ghcr.io/mleczakm/vial/beszel-agent` |
+| Agent variants | `henrygd/beszel-agent:alpine`, `-nvidia`, `-intel` | same tags under `ghcr.io/mleczakm/vial/…` |
+| Binaries | [henrygd/beszel releases](https://github.com/henrygd/beszel/releases) | [mleczakm/vial releases](https://github.com/mleczakm/vial/releases) |
+
+`beszel update` / `beszel-agent update` on a Vial binary updates from Vial releases.
+
+What Vial adds on top of Beszel is listed in [VIAL.md](VIAL.md).
+
+---
+
+The rest of this README is Beszel's own documentation; it applies to Vial unchanged.
+
+## About Beszel
 
 Beszel is a lightweight server monitoring platform that includes Docker statistics, historical data, and alert functions.
 
 It has a friendly web interface, simple configuration, and is ready to use out of the box. It supports automatic backup, multi-user, OAuth authentication, and API access.
-
-[![agent Docker Image Size](https://img.shields.io/docker/image-size/henrygd/beszel-agent/latest?logo=docker&label=agent%20image%20size)](https://hub.docker.com/r/henrygd/beszel-agent)
-[![hub Docker Image Size](https://img.shields.io/docker/image-size/henrygd/beszel/latest?logo=docker&label=hub%20image%20size)](https://hub.docker.com/r/henrygd/beszel)
-[![MIT license](https://img.shields.io/github/license/henrygd/beszel?color=%239944ee)](https://github.com/henrygd/beszel/blob/main/LICENSE)
-[![Crowdin](https://badges.crowdin.net/beszel/localized.svg)](https://crowdin.com/project/beszel)
 
 ![Screenshot of Beszel dashboard and system page, side by side. The dashboard shows metrics from multiple connected systems, while the system page shows detailed metrics for a single system.](https://henrygd-assets.b-cdn.net/beszel/screenshot-new.png)
 

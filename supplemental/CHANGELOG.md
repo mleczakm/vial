@@ -1,3 +1,17 @@
+## Vial 0.22.7
+
+- Let agents running in Docker inside LXC read RAM usage and capacity from a read-only guest cgroup via `VIAL_AGENT_MEMORY_CGROUP_PATH`. [Related issue #176](https://github.com/henrygd/beszel/issues/176), [original PR #2285](https://github.com/henrygd/beszel/pull/2285)
+- Show the last recorded Btrfs scrub result and error count in Storage Pools. The agent needs read access to `/var/lib/btrfs`. [PR #2986](https://github.com/henrygd/beszel/pull/2986), [issue #2756](https://github.com/henrygd/beszel/issues/2756)
+- Verify remote Proxmox HTTPS certificates by default. Loopback retains support for self-signed certificates. Remote Proxmox servers with a private CA need that CA in the agent's trust store, or an explicit `PROXMOX_INSECURE_TLS=true` override. [PR #2983](https://github.com/henrygd/beszel/pull/2983)
+- Preserve TLS when agents connect to a hub configured with a `wss://` URL. [PR #2981](https://github.com/henrygd/beszel/pull/2981)
+- Update the MCP Go SDK to 1.9.0. [PR #2987](https://github.com/henrygd/beszel/pull/2987)
+- Include GPU and other reported sensors in temperature alerts even when the dashboard shows a primary sensor. [PR #2977](https://github.com/henrygd/beszel/pull/2977)
+- Ignore zero-capacity extra filesystems when evaluating disk alerts. [PR #2982](https://github.com/henrygd/beszel/pull/2982)
+- Fall back to the root UI path when `APP_URL` is malformed. [PR #2980](https://github.com/henrygd/beszel/pull/2980)
+- Keep live container charts advancing when containers stop reporting. [PR #2996](https://github.com/henrygd/beszel/pull/2996)
+- Count padded ICMP echo replies while retaining IP address, sequence and full token checks. [PR #3001](https://github.com/henrygd/beszel/pull/3001), [issue #3000](https://github.com/henrygd/beszel/issues/3000)
+- Let the hub installer select the 32-bit ARM archive on `armv6l` and `armv8l`. [PR #2995](https://github.com/henrygd/beszel/pull/2995)
+
 ## 0.21.2
 
 - Add an actions menu with alert settings to the system detail page (#2803)

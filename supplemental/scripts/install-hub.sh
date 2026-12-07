@@ -131,7 +131,7 @@ detect_architecture() {
     x86_64)
       arch="amd64"
       ;;
-    armv7l)
+    armv6l | armv7l | armv8l)
       arch="arm"
       ;;
     aarch64)
@@ -285,6 +285,16 @@ if [ "$UNINSTALL" = true ]; then
   fi
 fi
 
+OS=$(uname -s | tr '[:upper:]' '[:lower:]')
+ARCH=$(detect_architecture)
+case "$OS/$ARCH" in
+  linux/amd64 | linux/arm64 | linux/arm | freebsd/amd64 | darwin/amd64 | darwin/arm64) ;;
+  *)
+    echo "No Vial Hub archive is available for $OS/$(uname -m)." >&2
+    exit 1
+    ;;
+esac
+
 # Function to check if a package is installed
 package_installed() {
   command -v "$1" >/dev/null 2>&1
@@ -334,8 +344,6 @@ chmod 755 "$HUB_DIR"
 # Download and install the Vial Hub
 echo "Downloading and installing the Vial Hub..."
 
-OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-ARCH=$(detect_architecture)
 FILE_NAME="vial_${OS}_${ARCH}.tar.gz"
 
 TEMP_DIR=$(mktemp -d)

@@ -54,6 +54,18 @@ export function appendData<T extends { created: string | number | null }>(
 	return result
 }
 
+/** Advance a realtime series with an empty point if it has already reported data. */
+export function appendRealtimePoint<T extends { created: string | number | null }>(
+	previous: T[],
+	point: T | null,
+	emptyPoint: () => T,
+	expectedInterval: number,
+	maxLen: number
+): T[] {
+	if (!point && !previous.length) return previous
+	return appendData(previous, [point ?? emptyPoint()], expectedInterval, maxLen)
+}
+
 export async function getStats<
 	T extends SystemStatsRecord | ContainerStatsRecord | PveStatsRecord | NetworkMonitorStatsRecord,
 >(

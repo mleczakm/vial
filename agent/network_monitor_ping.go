@@ -293,7 +293,8 @@ func monitorICMPPacket(ctx context.Context, conn net.PacketConn, family *icmpFam
 			continue
 		}
 		body, ok := reply.Body.(*icmp.Echo)
-		if !ok || body.ID != id || !bytes.Equal(body.Data, token) {
+		// Some devices include Ethernet padding after the complete echo token.
+		if !ok || body.ID != id || !bytes.HasPrefix(body.Data, token) {
 			continue
 		}
 		for i := range sent {

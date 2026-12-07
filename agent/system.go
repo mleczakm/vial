@@ -131,7 +131,7 @@ func (a *Agent) refreshSystemDetails() {
 			a.systemDetails.MemoryTotal = v.Total
 		}
 	}
-	if metrics, ok := containerMemoryMetrics(hostMemoryTotal, a.forceUseCgroup); ok {
+	if metrics, ok := a.cgroupMemoryMetrics(hostMemoryTotal, true); ok {
 		a.systemDetails.MemoryTotal = metrics.Total
 	}
 

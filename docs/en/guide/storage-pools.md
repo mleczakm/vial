@@ -43,7 +43,7 @@ After updating the service, reload systemd and restart the agent.
 
 On Linux, the agent automatically discovers Btrfs filesystems through `/sys/fs/btrfs`. No Btrfs command-line tools or special agent image are required.
 
-Each filesystem appears as a storage pool, including filesystems that span multiple devices. The agent reports member-device error counters and marks a filesystem as `DEGRADED` when a device is missing. Btrfs scrub status and subvolume usage are not currently reported.
+Each filesystem appears as a storage pool, including filesystems that span multiple devices. The agent reports member-device error counters and marks a filesystem as `DEGRADED` when a device is missing. When the agent can read Btrfs's scrub status file in `/var/lib/btrfs`, it reports whether the last recorded scrub finished or was canceled and how many errors it found.
 
 ### Docker agent
 
@@ -61,6 +61,8 @@ vial-agent:
 One accessible folder per Btrfs filesystem is enough, including multi-device RAID filesystems. Existing `/extra-filesystems` mounts can provide this access. The agent user must be able to access the directory.
 
 If the capacity query fails, the pool continues to be reported using sysfs backing-device sizes (noted as "raw" in the UI).
+
+To include scrub status, also mount the host's `/var/lib/btrfs` at `/var/lib/btrfs` in the agent container with read-only access.
 
 ### Binary agent
 

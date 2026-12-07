@@ -159,6 +159,7 @@ Environment variables may optionally be prefixed with `VIAL_AGENT_`.
 | `LISTEN`                  | 45876   | Port or host:port to listen on.                                                                      | - |
 | `LOG_LEVEL`               | info    | Logging level. Valid values: "debug", "info", "warn", "error".                                       | - |
 | `MEM_CALC`                | unset   | Overrides the default memory calculation.                                                            | - |
+| `MEMORY_CGROUP_PATH`      | unset   | Read RAM metrics from a specific Linux memory cgroup. See [`MEMORY_CGROUP_PATH`](#memory_cgroup_path). | 0.22.7 |
 | `NETWORK`                 | unset   | Network for listener. "tcp", "tcp4", "tcp6", or "unix".                                              | - |
 | `NICS`                    | unset   | Whitelist or blacklist network interfaces.                                                           | 0.12.11 |
 | `NVML`                    | false   | Use NVML for NVIDIA GPU monitoring when `GPU_COLLECTOR` is unset.                                    | - |
@@ -333,6 +334,23 @@ The host must be a literal IP address or full path to a unix socket. If it is an
 
 The default value for used memory is based on gopsutil's [Used](https://pkg.go.dev/github.com/shirou/gopsutil/v4@v4.24.6/mem#VirtualMemoryStat) calculation, which should align fairly closely with `free`. Set `MEM_CALC` to `htop` to align with htop's calculation.
 
+### `MEMORY_CGROUP_PATH` {#memory_cgroup_path}
+
+When Docker runs inside an LXC guest, the agent can use the guest's memory cgroup for capacity and usage. On cgroup v2, confirm that `/sys/fs/cgroup/memory.max` on the LXC guest contains its numeric RAM limit. Mount the guest's memory files read-only into the agent container and set the cgroup path.
+
+```yaml
+services:
+  vial-agent:
+    environment:
+      VIAL_AGENT_MEMORY_CGROUP_PATH: /run/vial/guest-memory
+    volumes:
+      - /sys/fs/cgroup/memory.max:/run/vial/guest-memory/memory.max:ro
+      - /sys/fs/cgroup/memory.current:/run/vial/guest-memory/memory.current:ro
+      - /sys/fs/cgroup/memory.stat:/run/vial/guest-memory/memory.stat:ro
+```
+
+For cgroup v1, use the same setting with the directory containing `memory.limit_in_bytes`, `memory.usage_in_bytes`, and `memory.stat`. The override applies to RAM. It falls back to the usual collection if the cgroup limit is unlimited or its counters are unreadable.
+
 ### `NETWORK`
 
 Default depends on the address value. If the address starts with `/`, it is treated as a unix socket. Otherwise, `tcp` is used.
@@ -352,6 +370,10 @@ Treated as a whitelist by default. Can be used as a blacklist by prefixing with 
 ### `PRIMARY_SENSOR`
 
 The highest temperature will be used if a specific sensor is not defined.
+
+### `PROXMOX_INSECURE_TLS`
+
+For Proxmox VE monitoring, use an HTTPS `PROXMOX_URL`. The agent verifies certificates by default for remote hosts and accepts self-signed certificates on loopback by default. Set `PROXMOX_INSECURE_TLS=false` to require verification on loopback as well. If a remote Proxmox server uses a private CA, add that CA to the agent's trust store. Only an explicit `PROXMOX_INSECURE_TLS=true` disables verification for a remote HTTPS endpoint.
 
 ### `SENSORS`
 

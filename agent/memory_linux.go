@@ -3,6 +3,7 @@
 package agent
 
 import (
+	"log/slog"
 	"path/filepath"
 	"strconv"
 
@@ -14,6 +15,29 @@ import (
 // which is not part of the guest's memory (issue #2766).
 func canSubtractZfsArc() bool {
 	return !inLxc()
+}
+
+// cgroupMemoryMetrics prefers an explicitly mounted guest cgroup, which can
+// see the whole LXC even when the agent runs in Docker's own cgroup namespace.
+func (a *Agent) cgroupMemoryMetrics(hostTotal uint64, logSource bool) (memoryMetrics, bool) {
+	if a.memoryCgroupPath != "" {
+		// The mounted cgroup's limit is authoritative. /proc/meminfo may report
+		// the physical host or the agent's own Docker container.
+		metrics, ok := readCgroupMemoryMetrics(a.memoryCgroupPath, 0, true)
+		if !ok {
+			metrics, ok = readCgroupMemoryMetrics(a.memoryCgroupPath, 0, false)
+		}
+		if ok {
+			if logSource {
+				slog.Info("Using mounted memory cgroup", "totalBytes", metrics.Total, "path", a.memoryCgroupPath)
+			}
+			return metrics, true
+		}
+		if logSource {
+			slog.Warn("Configured memory cgroup has no readable limit and usage", "path", a.memoryCgroupPath)
+		}
+	}
+	return containerMemoryMetrics(hostTotal, a.forceUseCgroup)
 }
 
 // containerMemoryMetrics is only used when USE_CGROUP is explicitly enabled.

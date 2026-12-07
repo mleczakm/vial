@@ -6,9 +6,18 @@ mock.module("@lingui/core/macro", () => ({
 }))
 
 await import("../src/lib/utils")
-const { appendData } = await import("../src/components/routes/system/chart-data")
+const { appendData, appendRealtimePoint } = await import("../src/components/routes/system/chart-data")
 const points = (start: number, count: number) =>
 	Array.from({ length: count }, (_, index) => ({ created: (start + index) * 60_000 }))
+
+test("an empty realtime sample advances a populated window but preserves an empty series", () => {
+	const emptyPoint = () => ({ created: 3_000 })
+	const previous = [{ created: 1_000 }, { created: 2_000, container: { cpu: 1 } }]
+	expect(appendRealtimePoint(previous, null, emptyPoint, 1_000, 2)).toEqual([previous[1], emptyPoint()])
+	const empty: typeof previous = []
+	expect(appendRealtimePoint(empty, null, emptyPoint, 1_000, 2)).toBe(empty)
+	expect(appendRealtimePoint(empty, previous[1], emptyPoint, 1_000, 2)).toEqual([previous[1]])
+})
 
 describe("chart data point limit", () => {
 	test("keeps the newest points when an update crosses the limit", () => {

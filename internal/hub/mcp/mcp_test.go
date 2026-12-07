@@ -185,6 +185,15 @@ func callTool(t *testing.T, session *mcpsdk.ClientSession, name string, args map
 	return result.StructuredContent.(map[string]any)
 }
 
+func mcpFloat(t *testing.T, value any) float64 {
+	t.Helper()
+	number, ok := value.(json.Number)
+	require.True(t, ok, "Expected a JSON number, got %T", value)
+	result, err := number.Float64()
+	require.NoError(t, err)
+	return result
+}
+
 // callToolError invokes a tool expecting a tool error result, returned as text.
 func callToolError(t *testing.T, session *mcpsdk.ClientSession, name string, args map[string]any) string {
 	t.Helper()
@@ -355,11 +364,11 @@ func TestMcpListSystems(t *testing.T) {
 	}
 	require.ElementsMatch(t, []string{"user-system-1", "user-system-2"}, names)
 	first := systems[0].(map[string]any)
-	require.Equal(t, float64(42), first["cpu_pct"])
-	require.Equal(t, float64(51), first["memory_pct"])
+	require.Equal(t, json.Number("42"), first["cpu_pct"])
+	require.Equal(t, json.Number("51"), first["memory_pct"])
 	require.Equal(t, "up", first["status"])
 	// legacy Info.Bandwidth (MB/s) is converted to bytes/sec
-	require.Equal(t, float64(1572864), first["bandwidth_bps"])
+	require.Equal(t, json.Number("1572864"), first["bandwidth_bps"])
 	require.NotContains(t, data, "truncated")
 }
 
@@ -370,9 +379,9 @@ func TestMcpGetSystem(t *testing.T) {
 	require.Equal(t, "user-system-1", data["name"])
 	serverInfo := data["server"].(map[string]any)
 	require.Equal(t, "Test CPU 9000", serverInfo["cpu_model"])
-	require.Equal(t, float64(8), serverInfo["cores"])
+	require.Equal(t, json.Number("8"), serverInfo["cores"])
 	require.Equal(t, "x86_64", serverInfo["arch"])
-	require.Equal(t, float64(8589934592), serverInfo["memory_bytes"])
+	require.Equal(t, json.Number("8589934592"), serverInfo["memory_bytes"])
 
 	// look up by id works
 	data = callTool(t, session, "get_system", map[string]any{"system": userSystem.Id})
@@ -398,22 +407,22 @@ func TestMcpGetSystemStats(t *testing.T) {
 	require.Equal(t, "1m", data["period"])
 	samples := data["samples"].([]any)
 	require.Len(t, samples, 3)
-	require.Equal(t, float64(1000), samples[0].(map[string]any)["net_sent_bps"])
-	require.Equal(t, float64(1048576), samples[1].(map[string]any)["net_sent_bps"])
+	require.Equal(t, json.Number("1000"), samples[0].(map[string]any)["net_sent_bps"])
+	require.Equal(t, json.Number("1048576"), samples[1].(map[string]any)["net_sent_bps"])
 	// legacy disk MB/s fields are converted to bytes/sec
-	require.Equal(t, float64(2097152), samples[2].(map[string]any)["disk_read_bps"])
-	require.Equal(t, float64(1048576), samples[2].(map[string]any)["disk_write_bps"])
+	require.Equal(t, json.Number("2097152"), samples[2].(map[string]any)["disk_read_bps"])
+	require.Equal(t, json.Number("1048576"), samples[2].(map[string]any)["disk_write_bps"])
 	summary := data["summary"].(map[string]any)
-	require.InDelta(t, 43.3333, summary["avg_cpu_pct"], 0.001)
-	require.Equal(t, float64(80), summary["max_cpu_pct"])
-	require.InDelta(t, 36.6667, summary["avg_memory_pct"], 0.001)
+	require.InDelta(t, 43.3333, mcpFloat(t, summary["avg_cpu_pct"]), 0.001)
+	require.Equal(t, json.Number("80"), summary["max_cpu_pct"])
+	require.InDelta(t, 36.6667, mcpFloat(t, summary["avg_memory_pct"]), 0.001)
 	// summary applies the same legacy conversions (sent, recv order)
 	maxBandwidth := summary["max_bandwidth_bps"].([]any)
-	require.Equal(t, float64(1048576), maxBandwidth[0])
-	require.Equal(t, float64(2097152), maxBandwidth[1])
+	require.Equal(t, json.Number("1048576"), maxBandwidth[0])
+	require.Equal(t, json.Number("2097152"), maxBandwidth[1])
 	maxDiskIO := summary["max_disk_io_bps"].([]any)
-	require.Equal(t, float64(2097152), maxDiskIO[0])
-	require.Equal(t, float64(1048576), maxDiskIO[1])
+	require.Equal(t, json.Number("2097152"), maxDiskIO[0])
+	require.Equal(t, json.Number("1048576"), maxDiskIO[1])
 
 	// invalid period
 	errText := callToolError(t, session, "get_system_stats", map[string]any{"system": "user-system-1", "period": "5s"})
@@ -451,14 +460,14 @@ func TestMcpListContainers(t *testing.T) {
 	// across all visible systems, sorted by memory by default
 	data := callTool(t, session, "list_containers", nil)
 	require.NotContains(t, data, "system")
-	require.Equal(t, float64(3), data["count"])
+	require.Equal(t, json.Number("3"), data["count"])
 	containers := data["containers"].([]any)
 	require.Len(t, containers, 3)
 	top := containers[0].(map[string]any)
 	require.Equal(t, "postgres", top["name"])
 	require.Equal(t, "user-system-2", top["system"])
 	require.Equal(t, "unhealthy", top["health"])
-	require.Equal(t, float64(1024), top["mem_mb"])
+	require.Equal(t, json.Number("1024"), top["mem_mb"])
 	require.Equal(t, "web", containers[1].(map[string]any)["name"])
 	require.Equal(t, "cache", containers[2].(map[string]any)["name"])
 
@@ -471,9 +480,9 @@ func TestMcpListContainers(t *testing.T) {
 
 	// filters
 	data = callTool(t, session, "list_containers", map[string]any{"health": "unhealthy"})
-	require.Equal(t, float64(1), data["count"])
+	require.Equal(t, json.Number("1"), data["count"])
 	data = callTool(t, session, "list_containers", map[string]any{"name": "post"})
-	require.Equal(t, float64(1), data["count"])
+	require.Equal(t, json.Number("1"), data["count"])
 
 	// one system: reported once at the top level
 	data = callTool(t, session, "list_containers", map[string]any{"system": "user-system-1"})
@@ -485,8 +494,8 @@ func TestMcpListContainers(t *testing.T) {
 	require.Equal(t, "nginx:1.27", web["image"])
 	require.Equal(t, "Up 3 hours", web["status"])
 	require.Equal(t, "healthy", web["health"])
-	require.Equal(t, float64(12.5), web["cpu_pct"])
-	require.Equal(t, float64(2000), web["net_bps"])
+	require.Equal(t, json.Number("12.5"), web["cpu_pct"])
+	require.Equal(t, json.Number("2000"), web["net_bps"])
 	require.Equal(t, true, web["update_available"])
 
 	// invalid params
@@ -497,7 +506,7 @@ func TestMcpListContainers(t *testing.T) {
 	// the other user only sees their own container
 	otherSession := mcpClient(t, server.URL, other.Token)
 	data = callTool(t, otherSession, "list_containers", nil)
-	require.Equal(t, float64(1), data["count"])
+	require.Equal(t, json.Number("1"), data["count"])
 	require.Equal(t, "secret", data["containers"].([]any)[0].(map[string]any)["name"])
 }
 
@@ -506,7 +515,7 @@ func TestMcpListContainersShareAll(t *testing.T) {
 	createContainer(t, hub, "bbbbbb000001", findSystemByName(t, hub, "other-system").Id, map[string]any{"name": "shared", "memory": 10})
 	session := mcpClient(t, server.URL, user.Token)
 	data := callTool(t, session, "list_containers", nil)
-	require.Equal(t, float64(1), data["count"])
+	require.Equal(t, json.Number("1"), data["count"])
 	require.Equal(t, "other-system", data["containers"].([]any)[0].(map[string]any)["system"])
 }
 
@@ -524,7 +533,7 @@ func TestMcpListAlerts(t *testing.T) {
 	require.Len(t, alerts, 1)
 	alert := alerts[0].(map[string]any)
 	require.Equal(t, "CPU", alert["name"])
-	require.Equal(t, float64(90), alert["value"])
+	require.Equal(t, json.Number("90"), alert["value"])
 	// unset JSON state is omitted, not rendered as the literal string "null"
 	require.NotContains(t, alert, "state")
 	// system names are resolved at the list level
@@ -576,7 +585,7 @@ func TestMcpShareAllSystems(t *testing.T) {
 	_, user, _, server, _ := setupHubWithShareAll(t, "true")
 	session := mcpClient(t, server.URL, user.Token)
 	data := callTool(t, session, "list_systems", nil)
-	require.Equal(t, float64(3), data["count"])
+	require.Equal(t, json.Number("3"), data["count"])
 	// another user's system is readable when SHARE_ALL_SYSTEMS is enabled
 	data = callTool(t, session, "get_system", map[string]any{"system": "other-system"})
 	require.Equal(t, "other-system", data["name"])
@@ -596,7 +605,7 @@ func TestMcpBearerPrefix(t *testing.T) {
 	// the Bearer prefix, as sent by most real MCP clients, is accepted
 	session := mcpClient(t, server.URL, "Bearer "+user.Token)
 	data := callTool(t, session, "list_systems", nil)
-	require.Equal(t, float64(2), data["count"])
+	require.Equal(t, json.Number("2"), data["count"])
 }
 
 func TestMcpStatsHoursClamp(t *testing.T) {
@@ -675,7 +684,7 @@ func TestMcpStatsUntil(t *testing.T) {
 	require.Equal(t, until.Add(-2*time.Hour).Format(time.RFC3339), data["from"])
 	samples := data["samples"].([]any)
 	require.Len(t, samples, 1)
-	require.Equal(t, float64(95), samples[0].(map[string]any)["cpu_pct"])
+	require.Equal(t, json.Number("95"), samples[0].(map[string]any)["cpu_pct"])
 
 	// until in the future is capped to now
 	data = callTool(t, session, "get_system_stats", map[string]any{
@@ -732,18 +741,18 @@ func TestMcpStatsSummaryUsesStoredPeaks(t *testing.T) {
 	require.Equal(t, "20m", data["period"])
 	summary := data["summary"].(map[string]any)
 	// peaks come from the stored maxima, not the highest window average
-	require.Equal(t, float64(100), summary["max_cpu_pct"])
-	require.Equal(t, 93.75, summary["max_memory_pct"])
-	require.Equal(t, []any{float64(524288), float64(60000)}, summary["max_bandwidth_bps"])
-	require.Equal(t, []any{float64(70000), float64(80000)}, summary["max_disk_io_bps"])
+	require.Equal(t, json.Number("100"), summary["max_cpu_pct"])
+	require.Equal(t, json.Number("93.75"), summary["max_memory_pct"])
+	require.Equal(t, []any{json.Number("524288"), json.Number("60000")}, summary["max_bandwidth_bps"])
+	require.Equal(t, []any{json.Number("70000"), json.Number("80000")}, summary["max_disk_io_bps"])
 	// averages are unchanged
-	require.InDelta(t, 6.9167, summary["avg_cpu_pct"], 0.001)
-	require.InDelta(t, 40, summary["avg_memory_pct"], 0.001)
+	require.InDelta(t, 6.9167, mcpFloat(t, summary["avg_cpu_pct"]), 0.001)
+	require.InDelta(t, 40, mcpFloat(t, summary["avg_memory_pct"]), 0.001)
 	// samples still report the window averages
 	samples := data["samples"].([]any)
 	require.Len(t, samples, 3)
-	require.Equal(t, 9.75, samples[0].(map[string]any)["cpu_pct"])
-	require.Equal(t, float64(40), samples[0].(map[string]any)["memory_pct"])
+	require.Equal(t, json.Number("9.75"), samples[0].(map[string]any)["cpu_pct"])
+	require.Equal(t, json.Number("40"), samples[0].(map[string]any)["memory_pct"])
 	// each peak carries the time of the record holding it
 	times := make([]any, len(samples))
 	for i, sample := range samples {
@@ -757,8 +766,8 @@ func TestMcpStatsSummaryUsesStoredPeaks(t *testing.T) {
 	// the peak of older records comes from the deprecated GB fields
 	data = callTool(t, session, "get_system_stats", map[string]any{"system": "user-system-1", "period": "20m", "hours": 1})
 	summary = data["summary"].(map[string]any)
-	require.Equal(t, float64(1), summary["count"])
-	require.Equal(t, 87.5, summary["max_memory_pct"])
+	require.Equal(t, json.Number("1"), summary["count"])
+	require.Equal(t, json.Number("87.5"), summary["max_memory_pct"])
 }
 
 func TestMcpContainerStats(t *testing.T) {
@@ -782,25 +791,25 @@ func TestMcpContainerStats(t *testing.T) {
 	data := callTool(t, session, "get_container_stats", map[string]any{"system": "user-system-1", "hours": 1})
 	require.Equal(t, "user-system-1", data["system"])
 	require.Equal(t, "1m", data["period"])
-	require.Equal(t, float64(2), data["count"])
+	require.Equal(t, json.Number("2"), data["count"])
 	containers := data["containers"].([]any)
 	require.Len(t, containers, 2)
 	web := containers[0].(map[string]any)
 	require.Equal(t, "web", web["name"])
-	require.Equal(t, float64(3), web["sample_count"])
-	require.InDelta(t, 38.3333, web["avg_cpu_pct"], 0.001)
-	require.Equal(t, float64(90), web["max_cpu_pct"])
+	require.Equal(t, json.Number("3"), web["sample_count"])
+	require.InDelta(t, 38.3333, mcpFloat(t, web["avg_cpu_pct"]), 0.001)
+	require.Equal(t, json.Number("90"), web["max_cpu_pct"])
 	maxCpuTime, err := time.Parse(time.RFC3339, web["max_cpu_time"].(string))
 	require.NoError(t, err)
 	require.WithinDuration(t, now.Add(-20*time.Minute), maxCpuTime, time.Minute)
-	require.Equal(t, float64(300), web["max_net_bps"])
+	require.Equal(t, json.Number("300"), web["max_net_bps"])
 	require.NotContains(t, web, "samples")
 	db := containers[1].(map[string]any)
 	require.Equal(t, "db", db["name"])
-	require.Equal(t, float64(2), db["sample_count"])
-	require.Equal(t, float64(650), db["avg_mem_mb"])
-	require.Equal(t, float64(800), db["max_mem_mb"])
-	require.Equal(t, float64(1048576), db["max_net_bps"])
+	require.Equal(t, json.Number("2"), db["sample_count"])
+	require.Equal(t, json.Number("650"), db["avg_mem_mb"])
+	require.Equal(t, json.Number("800"), db["max_mem_mb"])
+	require.Equal(t, json.Number("1048576"), db["max_net_bps"])
 
 	// sort by peak memory, limited
 	data = callTool(t, session, "get_container_stats", map[string]any{"system": "user-system-1", "hours": 1, "sort": "memory", "limit": 1})
@@ -815,7 +824,7 @@ func TestMcpContainerStats(t *testing.T) {
 	require.Len(t, containers, 1)
 	samples := containers[0].(map[string]any)["samples"].([]any)
 	require.Len(t, samples, 3)
-	require.Equal(t, float64(90), samples[1].(map[string]any)["cpu_pct"])
+	require.Equal(t, json.Number("90"), samples[1].(map[string]any)["cpu_pct"])
 	data = callTool(t, session, "get_container_stats", map[string]any{"system": "user-system-1", "hours": 1, "container": "nope"})
 	require.Equal(t, []any{}, data["containers"])
 	require.Contains(t, data["note"], `no containers matching "nope"`)
@@ -825,8 +834,8 @@ func TestMcpContainerStats(t *testing.T) {
 		"system": "user-system-1", "period": "1m", "hours": 1, "until": now.Add(-15 * time.Minute).Format(time.RFC3339),
 	})
 	web = data["containers"].([]any)[0].(map[string]any)
-	require.Equal(t, float64(2), web["sample_count"])
-	require.Equal(t, float64(90), web["max_cpu_pct"])
+	require.Equal(t, json.Number("2"), web["sample_count"])
+	require.Equal(t, json.Number("90"), web["max_cpu_pct"])
 
 	// no records
 	data = callTool(t, session, "get_container_stats", map[string]any{"system": "user-system-2"})
@@ -851,7 +860,7 @@ func TestMcpTruncatedSystems(t *testing.T) {
 	session := mcpClient(t, server.URL, user.Token)
 	data := callTool(t, session, "list_systems", nil)
 	// the 200 record cap is reached and flagged
-	require.Equal(t, float64(200), data["count"])
+	require.Equal(t, json.Number("200"), data["count"])
 	require.Equal(t, true, data["truncated"])
 }
 
@@ -874,12 +883,12 @@ func TestMcpGetSystemUpdatesAndCurrent(t *testing.T) {
 	require.NoError(t, hub.Save(reloadSystem))
 	session := mcpClient(t, server.URL, user.Token)
 	data := callTool(t, session, "get_system", map[string]any{"system": "user-system-1"})
-	require.Equal(t, map[string]any{"total": float64(12), "security": float64(2)}, data["updates"])
-	require.Equal(t, map[string]any{"percent": float64(80), "state": "charging"}, data["battery"])
+	require.Equal(t, map[string]any{"total": json.Number("12"), "security": json.Number("2")}, data["updates"])
+	require.Equal(t, map[string]any{"percent": json.Number("80"), "state": "charging"}, data["battery"])
 	wifi := map[string]any{
-		"wlan0": map[string]any{"ssid": "home", "signal_dbm": float64(-52)},
+		"wlan0": map[string]any{"ssid": "home", "signal_dbm": json.Number("-52")},
 		"wlan1": map[string]any{"ssid": "guest"},
-		"ap0":   map[string]any{"ssid": "router", "signal_dbm": float64(-40), "access_point": true},
+		"ap0":   map[string]any{"ssid": "router", "signal_dbm": json.Number("-40"), "access_point": true},
 	}
 	require.Equal(t, wifi, data["wifi"])
 	// list_systems carries the same summary fields
@@ -887,8 +896,8 @@ func TestMcpGetSystemUpdatesAndCurrent(t *testing.T) {
 	for _, entry := range list["systems"].([]any) {
 		if entry.(map[string]any)["name"] == "user-system-1" {
 			require.Equal(t, wifi, entry.(map[string]any)["wifi"])
-			require.Equal(t, 61.5, entry.(map[string]any)["temp_c"])
-			require.Equal(t, map[string]any{"percent": float64(80), "state": "charging"}, entry.(map[string]any)["battery"])
+			require.Equal(t, json.Number("61.5"), entry.(map[string]any)["temp_c"])
+			require.Equal(t, map[string]any{"percent": json.Number("80"), "state": "charging"}, entry.(map[string]any)["battery"])
 		}
 	}
 
@@ -907,14 +916,14 @@ func TestMcpGetSystemUpdatesAndCurrent(t *testing.T) {
 	}, 1)
 	data = callTool(t, session, "get_system", map[string]any{"system": "user-system-1"})
 	current := data["current"].(map[string]any)
-	require.Equal(t, map[string]any{"cpu": float64(45.5), "nvme": float64(38)}, current["temperatures"])
+	require.Equal(t, map[string]any{"cpu": json.Number("45.5"), "nvme": json.Number("38")}, current["temperatures"])
 	gpus := current["gpus"].(map[string]any)["nvidia0"].(map[string]any)
-	require.Equal(t, float64(30), gpus["u"])
-	require.Equal(t, []any{float64(1073741824), float64(536870912)}, current["swap_bytes"])
-	require.Equal(t, map[string]any{"fan1": float64(1200)}, current["fans"])
+	require.Equal(t, json.Number("30"), gpus["u"])
+	require.Equal(t, []any{json.Number("1073741824"), json.Number("536870912")}, current["swap_bytes"])
+	require.Equal(t, map[string]any{"fan1": json.Number("1200")}, current["fans"])
 	filesystems := current["filesystems"].(map[string]any)["mnt/data"].(map[string]any)
-	require.Equal(t, float64(4096), filesystems["read_bps"])
-	require.Equal(t, float64(2048), filesystems["write_bps"])
+	require.Equal(t, json.Number("4096"), filesystems["read_bps"])
+	require.Equal(t, json.Number("2048"), filesystems["write_bps"])
 	// battery is reported once, in the summary
 	require.NotContains(t, current, "battery")
 }
@@ -963,8 +972,8 @@ func TestMcpListServices(t *testing.T) {
 	require.Equal(t, "nginx.service", service["name"])
 	require.NotContains(t, service, "system")
 	require.Equal(t, "failed", service["state"])
-	require.Equal(t, float64(30), service["cpu_peak_pct"])
-	require.Equal(t, float64(456789), service["mem_bytes"])
+	require.Equal(t, json.Number("30"), service["cpu_peak_pct"])
+	require.Equal(t, json.Number("456789"), service["mem_bytes"])
 
 	// failed services across all visible systems (not the other user's)
 	data = callTool(t, session, "list_services", map[string]any{"state": "failed"})
@@ -1018,14 +1027,14 @@ func TestMcpDiskHealth(t *testing.T) {
 	device := smart[0].(map[string]any)
 	require.Equal(t, "nvme0n1", device["name"])
 	require.Equal(t, "PASSED", device["state"])
-	require.Equal(t, float64(45), device["temp_c"])
-	require.Equal(t, float64(12345), device["power_on_hours"])
+	require.Equal(t, json.Number("45"), device["temp_c"])
+	require.Equal(t, json.Number("12345"), device["power_on_hours"])
 	pools := data["zfs_pools"].([]any)
 	require.Len(t, pools, 1)
 	pool := pools[0].(map[string]any)
 	require.Equal(t, "tank", pool["name"])
 	require.Equal(t, "ONLINE", pool["health"])
-	require.Equal(t, float64(1024), pool["alloc_bytes"])
+	require.Equal(t, json.Number("1024"), pool["alloc_bytes"])
 
 	// all visible systems
 	data = callTool(t, session, "get_disk_health", nil)
@@ -1069,10 +1078,10 @@ func TestMcpNetworkMonitors(t *testing.T) {
 	require.NotContains(t, monitor, "system")
 	require.Equal(t, "icmp", monitor["protocol"])
 	require.Equal(t, true, monitor["enabled"])
-	require.Equal(t, float64(12.5), monitor["latency_ms"])
-	require.Equal(t, float64(11), monitor["latency_avg_1h_ms"])
-	require.Equal(t, float64(40.25), monitor["latency_max_1h_ms"])
-	require.Equal(t, float64(0.5), monitor["loss_pct_1h"])
+	require.Equal(t, json.Number("12.5"), monitor["latency_ms"])
+	require.Equal(t, json.Number("11"), monitor["latency_avg_1h_ms"])
+	require.Equal(t, json.Number("40.25"), monitor["latency_max_1h_ms"])
+	require.Equal(t, json.Number("0.5"), monitor["loss_pct_1h"])
 	require.NotContains(t, data, "truncated")
 
 	// worst packet loss across all visible systems
@@ -1081,7 +1090,7 @@ func TestMcpNetworkMonitors(t *testing.T) {
 	require.Len(t, monitors, 2)
 	require.Equal(t, "example.com", monitors[0].(map[string]any)["target"])
 	require.Equal(t, "user-system-2", monitors[0].(map[string]any)["system"])
-	require.Equal(t, float64(80), monitors[0].(map[string]any)["latency_ms"])
+	require.Equal(t, json.Number("80"), monitors[0].(map[string]any)["latency_ms"])
 }
 
 func TestMcpTruncatedNetworkMonitors(t *testing.T) {
@@ -1096,7 +1105,7 @@ func TestMcpTruncatedNetworkMonitors(t *testing.T) {
 	}
 	session := mcpClient(t, server.URL, user.Token)
 	data := callTool(t, session, "list_network_monitors", map[string]any{"system": "user-system-1"})
-	require.Equal(t, float64(200), data["count"])
+	require.Equal(t, json.Number("200"), data["count"])
 	require.Equal(t, true, data["truncated"])
 }
 
@@ -1119,7 +1128,7 @@ func TestMcpListAlertEvents(t *testing.T) {
 	require.Len(t, events, 1)
 	event := events[0].(map[string]any)
 	require.Equal(t, "CPU", event["name"])
-	require.Equal(t, float64(95.5), event["value"])
+	require.Equal(t, json.Number("95.5"), event["value"])
 	// resolved_at stays unset while the event is ongoing
 	require.NotContains(t, event, "resolved_at")
 	// system names resolved at the list level

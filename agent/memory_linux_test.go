@@ -209,6 +209,31 @@ func TestMemoryDetailsInitiallyUseCgroupLimit(t *testing.T) {
 	assert.EqualValues(t, 1000, a.systemDetails.MemoryTotal)
 }
 
+func TestMemoryStatsUseMountedGuestCgroup(t *testing.T) {
+	local := setupMemoryCgroup(t, true)
+	writeMemoryFixture(t, local, true, "100", "1000", "file 0\nshmem 0\n")
+	guest := t.TempDir()
+	const gib = uint64(1 << 30)
+	writeMemoryFixture(t, guest, true, strconv.FormatUint(2*gib, 10), strconv.FormatUint(4*gib, 10),
+		"file "+strconv.FormatUint(gib, 10)+"\nshmem 0\n")
+	original := memoryVirtualMemory
+	t.Cleanup(func() { memoryVirtualMemory = original })
+	memoryVirtualMemory = func() (*mem.VirtualMemoryStat, error) {
+		return &mem.VirtualMemoryStat{Total: 256 * gib, Used: 150 * gib}, nil
+	}
+	t.Setenv("VIAL_AGENT_MEMORY_CGROUP_PATH", guest)
+	t.Setenv("VIAL_AGENT_DOCKER_HOST", "")
+	t.Setenv("VIAL_AGENT_USE_CGROUP", "false")
+	a, err := NewAgent(t.TempDir())
+	require.NoError(t, err)
+	assert.Equal(t, 4*gib, a.systemDetails.MemoryTotal)
+	var stats system.Stats
+	a.updateMemoryStats(&stats)
+	assert.Equal(t, [4]uint64{4 * gib, gib, gib, 0}, stats.MemBytes)
+	assert.Equal(t, float64(25), stats.MemPct)
+	assert.Equal(t, 4*gib, a.systemDetails.MemoryTotal)
+}
+
 // Captured from this container: active file cache made the working-set
 // calculation report ~80 GiB despite only ~17 GiB of anonymous RSS.
 func TestMemoryStatsExcludeActiveFileCache(t *testing.T) {

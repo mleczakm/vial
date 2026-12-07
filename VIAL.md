@@ -6,7 +6,7 @@ top of upstream `main`, with the upstream pull request or issue it comes from. M
 
 ## Merged upstream pull requests
 
-Each is merged unchanged unless noted; Vial resolved conflicts where a PR no longer applied to current Beszel `main`.
+Vial ports these changes from Beszel pull requests, with adaptations where needed for the fork.
 
 | Upstream | Change | Author |
 | --- | --- | --- |
@@ -90,6 +90,16 @@ Each is merged unchanged unless noted; Vial resolved conflicts where a PR no lon
 | [henrygd/beszel#2796](https://github.com/henrygd/beszel/pull/2796) | feat(agent): add TCP connection stats by state and interface (wire keys 107/108) | @svenvg93 |
 | [henrygd/beszel#2814](https://github.com/henrygd/beszel/pull/2814) | feat(charts): retain one-minute maxima across metric charts | @VACInc |
 | [henrygd/beszel#2942](https://github.com/henrygd/beszel/pull/2942) | fix(ui): avoid layout shift when GPU and container tabs load | @svenvg93 |
+| [henrygd/beszel#2977](https://github.com/henrygd/beszel/pull/2977) | Include all reported sensors, including GPUs, in temperature alerts. | @ruanchaves |
+| [henrygd/beszel#2980](https://github.com/henrygd/beszel/pull/2980) | Fall back to the root UI path when `APP_URL` is malformed. | @rasty94 |
+| [henrygd/beszel#2981](https://github.com/henrygd/beszel/pull/2981) | Preserve TLS when the agent's hub URL starts with `wss://`. | @rasty94 |
+| [henrygd/beszel#2982](https://github.com/henrygd/beszel/pull/2982) | Ignore extra filesystems that report zero capacity when evaluating disk alerts. | @rasty94 |
+| [henrygd/beszel#2983](https://github.com/henrygd/beszel/pull/2983) | Verify remote Proxmox HTTPS certificates by default. In Vial, only an explicit `PROXMOX_INSECURE_TLS=true` disables verification for those endpoints. | @rasty94 |
+| [henrygd/beszel#2986](https://github.com/henrygd/beszel/pull/2986) | Show the last recorded Btrfs scrub result and error count in Storage Pools. | @zrajesh |
+| [henrygd/beszel#2987](https://github.com/henrygd/beszel/pull/2987) | Update the MCP Go SDK to 1.9.0. | dependabot |
+| [henrygd/beszel#2995](https://github.com/henrygd/beszel/pull/2995) | Select the 32-bit ARM hub archive on `armv6l` and `armv8l`. | @pcbeingused33 |
+| [henrygd/beszel#2996](https://github.com/henrygd/beszel/pull/2996) | Keep live container charts advancing when containers stop reporting. | @pcbeingused33 |
+| [henrygd/beszel#3001](https://github.com/henrygd/beszel/pull/3001) | Accept padded ICMP echo replies while checking the full request token in Vial's five-ping probes. | @TejasLamba2006 |
 
 ## Fixed upstream issues
 
@@ -145,6 +155,8 @@ Issues in the Beszel tracker that a PR above solves (still open upstream).
 | [henrygd/beszel#2944](https://github.com/henrygd/beszel/issues/2944) | [Bug]: False image update indicator when RepoDigests contains only the platform manifest digest | [#2945](https://github.com/henrygd/beszel/pull/2945) |
 | [henrygd/beszel#2946](https://github.com/henrygd/beszel/issues/2946) | [Bug]: Install on Alpine Linux fail | [#2948](https://github.com/henrygd/beszel/pull/2948) |
 | [henrygd/beszel#2957](https://github.com/henrygd/beszel/issues/2957) | [Bug]: NAT64 addresses let a non-admin notification reach internal IPv4 addresses | [#2958](https://github.com/henrygd/beszel/pull/2958) |
+| [henrygd/beszel#2756](https://github.com/henrygd/beszel/issues/2756) | Show Btrfs scrub status in Storage Pools | [#2986](https://github.com/henrygd/beszel/pull/2986) |
+| [henrygd/beszel#3000](https://github.com/henrygd/beszel/issues/3000) | ICMP monitors report 100% loss for devices that pad echo replies | [#3001](https://github.com/henrygd/beszel/pull/3001) |
 
 ## Fork-only changes
 
@@ -156,6 +168,7 @@ Issues in the Beszel tracker that a PR above solves (still open upstream).
 - `update` commands and the hub's "new version" check use [mleczakm/vial releases](https://github.com/mleczakm/vial/releases).
 - Install scripts and Add System snippets install Vial; Homebrew, Scoop, WinGet and Debian packages are not published.
 - Footer links to Beszel and to [suppi.pl/mleczakm](https://suppi.pl/mleczakm).
+- An agent in Docker can read the LXC guest's RAM limit and usage from an explicitly mounted memory cgroup. [Related Beszel issue #176](https://github.com/henrygd/beszel/issues/176), [original PR #2285](https://github.com/henrygd/beszel/pull/2285)
 - No built-in third-party update mirror: Beszel's `gh.beszel.dev` default is removed. `--china-mirrors` / `--mirror`
   need an explicit proxy you trust (`VIAL_MIRROR_HOST` for `vial` / `vial-agent update`), because a mirror serves
   both the archive and its checksum.

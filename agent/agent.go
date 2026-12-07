@@ -32,9 +32,10 @@ type Agent struct {
 	memCalc                   string                                                // Memory calculation formula
 	forceUseCgroup            bool                                                  // Explicitly use the cgroup mount root for CPU accounting
 	runtimeMemoryTotal        uint64                                                // Memory total reported by the Docker/Podman daemon (0 if unavailable)
+	memoryCgroupPath          string                                                // Optional path to the monitored Linux guest's memory cgroup
 	fsNames                   []string                                              // List of filesystem device names being monitored
 	fsStats                   map[string]*system.FsStats                            // Keeps track of disk stats for each filesystem
-    partitions                []disk.PartitionStat                                  // Disk partitions for device lookup
+	partitions                []disk.PartitionStat                                  // Disk partitions for device lookup
 	diskPrev                  map[uint16]map[string]prevDisk                        // Previous disk I/O counters per cache interval
 	diskBaseline              map[string]prevDisk                                   // Latest disk I/O counters of any interval, seeds a new interval
 	diskUsageCacheDuration    time.Duration                                         // How long to cache disk usage (to avoid waking sleeping disks)
@@ -92,6 +93,7 @@ func NewAgent(dataDir ...string) (agent *Agent, err error) {
 	}
 
 	agent.memCalc, _ = utils.GetEnv("MEM_CALC")
+	agent.memoryCgroupPath, _ = utils.GetEnv("MEMORY_CGROUP_PATH")
 
 	if useCgroup, exists := utils.GetEnv("USE_CGROUP"); exists {
 		agent.forceUseCgroup = useCgroup == "true"

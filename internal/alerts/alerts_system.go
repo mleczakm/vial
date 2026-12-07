@@ -90,7 +90,7 @@ func (am *AlertManager) HandleSystemAlerts(systemRecord *core.Record, data *syst
 		case "Disk":
 			maxUsedPct := data.Info.DiskPct
 			for _, fs := range data.Stats.ExtraFs {
-				if fs == nil {
+				if fs == nil || fs.DiskTotal <= 0 {
 					continue
 				}
 				usedPct := fs.DiskUsed / fs.DiskTotal * 100
@@ -108,10 +108,14 @@ func (am *AlertManager) HandleSystemAlerts(systemRecord *core.Record, data *syst
 			}
 			val = maxUsedPct
 		case "Temperature":
-			if data.Info.DashboardTemp < 1 {
+			// The dashboard may show only the primary sensor and omit GPU temperatures.
+			val = data.Info.DashboardTemp
+			for _, temp := range data.Stats.Temperatures {
+				val = max(val, temp)
+			}
+			if val < 1 {
 				continue
 			}
-			val = data.Info.DashboardTemp
 			unit = celsiusUnit
 		case "LoadAvg1":
 			val = data.Info.LoadAvg[0]

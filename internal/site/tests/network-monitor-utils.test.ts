@@ -14,12 +14,11 @@ mock.module("../src/lib/api", () => ({ pb: { authStore: { isValid: false, record
 
 const { formatBulkMonitorLine, parseBulkMonitorLine } = await import(
 	"../src/components/network-monitors-table/monitor-dialog"
-const { getAvailability, getMonitorStats, mergeMonitorStats, mergeSameTimestamps, withMonitorGaps } = await import(
-	"../src/lib/network-monitor-utils"
 )
 
 const {
 	formatMonitorFields,
+	getAvailability,
 	getMonitorStats,
 	mergeMonitorStats,
 	mergeSameTimestamps,
@@ -178,7 +177,7 @@ describe("bulk monitor rows", () => {
 	})
 
 	test("rejects unquoted status code lists instead of dropping codes", () => {
-		expect(() => parseBulkMonitorLine("https://example.com,http,,,,,200-299,401", 1, "system-b")).toThrow(
+		expect(() => parseBulkMonitorLine("https://example.com,http,,,,,200-299,401,Gateway", 1, "system-b")).toThrow(
 			"Quote comma-separated status codes"
 		)
 	})
@@ -219,19 +218,6 @@ describe("bulk monitor rows", () => {
 	test("rejects malformed quoted rows instead of shifting fields", () => {
 		expect(() => parseMonitorFields('"https://example.com,status,http')).toThrow("Unclosed quoted field")
 		expect(() => parseMonitorFields('"example.com"extra,tcp')).toThrow("Expected comma after quoted field")
-describe("availability", () => {
-	test("weights records by probe count", () => {
-		expect(
-			getAvailability([
-				{ total_count: 10, success_count: 10 },
-				{ total_count: 90, success_count: 80 },
-			])
-		).toBe(90)
-	})
-
-	test("returns null without probes", () => {
-		expect(getAvailability([])).toBeNull()
-		expect(getAvailability([{ total_count: 0, success_count: 0 }])).toBeNull()
 	})
 })
 

@@ -9,7 +9,16 @@ import { $allSystemsById, $allSystemsByName, $chartTime, $containerFilter, $dire
 import { chartTimeData, listen, parseSemVer } from "@/lib/utils"
 import type { ChartData, ContainerStatsRecord, PveGuestStats, PveStatsRecord, SystemDetailsRecord, SystemInfo, SystemRecord, SystemStats, SystemStatsRecord } from "@/types"
 import { $router, navigate } from "../../router"
-import { appendData, cache, getStats, makeContainerData, makeContainerPoint, makePveData, makePvePoint } from "./chart-data"
+import {
+	appendData,
+	appendRealtimePoint,
+	cache,
+	getStats,
+	makeContainerData,
+	makeContainerPoint,
+	makePveData,
+	makePvePoint,
+} from "./chart-data"
 import { selectChartMax } from "./chart-max"
 
 export type SystemData = ReturnType<typeof useSystemData>
@@ -175,14 +184,12 @@ export function useSystemData(id: string) {
 						return
 					}
 					setSystemStats((prev) => appendData(prev, [statsPoint], expectedInterval, 60))
-					if (containerPoint) {
-						setContainerData((prev) => appendData(prev, [containerPoint], expectedInterval, 60))
-					}
-					setPveData((prev) => {
-						if (!pvePoint && !prev.length) return prev
-						// Keep the window moving even when no guests are running.
-						return appendData(prev, [pvePoint ?? makePvePoint(now, [])], expectedInterval, 60)
-					})
+					setContainerData((prev) =>
+						appendRealtimePoint(prev, containerPoint, () => makeContainerPoint(now, []), expectedInterval, 60)
+					)
+					setPveData((prev) =>
+						appendRealtimePoint(prev, pvePoint, () => makePvePoint(now, []), expectedInterval, 60)
+					)
 				},
 				{ query: { system: system.id } }
 			)

@@ -43,7 +43,7 @@ func (a *Agent) updateMemoryStats(stats *system.Stats) {
 	}
 
 	var arcSize uint64
-	metrics, fromCgroup := containerMemoryMetrics(hostTotal, a.forceUseCgroup)
+	metrics, fromCgroup := a.cgroupMemoryMetrics(hostTotal, false)
 	if !fromCgroup {
 		if err != nil {
 			return

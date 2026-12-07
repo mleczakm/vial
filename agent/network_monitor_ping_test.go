@@ -323,7 +323,7 @@ func TestMonitorICMPReplyCorrelation(t *testing.T) {
 				dst = &net.UDPAddr{IP: ip}
 				wrongPeer = &net.UDPAddr{IP: other}
 			}
-			for _, mismatch := range []string{"source", "id", "sequence", "payload", "type", "code", "malformed"} {
+			for _, mismatch := range []string{"source", "id", "sequence", "payload", "truncated", "type", "code", "malformed"} {
 				for _, eventuallyMatches := range []bool{false, true} {
 					ending := "timeout"
 					if eventuallyMatches {
@@ -349,8 +349,11 @@ func TestMonitorICMPReplyCorrelation(t *testing.T) {
 							}
 							require.Equal(t, expectedID, echo.ID)
 							reply := &icmp.Message{Type: family.replyType, Body: echo}
+							originalData := echo.Data
+							echo.Data = append(echo.Data, 0, 0)
 							valid, err := reply.Marshal(nil)
 							require.NoError(t, err)
+							echo.Data = originalData
 							peer := dst
 							switch mismatch {
 							case "source":
@@ -361,6 +364,8 @@ func TestMonitorICMPReplyCorrelation(t *testing.T) {
 								echo.Seq ^= 1
 							case "payload":
 								echo.Data[0] ^= 1
+							case "truncated":
+								echo.Data = echo.Data[:len(echo.Data)-1]
 							case "type":
 								reply.Type = family.echoType
 							case "code":

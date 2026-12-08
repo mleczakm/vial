@@ -84,7 +84,6 @@ export const SelectAvgMax = memo(({ max }: { max: boolean }) => {
 	)
 })
 
-
 export function ChartCard({
 	title,
 	description,
@@ -106,7 +105,10 @@ export function ChartCard({
 	className?: string
 	maxSelectable?: boolean
 }) {
-	const { isIntersecting, ref } = useIntersectionObserver()
+	const { isIntersecting, ref } = useIntersectionObserver({
+		rootMargin: "160px 0px",
+		initialIsIntersecting: typeof IntersectionObserver === "undefined",
+	})
 	const max = useStore($maxValues)
 	const chartTime = useStore($chartTime)
 	const selector = maxSelectable && !["1m", "1h"].includes(chartTime) ? <SelectAvgMax max={max} /> : null
@@ -130,13 +132,33 @@ export function ChartCard({
 					</div>
 				)}
 			</CardHeader>
-			<div className={cn("ps-0 -me-1 -ms-3.5 relative group", legend ? "h-54 md:h-56" : "h-48 md:h-52")}>
-				{
-					<Spinner
-						msg={empty ? t`Waiting for enough records to display` : undefined}
-						className="group-has-[.opacity-100]:invisible duration-100"
-					/>
-				}
+			<div className={cn("ps-0 -me-1 -ms-3.5 relative group/chart", legend ? "h-54 md:h-56" : "h-48 md:h-52")}>
+				<div className="pointer-events-none absolute inset-0 group-has-[[data-chart-ready]]/chart:invisible group-has-[[data-chart-ready]]/chart:opacity-0 motion-safe:transition-[opacity,visibility] motion-safe:duration-200">
+					{empty ? (
+						<Spinner msg={t`Waiting for enough records to display`} />
+					) : (
+						<div
+							data-chart-placeholder
+							aria-hidden="true"
+							className="absolute inset-x-4 top-3 bottom-4 flex flex-col gap-3"
+						>
+							<div className="grid flex-1 grid-rows-4">
+								{[0, 1, 2, 3].map((row) => (
+									<div key={row} className="flex items-start gap-3">
+										<span className="-mt-0.5 h-1 w-6 rounded-full bg-muted-foreground/15" />
+										<span className="flex-1 border-t border-border/60" />
+									</div>
+								))}
+								<div className="ms-9 border-t border-border/60" />
+							</div>
+							<div className="ms-9 flex justify-between">
+								{[0, 1, 2, 3, 4].map((tick) => (
+									<span key={tick} className="h-1 w-7 rounded-full bg-muted-foreground/15" />
+								))}
+							</div>
+						</div>
+					)}
+				</div>
 				{isIntersecting && children}
 			</div>
 		</Card>

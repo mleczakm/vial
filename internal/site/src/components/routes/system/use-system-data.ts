@@ -233,7 +233,7 @@ export function useSystemData(id: string) {
 			orientation: direction === "rtl" ? "right" : "left",
 			agentVersion,
 		}
-	}, [systemStats, containerData, direction, maxValues, chartTime])
+	}, [systemStats, containerData, direction, maxValues, chartTime, agentVersion])
 
 	// Share chart config computation for all container charts
 	const containerChartConfigs = useContainerChartConfigs(containerData)
@@ -273,8 +273,21 @@ export function useSystemData(id: string) {
 			setChartLoading(true)
 		}
 
+		// Show system charts as soon as their own records arrive.
+		const systemStatsRequest = getStats<SystemStatsRecord>("system_stats", systemId, chartTime, cachedSystemStats)
+			.catch(() => [])
+			.then((records) => {
+				if (requestId !== statsRequestId.current) {
+					return
+				}
+
+				const systemData = appendData(cachedSystemStats ?? [], records, expectedInterval, maxPoints)
+				setSystemStats(systemData)
+				return records.length ? systemData : undefined
+			})
+
 		Promise.allSettled([
-			getStats<SystemStatsRecord>("system_stats", systemId, chartTime, cachedSystemStats),
+			systemStatsRequest,
 			getStats<ContainerStatsRecord>("container_stats", systemId, chartTime, cachedContainerData),
 			// skip the request for systems without Proxmox configured
 			system.info?.pvc || cachedPveData?.length
@@ -288,13 +301,11 @@ export function useSystemData(id: string) {
 
 			setChartLoading(false)
 
-			// make new system stats
-			let systemData = (cache.get(ss_cache_key) || []) as SystemStatsRecord[]
-			if (systemStats.status === "fulfilled" && systemStats.value.length) {
-				systemData = appendData(systemData, systemStats.value, expectedInterval, maxPoints)
-				cache.set(ss_cache_key, systemData)
+			// Update the freshness marker after all requests settle so a refresh cannot skip pending charts.
+			if (systemStats.status === "fulfilled" && systemStats.value) {
+				cache.set(ss_cache_key, systemStats.value)
 			}
-			setSystemStats(systemData)
+
 			// make new container stats
 			let containerData = (cache.get(cs_cache_key) || []) as ChartData["containerData"]
 			if (containerStats.status === "fulfilled" && containerStats.value.length) {

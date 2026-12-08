@@ -9,7 +9,7 @@ import {
 	fixedDomainTicks,
 	useXAxis,
 } from "@/components/ui/chart"
-import { chartMargin, cn, formatShortDate } from "@/lib/utils"
+import { chartMargin, formatShortDate } from "@/lib/utils"
 import type { ChartData, SystemStatsRecord } from "@/types"
 import { hasChartValues, useYAxisWidth } from "./hooks"
 import { ChartNoValues } from "./chart-no-values"
@@ -67,7 +67,10 @@ export default function AreaChartDefault({
 	chartProps?: Omit<React.ComponentProps<typeof AreaChart>, "data" | "margin">
 }) {
 	const { yAxisWidth, updateYAxisWidth } = useYAxisWidth()
-	const { isIntersecting, ref } = useIntersectionObserver({ freeze: false })
+	const { isIntersecting, ref } = useIntersectionObserver({
+		freeze: false,
+		initialIsIntersecting: typeof IntersectionObserver === "undefined",
+	})
 	const sourceData = customData ?? chartData.systemStats ?? []
 	const [{ data: displayData, points: displayPoints }, setDisplayed] = useState({
 		data: sourceData,
@@ -129,13 +132,7 @@ export default function AreaChartDefault({
 		// console.log("Rendered", dataPoints?.map((d) => d.label).join(", "), new Date())
 		// }
 		return (
-			<ChartContainer
-				ref={ref}
-				className={cn("h-full w-full absolute aspect-auto bg-card opacity-0 transition-opacity", {
-					"opacity-100": yAxisWidth || hideYAxis,
-					"ps-4": hideYAxis,
-				})}
-			>
+			<ChartContainer ref={ref} ready={yAxisWidth > 0 || hideYAxis} className={hideYAxis ? "ps-4" : undefined}>
 				<AreaChart
 					reverseStackOrder={reverseStackOrder}
 					accessibilityLayer

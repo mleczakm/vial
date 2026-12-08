@@ -1,3 +1,8 @@
+## Vial 0.22.8
+
+- Show system charts as soon as their metrics arrive, while container and Proxmox history loads independently.
+- Show chart placeholders during loading and begin rendering charts just before they scroll into view.
+
 ## Vial 0.22.7
 
 - Let agents running in Docker inside LXC read RAM usage and capacity from a read-only guest cgroup via `VIAL_AGENT_MEMORY_CGROUP_PATH`. [Related issue #176](https://github.com/henrygd/beszel/issues/176), [original PR #2285](https://github.com/henrygd/beszel/pull/2285)

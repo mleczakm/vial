@@ -38,8 +38,9 @@ const ChartContainer = React.forwardRef<
 	React.ComponentProps<"div"> & {
 		// config: ChartConfig
 		children: React.ComponentProps<typeof RechartsPrimitive.ResponsiveContainer>["children"]
+		ready: boolean
 	}
->(({ id, className, children, ...props }, ref) => {
+>(({ id, className, children, ready, ...props }, ref) => {
 	const uniqueId = React.useId()
 	const chartId = `chart-${id || uniqueId.replace(/:/g, "")}`
 	const containerRef = React.useRef<HTMLDivElement>(null)
@@ -76,8 +77,11 @@ const ChartContainer = React.forwardRef<
 		//</ChartContext.Provider>
 		<div
 			data-chart={chartId}
+			data-chart-ready={ready || undefined}
 			ref={containerRef}
 			className={cn(
+				"absolute inset-0 bg-card motion-safe:starting:opacity-0 motion-safe:transition-opacity motion-safe:duration-200 motion-safe:ease-out",
+				!ready && "pointer-events-none opacity-0",
 				"text-xs [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-hidden [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-radial-bar-background-sector]:fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted [&_.recharts-reference-line-line]:stroke-border [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-sector]:outline-hidden [&_.recharts-surface]:outline-hidden",
 				className
 			)}

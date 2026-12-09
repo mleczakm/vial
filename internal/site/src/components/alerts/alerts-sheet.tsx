@@ -552,7 +552,7 @@ export function AlertContent({
 											<SelectContent>
 												{durationUnits.map(({ unit }, i) => (
 													<SelectItem key={unit} value={String(i)}>
-														{unit}
+														<DurationUnitLabel unit={unit} value={2} />
 													</SelectItem>
 												))}
 											</SelectContent>

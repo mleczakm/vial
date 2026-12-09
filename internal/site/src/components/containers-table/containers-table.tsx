@@ -37,6 +37,7 @@ import { LogsDisplay, LogsFullscreenDialog, LogsIconButton, LogsTimestampToggle 
 import { getLogDecorations } from "@/lib/logs"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ContainerCharts } from "./container-charts"
+import { mergeContainerRecords } from "./container-records"
 
 const syntaxTheme = "github-dark-dimmed"
 
@@ -77,32 +78,7 @@ export default function ContainersTable({ systemId }: { systemId?: string }) {
 					requestKey: `containers-${systemId ?? "all"}`,
 				})
 				.then(({ items }) => {
-					if (items.length === 0) {
-						setData((curItems) => {
-							if (systemId) {
-								return curItems?.filter((item) => item.system !== systemId) ?? []
-							}
-							return []
-						})
-						return
-					}
-					setData((curItems) => {
-						const lastUpdated = Math.max(items[0].updated, items.at(-1)?.updated ?? 0)
-						const containerIds = new Set()
-						const newItems: ContainerRecord[] = []
-						for (const item of items) {
-							if (Math.abs(lastUpdated - item.updated) < 70_000) {
-								containerIds.add(item.id)
-								newItems.push(item)
-							}
-						}
-						for (const item of curItems ?? []) {
-							if (!containerIds.has(item.id) && lastUpdated - item.updated < 70_000) {
-								newItems.push(item)
-							}
-						}
-						return newItems
-					})
+					setData((previous) => mergeContainerRecords(previous ?? [], items, systemId))
 				})
 				.catch((e) => {
 					if (!e?.isAbort) console.error(e)

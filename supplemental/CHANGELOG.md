@@ -1,3 +1,14 @@
+## Vial 0.22.9
+
+- Keep current containers visible after a page refresh when records arrive out of order or systems report at different times. [PR #3010](https://github.com/henrygd/beszel/pull/3010), [issue #3006](https://github.com/henrygd/beszel/issues/3006)
+- Average each temperature and fan sensor over the samples that reported it. This applies to newly aggregated history. [PR #3005](https://github.com/henrygd/beszel/pull/3005)
+- Keep AMD GPU monitoring active after intermittent rocm-smi failures. Polling stops after consecutive attempts return no usable data. [PR #3008](https://github.com/henrygd/beszel/pull/3008)
+- Clear per-interface byte rates when the agent rejects a bandwidth sample, while preserving cumulative byte counters. [PR #3009](https://github.com/henrygd/beszel/pull/3009)
+- Include the sensor, filesystem, or storage pool name in one-minute temperature and disk notifications. [Upstream commit 1e49d44e](https://github.com/henrygd/beszel/commit/1e49d44ea18925b92628283b1f5f4bbbfd245c88)
+- Show running Btrfs scrubs and their estimated progress when the agent can read the scrub status file. An interrupted scrub ages out after one minute. [Upstream commit c2ec582e](https://github.com/henrygd/beszel/commit/c2ec582e568afdf31258988ad718e61aee875538)
+- Translate the units in the package-update alert duration selector. [PR #2698](https://github.com/henrygd/beszel/pull/2698)
+- Update Go dependencies, including PocketBase 0.43.1, dbx 1.14.0, and SQLite driver 1.64.0. OAuth2 sign-in now asks for confirmation if the client IP address changes during the redirect. [Upstream commit cfb4d830](https://github.com/henrygd/beszel/commit/cfb4d830e6b0d65f3941c4e3427984e1739869c8)
+
 ## Vial 0.22.8
 
 - Show system charts as soon as their metrics arrive, while container and Proxmox history loads independently.

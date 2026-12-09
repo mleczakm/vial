@@ -85,7 +85,7 @@ Vial ports these changes from Beszel pull requests, with adaptations where neede
 | [henrygd/beszel#2546](https://github.com/henrygd/beszel/pull/2546) | fix(alerts): resolve stuck status alerts on next update; add option to keep resolved alerts until dismissed | @VACInc |
 | [henrygd/beszel#2601](https://github.com/henrygd/beszel/pull/2601) | fix(hub): show update counts for offline systems | @JimmyLiuJia |
 | [henrygd/beszel#2696](https://github.com/henrygd/beszel/pull/2696) | feat: detect when a system reboot is required (wire key 106) | @svenvg93 |
-| [henrygd/beszel#2698](https://github.com/henrygd/beszel/pull/2698) | feat(alerts): add package updates alerts | @gzju |
+| [henrygd/beszel#2698](https://github.com/henrygd/beszel/pull/2698) | feat(alerts): add package updates alerts and localize the duration selector | @gzju |
 | [henrygd/beszel#2723](https://github.com/henrygd/beszel/pull/2723) | feat(site): show network monitor uptime percentage for 24h and 30d | @NiWe03 |
 | [henrygd/beszel#2796](https://github.com/henrygd/beszel/pull/2796) | feat(agent): add TCP connection stats by state and interface (wire keys 107/108) | @svenvg93 |
 | [henrygd/beszel#2814](https://github.com/henrygd/beszel/pull/2814) | feat(charts): retain one-minute maxima across metric charts | @VACInc |
@@ -100,6 +100,10 @@ Vial ports these changes from Beszel pull requests, with adaptations where neede
 | [henrygd/beszel#2995](https://github.com/henrygd/beszel/pull/2995) | Select the 32-bit ARM hub archive on `armv6l` and `armv8l`. | @pcbeingused33 |
 | [henrygd/beszel#2996](https://github.com/henrygd/beszel/pull/2996) | Keep live container charts advancing when containers stop reporting. | @pcbeingused33 |
 | [henrygd/beszel#3001](https://github.com/henrygd/beszel/pull/3001) | Accept padded ICMP echo replies while checking the full request token in Vial's five-ping probes. | @TejasLamba2006 |
+| [henrygd/beszel#3005](https://github.com/henrygd/beszel/pull/3005) | Average each temperature and fan sensor over the samples that include it. | @farisbasha |
+| [henrygd/beszel#3008](https://github.com/henrygd/beszel/pull/3008) | Keep polling AMD GPUs after intermittent rocm-smi failures. | @gadgilrajeev |
+| [henrygd/beszel#3009](https://github.com/henrygd/beszel/pull/3009) | Clear per-interface byte rates when a bandwidth sample is rejected. Preserve cumulative byte counters. | @gadgilrajeev |
+| [henrygd/beszel#3010](https://github.com/henrygd/beszel/pull/3010) | Filter stale containers using the newest report from each container’s own system. | @svenvg93 |
 
 ## Fixed upstream issues
 
@@ -157,6 +161,7 @@ Issues in the Beszel tracker that a PR above solves (still open upstream).
 | [henrygd/beszel#2957](https://github.com/henrygd/beszel/issues/2957) | [Bug]: NAT64 addresses let a non-admin notification reach internal IPv4 addresses | [#2958](https://github.com/henrygd/beszel/pull/2958) |
 | [henrygd/beszel#2756](https://github.com/henrygd/beszel/issues/2756) | Show Btrfs scrub status in Storage Pools | [#2986](https://github.com/henrygd/beszel/pull/2986) |
 | [henrygd/beszel#3000](https://github.com/henrygd/beszel/issues/3000) | ICMP monitors report 100% loss for devices that pad echo replies | [#3001](https://github.com/henrygd/beszel/pull/3001) |
+| [henrygd/beszel#3006](https://github.com/henrygd/beszel/issues/3006) | All Containers hides current containers after a page refresh | [#3010](https://github.com/henrygd/beszel/pull/3010) |
 
 ## Fork-only changes
 

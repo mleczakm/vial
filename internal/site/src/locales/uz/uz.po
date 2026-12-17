@@ -99,6 +99,14 @@ msgid "{min, plural, one {minute} other {minutes}}"
 msgstr "{min, plural, one {daqiqa} other {daqiqa}}"
 
 #: src/components/systems-table/systems-table-columns.tsx
+msgid "{n, plural, one {# container with issues} other {# containers with issues}}"
+msgstr ""
+
+#: src/components/systems-table/systems-table-columns.tsx
+msgid "{n, plural, one {# container} other {# containers}}"
+msgstr ""
+
+#: src/components/systems-table/systems-table-columns.tsx
 msgid "{numFailed, plural, one {# failed service} other {# failed services}}"
 msgstr "{numFailed, plural, one {# ta xizmat ishlamayapti} other {# ta xizmat ishlamayapti}}"
 
@@ -748,6 +756,7 @@ msgid "Container Health"
 msgstr "Konteyner holati"
 
 #: src/components/routes/system.tsx
+#: src/components/systems-table/systems-table-columns.tsx
 msgid "Containers"
 msgstr "Konteynerlar"
 
@@ -1564,7 +1573,7 @@ msgstr "Rad etgunimcha saqlash"
 msgid "Language"
 msgstr "Til"
 
-#. Column header for last updated timestamp
+#. Column header for the last agent report
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Last Seen"
 msgstr "Oxirgi marta ko'rilgan"

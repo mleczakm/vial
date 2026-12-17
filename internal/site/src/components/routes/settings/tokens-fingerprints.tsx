@@ -66,6 +66,7 @@ const SettingsFingerprintsPage = memo(() => {
 
 	// Subscribe to fingerprint updates
 	useEffect(() => {
+		let disposed = false
 		let unsubscribe: (() => void) | undefined
 		;(async () => {
 			// subscribe to fingerprint updates
@@ -92,9 +93,14 @@ const SettingsFingerprintsPage = memo(() => {
 				},
 				pbFingerprintOptions
 			)
+			// the component may unmount before subscribe() resolves
+			if (disposed) unsubscribe()
 		})()
 		// unsubscribe on unmount
-		return () => unsubscribe?.()
+		return () => {
+			disposed = true
+			unsubscribe?.()
+		}
 	}, [])
 
 	// Update token map whenever fingerprints change

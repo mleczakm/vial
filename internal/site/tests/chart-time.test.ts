@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, mock, test } from "bun:test"
+import { clipChartSamples } from "../src/components/charts/chart-samples"
 import type { UserSettings } from "../src/types"
 
 // lib/api needs a browser and the lingui macro transform, and stores only uses pb for the auth record
@@ -7,6 +8,17 @@ mock.module("../src/lib/api", () => ({ pb: { authStore: { isValid: false, record
 const { $chartTime, $userSettings, defaultChartTime, getUserChartTime, hydrateUserSettings } = await import(
 	"../src/lib/stores"
 )
+
+test("offscreen samples are excluded from the visible chart data", () => {
+	const data = [
+		{ created: 1, value: 500 },
+		{ created: 2, value: 10 },
+		{ created: 3, value: 12 },
+	]
+	expect(clipChartSamples(data, 2)).toEqual(data.slice(1))
+	expect(clipChartSamples(data, 4)).toEqual([])
+	expect(clipChartSamples(data, 1)).toBe(data)
+})
 
 describe("chart time from user settings", () => {
 	beforeEach(() => {

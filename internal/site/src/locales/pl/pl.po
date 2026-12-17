@@ -99,6 +99,14 @@ msgid "{min, plural, one {minute} other {minutes}}"
 msgstr "{min, plural, one {minuta} few {minuty} many {minut} other {minuty}}"
 
 #: src/components/systems-table/systems-table-columns.tsx
+msgid "{n, plural, one {# container with issues} other {# containers with issues}}"
+msgstr "{n, plural, one {# kontener z problemem} few {# kontenery z problemami} many {# kontenerów z problemami} other {# kontenera z problemami}}"
+
+#: src/components/systems-table/systems-table-columns.tsx
+msgid "{n, plural, one {# container} other {# containers}}"
+msgstr "{n, plural, one {# kontener} few {# kontenery} many {# kontenerów} other {# kontenera}}"
+
+#: src/components/systems-table/systems-table-columns.tsx
 msgid "{numFailed, plural, one {# failed service} other {# failed services}}"
 msgstr "{numFailed, plural, one {# usługa zakończona błędem} few {# usługi zakończone błędem} many {# usług zakończonych błędem} other {# usługi zakończonej błędem}}"
 
@@ -748,6 +756,7 @@ msgid "Container Health"
 msgstr "Kondycja kontenera"
 
 #: src/components/routes/system.tsx
+#: src/components/systems-table/systems-table-columns.tsx
 msgid "Containers"
 msgstr "Kontenery"
 
@@ -1564,7 +1573,7 @@ msgstr "Zachowaj do czasu odrzucenia"
 msgid "Language"
 msgstr "Język"
 
-#. Column header for last updated timestamp
+#. Column header for the last agent report
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Last Seen"
 msgstr "Ostatnio widziany"

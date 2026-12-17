@@ -62,6 +62,7 @@ export default function AlertsHistoryDataTable() {
 	const { pagination, onPaginationChange } = usePagination()
 
 	useEffect(() => {
+		let disposed = false
 		let unsubscribe: (() => void) | undefined
 		const pbOptions = {
 			expand: "system",
@@ -92,9 +93,14 @@ export default function AlertsHistoryDataTable() {
 				},
 				pbOptions
 			)
+			// the component may unmount before subscribe() resolves
+			if (disposed) unsubscribe()
 		})()
 		// Unsubscribe on unmount
-		return () => unsubscribe?.()
+		return () => {
+			disposed = true
+			unsubscribe?.()
+		}
 	}, [])
 
 	const table = useReactTable({

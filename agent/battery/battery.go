@@ -2,6 +2,7 @@
 package battery
 
 import (
+	"bytes"
 	"errors"
 	"sort"
 	"strconv"
@@ -40,11 +41,24 @@ func normalizeBatteries(batteries []Battery) []Battery {
 		if name == "" {
 			name = "Battery " + strconv.Itoa(i+1)
 		}
-		nameCounts[name]++
-		if nameCounts[name] > 1 {
-			name += " (" + strconv.Itoa(nameCounts[name]) + ")"
-		}
 		batteries[i].Name = name
+		nameCounts[name] = 0
+	}
+	for i := range batteries {
+		name := batteries[i].Name
+		count := nameCounts[name] + 1
+		if count > 1 {
+			for {
+				candidate := name + " (" + strconv.Itoa(count) + ")"
+				if _, exists := nameCounts[candidate]; !exists {
+					nameCounts[candidate] = 1
+					batteries[i].Name = candidate
+					break
+				}
+				count++
+			}
+		}
+		nameCounts[name] = count
 	}
 	return batteries
 }
@@ -70,4 +84,16 @@ func Primary(batteries []Battery) (Battery, bool) {
 		return a.Name < b.Name
 	})
 	return ordered[0], true
+}
+
+// sanitizeXML blanks out characters that would fail the plist decode. Chargers
+// can report a serial with raw control characters or invalid UTF-8 (#3016).
+func sanitizeXML(b []byte) []byte {
+	return bytes.Map(func(r rune) rune {
+		switch {
+		case r == '\t', r == '\n', r == '\r', r >= 0x20 && r <= 0xD7FF, r >= 0xE000 && r <= 0xFFFD, r >= 0x10000:
+			return r
+		}
+		return ' '
+	}, b)
 }

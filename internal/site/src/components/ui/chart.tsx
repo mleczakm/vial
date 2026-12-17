@@ -485,7 +485,7 @@ function getPayloadConfigFromPayload(config: ChartConfig, payload: unknown, key:
 }
 
 interface XAxisData {
-	el: React.ReactElement
+	el: React.ReactElement<{ domain: [number, number] }>
 	domain: [number, number]
 }
 

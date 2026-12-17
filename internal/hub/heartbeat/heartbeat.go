@@ -6,7 +6,9 @@ package heartbeat
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"net"
 	"net/http"
 	"net/url"
 	"strconv"
@@ -171,6 +173,8 @@ func (hb *Heartbeat) send() error {
 	}
 
 	if err != nil {
+		// The request parser may include parts of the configured URL in errors.
+		err = errors.New("invalid heartbeat URL")
 		hb.app.Logger().Error("Heartbeat: failed to create request", "err", err)
 		return err
 	}
@@ -179,7 +183,13 @@ func (hb *Heartbeat) send() error {
 
 	resp, err := hb.client.Do(req)
 	if err != nil {
-		hb.app.Logger().Error("Heartbeat: request failed", "url", sanitizeHeartbeatURL(hb.config.URL), "err", err)
+		// Transport and redirect errors can both contain URLs with credentials.
+		if timeout, ok := errors.AsType[net.Error](err); ok && timeout.Timeout() {
+			err = errors.New("heartbeat request timed out")
+		} else {
+			err = errors.New("heartbeat request failed")
+		}
+		hb.app.Logger().Error(err.Error(), "url", sanitizeHeartbeatURL(hb.config.URL))
 		return err
 	}
 	defer resp.Body.Close()

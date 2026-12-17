@@ -1,3 +1,18 @@
+## Vial 0.22.10
+
+- Apply the hub's configured default role to new OAuth users. Existing users keep their assigned roles. [Upstream commit acef4e3d](https://github.com/henrygd/beszel/commit/acef4e3da996a5b599c302e1d5686f8b08c874e5)
+- Enforce `EXCLUDE_CONTAINERS` when the agent serves logs or inspection details. Omit health alert log excerpts when `CONTAINER_DETAILS=false`. [PR #3060](https://github.com/henrygd/beszel/pull/3060), [issue #3059](https://github.com/henrygd/beszel/issues/3059), [PR #3027](https://github.com/henrygd/beszel/pull/3027)
+- Keep heartbeat URLs out of request and redirect errors. [PR #3035](https://github.com/henrygd/beszel/pull/3035), [issue #3034](https://github.com/henrygd/beszel/issues/3034)
+- Prefer hybrid post-quantum SSH key exchange with peers that support it. Older agents and hubs can still negotiate Curve25519. [PR #3055](https://github.com/henrygd/beszel/pull/3055), [issue #2975](https://github.com/henrygd/beszel/issues/2975)
+- Show when the hub last received an agent report, even after the system goes offline or is paused. The hub starts recording this timestamp with the first report after upgrade. [PR #2000](https://github.com/henrygd/beszel/pull/2000), [issue #836](https://github.com/henrygd/beszel/issues/836), [issue #1876](https://github.com/henrygd/beszel/issues/1876)
+- Add an optional Containers column to All Systems with totals and a count of unhealthy or crashed containers. [PR #2125](https://github.com/henrygd/beszel/pull/2125), [issue #2124](https://github.com/henrygd/beszel/issues/2124)
+- Show isolated area-chart samples and keep data outside the displayed time range from skewing line and area chart scales. [PR #3021](https://github.com/henrygd/beszel/pull/3021), [PR #3042](https://github.com/henrygd/beszel/pull/3042)
+- Clean up realtime subscriptions when a settings or SMART view closes before its subscription is ready. [PR #3037](https://github.com/henrygd/beszel/pull/3037)
+- Retry failed ZFS detail reads after an agent reconnects over WebSocket. [PR #3036](https://github.com/henrygd/beszel/pull/3036)
+- Keep DNF package update counts available from readable repositories when a repository fails to load. [PR #3014](https://github.com/henrygd/beszel/pull/3014), [issue #2928](https://github.com/henrygd/beszel/issues/2928)
+- Keep macOS battery readings when a charger reports invalid XML characters, and give every battery a distinct display name when names collide. [PR #3017](https://github.com/henrygd/beszel/pull/3017), [issue #3016](https://github.com/henrygd/beszel/issues/3016), [PR #3023](https://github.com/henrygd/beszel/pull/3023)
+- Add a container state filter and expose phased package update counts in MCP. [PR #3031](https://github.com/henrygd/beszel/pull/3031)
+
 ## Vial 0.22.9
 
 - Keep current containers visible after a page refresh when records arrive out of order or systems report at different times. [PR #3010](https://github.com/henrygd/beszel/pull/3010), [issue #3006](https://github.com/henrygd/beszel/issues/3006)

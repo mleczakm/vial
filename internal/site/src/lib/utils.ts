@@ -587,10 +587,9 @@ export function secondsToUptimeString(seconds: number): string {
  * @param timestamp - ISO timestamp string
  * @returns Relative time string
  */
-export function formatRelativeTime(timestamp: string): string {
+export function formatRelativeTime(timestamp: string, now = Date.now()): string {
 	const date = new Date(timestamp)
-	const now = new Date()
-	const diffMs = now.getTime() - date.getTime()
+	const diffMs = now - date.getTime()
 	const diffSeconds = Math.floor(diffMs / 1000)
 	const diffMinutes = Math.floor(diffSeconds / 60)
 	const diffHours = Math.floor(diffMinutes / 60)

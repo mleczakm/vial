@@ -13,6 +13,8 @@ import { chartMargin, formatShortDate } from "@/lib/utils"
 import type { ChartData, SystemStatsRecord } from "@/types"
 import { hasChartValues, useYAxisWidth } from "./hooks"
 import { ChartNoValues } from "./chart-no-values"
+import { clipChartSamples } from "./chart-samples"
+import { isolatedDot } from "./isolated-dot"
 import type { AxisDomain } from "recharts/types/util/types"
 import { useIntersectionObserver } from "@/lib/use-intersection-observer"
 
@@ -114,18 +116,20 @@ export default function AreaChartDefault({
 					stackId={dataPoint.stackId}
 					order={dataPoint.order || i}
 					activeDot={dataPoint.activeDot ?? true}
+					dot={isolatedDot}
 				/>
 			)
 		})
 	}, [areasKey, displayMaxToggled])
 
 	const XAxis = useXAxis(chartData.chartTime, displayData.at(-1)?.created)
+	const visibleData = useMemo(() => clipChartSamples(displayData, XAxis?.props.domain[0]), [displayData, XAxis])
 
 	return useMemo(() => {
 		if (displayData.length === 0) {
 			return null
 		}
-		if (!hasChartValues(displayData, displayPoints)) {
+		if (!hasChartValues(visibleData, displayPoints)) {
 			return <ChartNoValues ref={ref} />
 		}
 		// if (logRender) {
@@ -136,7 +140,7 @@ export default function AreaChartDefault({
 				<AreaChart
 					reverseStackOrder={reverseStackOrder}
 					accessibilityLayer
-					data={displayData}
+					data={visibleData}
 					margin={hideYAxis ? { ...chartMargin, left: 5 } : chartMargin}
 					{...chartProps}
 				>
@@ -175,5 +179,5 @@ export default function AreaChartDefault({
 				</AreaChart>
 			</ChartContainer>
 		)
-	}, [displayData, yAxisWidth, filter, Areas, XAxis, domain])
+	}, [displayData.length, visibleData, yAxisWidth, filter, Areas, XAxis, domain])
 }

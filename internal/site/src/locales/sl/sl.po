@@ -99,6 +99,14 @@ msgid "{min, plural, one {minute} other {minutes}}"
 msgstr "{min, plural, one {minuta} two {minuti} few {minute} other {minut}}"
 
 #: src/components/systems-table/systems-table-columns.tsx
+msgid "{n, plural, one {# container with issues} other {# containers with issues}}"
+msgstr ""
+
+#: src/components/systems-table/systems-table-columns.tsx
+msgid "{n, plural, one {# container} other {# containers}}"
+msgstr ""
+
+#: src/components/systems-table/systems-table-columns.tsx
 msgid "{numFailed, plural, one {# failed service} other {# failed services}}"
 msgstr "{numFailed, plural, one {# neuspela storitev} two {# neuspeli storitvi} few {# neuspele storitve} other {# neuspelih storitev}}"
 
@@ -748,6 +756,7 @@ msgid "Container Health"
 msgstr "Zdravje vsebnika"
 
 #: src/components/routes/system.tsx
+#: src/components/systems-table/systems-table-columns.tsx
 msgid "Containers"
 msgstr "Vsebniki"
 
@@ -1564,7 +1573,7 @@ msgstr "Obdrži, dokler ga ne opustim"
 msgid "Language"
 msgstr "Jezik"
 
-#. Column header for last updated timestamp
+#. Column header for the last agent report
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Last Seen"
 msgstr "Nazadnje viden"

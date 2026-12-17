@@ -1,7 +1,7 @@
 # What Vial adds to Beszel
 
 Vial is a fork of [Beszel](https://github.com/henrygd/beszel). This file lists every change Vial carries on
-top of upstream `main`, with the upstream pull request or issue it comes from. Migration from Beszel is 1:1
+top of upstream `main`, with links to the relevant pull requests, issues, and commits. Migration from Beszel is 1:1
 (see [readme.md](readme.md)).
 
 ## Merged upstream pull requests
@@ -104,10 +104,25 @@ Vial ports these changes from Beszel pull requests, with adaptations where neede
 | [henrygd/beszel#3008](https://github.com/henrygd/beszel/pull/3008) | Keep polling AMD GPUs after intermittent rocm-smi failures. | @gadgilrajeev |
 | [henrygd/beszel#3009](https://github.com/henrygd/beszel/pull/3009) | Clear per-interface byte rates when a bandwidth sample is rejected. Preserve cumulative byte counters. | @gadgilrajeev |
 | [henrygd/beszel#3010](https://github.com/henrygd/beszel/pull/3010) | Filter stale containers using the newest report from each container’s own system. | @svenvg93 |
+| [henrygd/beszel#2000](https://github.com/henrygd/beszel/pull/2000) | Base the existing Last Seen column on the last report stored by the hub, including for paused systems. | @svenvg93 |
+| [henrygd/beszel#2125](https://github.com/henrygd/beszel/pull/2125) | Add an optional Containers column with a count of unhealthy or crashed containers. Keep Vial's numeric container count for existing clients. | @jk779 |
+| [henrygd/beszel#3014](https://github.com/henrygd/beszel/pull/3014) | Keep reporting DNF package updates from readable repositories when some cannot be loaded. | @zxcOvosh |
+| [henrygd/beszel#3017](https://github.com/henrygd/beszel/pull/3017) | Keep collecting macOS battery data when the plist contains invalid XML characters. | @santhiprakash |
+| [henrygd/beszel#3021](https://github.com/henrygd/beszel/pull/3021) | Show isolated samples in area charts as well as line charts. | @svenvg93 |
+| [henrygd/beszel#3023](https://github.com/henrygd/beszel/pull/3023) | Keep every battery reading when names collide with generated suffixes. | @Manoj7ar |
+| [henrygd/beszel#3027](https://github.com/henrygd/beszel/pull/3027) | Omit Docker log excerpts from health alerts when `CONTAINER_DETAILS=false`. | @rasty94 |
+| [henrygd/beszel#3031](https://github.com/henrygd/beszel/pull/3031) | Expose container states and phased package updates through MCP. | @svenvg93 |
+| [henrygd/beszel#3035](https://github.com/henrygd/beszel/pull/3035) | Return safe heartbeat errors, including when a redirect fails. | @ngoc-quoc-huynh |
+| [henrygd/beszel#3036](https://github.com/henrygd/beszel/pull/3036) | Retry failed ZFS fetches after a WebSocket reconnect. | @krapplehu |
+| [henrygd/beszel#3037](https://github.com/henrygd/beszel/pull/3037) | Close realtime subscriptions that finish opening after the component unmounts. | @rasty94 |
+| [henrygd/beszel#3042](https://github.com/henrygd/beszel/pull/3042) | Scale line and area charts using samples in the visible time range. | @hfatih |
+| [henrygd/beszel#3055](https://github.com/henrygd/beszel/pull/3055) | Prefer hybrid post-quantum SSH key exchange and keep Curve25519 available for older peers. | @pqshift |
+| [henrygd/beszel#3060](https://github.com/henrygd/beszel/pull/3060) | Enforce Docker container exclusions in agent log and inspect requests, alongside Vial's existing hub-side container scope. | @lumpenop |
+| [Upstream commit acef4e3d](https://github.com/henrygd/beszel/commit/acef4e3da996a5b599c302e1d5686f8b08c874e5) | Enforce the configured default role when registering an OAuth user. | @henrygd |
 
 ## Fixed upstream issues
 
-Issues in the Beszel tracker that a PR above solves (still open upstream).
+Issues in the Beszel tracker addressed by the ports above.
 
 | Upstream | Issue | Solved by |
 | --- | --- | --- |
@@ -162,6 +177,14 @@ Issues in the Beszel tracker that a PR above solves (still open upstream).
 | [henrygd/beszel#2756](https://github.com/henrygd/beszel/issues/2756) | Show Btrfs scrub status in Storage Pools | [#2986](https://github.com/henrygd/beszel/pull/2986) |
 | [henrygd/beszel#3000](https://github.com/henrygd/beszel/issues/3000) | ICMP monitors report 100% loss for devices that pad echo replies | [#3001](https://github.com/henrygd/beszel/pull/3001) |
 | [henrygd/beszel#3006](https://github.com/henrygd/beszel/issues/3006) | All Containers hides current containers after a page refresh | [#3010](https://github.com/henrygd/beszel/pull/3010) |
+| [henrygd/beszel#836](https://github.com/henrygd/beszel/issues/836) | Show the time of the last agent report for offline systems | [#2000](https://github.com/henrygd/beszel/pull/2000) |
+| [henrygd/beszel#1876](https://github.com/henrygd/beszel/issues/1876) | Show the last report time in the dashboard | [#2000](https://github.com/henrygd/beszel/pull/2000) |
+| [henrygd/beszel#2124](https://github.com/henrygd/beszel/issues/2124) | Show container counts in the Systems overview | [#2125](https://github.com/henrygd/beszel/pull/2125) |
+| [henrygd/beszel#2928](https://github.com/henrygd/beszel/issues/2928) | DNF package updates unavailable when a repository cannot be read | [#3014](https://github.com/henrygd/beszel/pull/3014) |
+| [henrygd/beszel#2975](https://github.com/henrygd/beszel/issues/2975) | Prefer hybrid post-quantum SSH key exchange | [#3055](https://github.com/henrygd/beszel/pull/3055) |
+| [henrygd/beszel#3016](https://github.com/henrygd/beszel/issues/3016) | macOS battery readings lost when the charger returns invalid XML | [#3017](https://github.com/henrygd/beszel/pull/3017) |
+| [henrygd/beszel#3034](https://github.com/henrygd/beszel/issues/3034) | Heartbeat errors can expose the ping URL | [#3035](https://github.com/henrygd/beszel/pull/3035) |
+| [henrygd/beszel#3059](https://github.com/henrygd/beszel/issues/3059) | Apply container exclusions to log and inspect requests | [#2973](https://github.com/henrygd/beszel/pull/2973), [#3060](https://github.com/henrygd/beszel/pull/3060) |
 
 ## Fork-only changes
 

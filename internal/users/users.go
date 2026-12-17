@@ -45,6 +45,10 @@ func (um *UserManager) InitializeOAuthUserRole(e *core.RecordAuthWithOAuth2Reque
 		if e.CreateData == nil {
 			e.CreateData = make(map[string]any)
 		}
+		// Only the hub may set the role for a new OAuth user.
+		delete(e.CreateData, "+role")
+		delete(e.CreateData, "role+")
+		delete(e.CreateData, "role-")
 		e.CreateData["role"] = oauthDefaultRole(e.App)
 	}
 	return e.Next()

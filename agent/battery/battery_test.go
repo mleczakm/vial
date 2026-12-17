@@ -6,6 +6,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"howett.net/plist"
 )
 
 func TestPrimarySelection(t *testing.T) {
@@ -35,6 +36,25 @@ func TestNormalizeBatteriesFallbackNames(t *testing.T) {
 	assert.Equal(t, []string{"Battery 1", "Battery 2", "Mouse", "Mouse (2)"}, []string{bats[0].Name, bats[1].Name, bats[2].Name, bats[3].Name})
 }
 
+func TestNormalizeBatteriesDisambiguatesExistingSuffixes(t *testing.T) {
+	bats := normalizeBatteries([]Battery{
+		{Name: "Mouse", Percent: 80},
+		{Name: "Mouse", Percent: 50},
+		{Name: " Mouse (2) ", Percent: 25},
+		{Name: "Mouse", Percent: 10},
+	})
+	levels := make(map[string]uint8, len(bats))
+	for _, b := range bats {
+		levels[b.Name] = b.Percent
+	}
+	assert.Equal(t, map[string]uint8{
+		"Mouse":     80,
+		"Mouse (2)": 25,
+		"Mouse (3)": 50,
+		"Mouse (4)": 10,
+	}, levels)
+}
+
 func TestNormalizeBatteriesStripsInvalidUTF8(t *testing.T) {
 	// Firmware occasionally reports names that are not valid UTF-8 (a ThinkPad
 	// reporting "LNV-5B11K63024@\xd0" in model_name is a real example).
@@ -45,4 +65,25 @@ func TestNormalizeBatteriesStripsInvalidUTF8(t *testing.T) {
 	for _, b := range bats {
 		assert.True(t, utf8.ValidString(b.Name))
 	}
+}
+
+// A charger serial with invalid XML bytes must not fail the whole decode (#3016).
+func TestSanitizeXML(t *testing.T) {
+	doc := []byte(`<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<array>
+	<dict>
+		<key>SerialString</key>
+		<string>PD` + "\x0e\x1b\xf8\uffff" + `</string>
+		<key>CurrentCapacity</key>
+		<integer>83</integer>
+	</dict>
+</array>
+</plist>`)
+
+	var decoded []struct{ CurrentCapacity int }
+	_, err := plist.Unmarshal(sanitizeXML(doc), &decoded)
+	require.NoError(t, err)
+	require.Len(t, decoded, 1)
+	assert.Equal(t, 83, decoded[0].CurrentCapacity)
 }

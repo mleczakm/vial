@@ -13,6 +13,8 @@ import { chartMargin, formatShortDate } from "@/lib/utils"
 import type { ChartOptions, SystemStatsRecord } from "@/types"
 import { hasChartValues, useYAxisWidth } from "./hooks"
 import { ChartNoValues } from "./chart-no-values"
+import { clipChartSamples } from "./chart-samples"
+import { isolatedDot } from "./isolated-dot"
 import type { AxisDomain } from "recharts/types/util/types"
 import { useIntersectionObserver } from "@/lib/use-intersection-observer"
 
@@ -28,28 +30,6 @@ export type DataPoint<T = SystemStatsRecord> = {
 	/** Which Y axis this series plots against. Defaults to "left". */
 	yAxisId?: "left" | "right"
 	strokeDasharray?: string
-}
-
-type IsolatedDotProps = {
-	key: string
-	cx: number
-	cy: number
-	stroke: string
-	index: number
-	points: { value: unknown }[]
-}
-
-const hasValue = (point?: { value: unknown }) => typeof point?.value === "number"
-
-/**
- * Dot renderer that only draws points with no value on either side. Without connectNulls
- * those points have no line segment, so they would otherwise only be visible on hover.
- */
-export function isolatedDot({ key, cx, cy, stroke, index, points }: IsolatedDotProps) {
-	if (!hasValue(points[index]) || hasValue(points[index - 1]) || hasValue(points[index + 1])) {
-		return <g key={key} />
-	}
-	return <circle key={key} cx={cx} cy={cy} r={2} fill={stroke} />
 }
 
 export default function LineChartDefault({
@@ -138,6 +118,7 @@ export default function LineChartDefault({
 	const linesKey = displayPoints?.map((d) => `${d.label}:${d.strokeOpacity}${d.dot}${d.yAxisId}${d.strokeDasharray}`).join("\0")
 
 	const XAxis = useXAxis(chartData.chartTime, displayData.at(-1)?.created)
+	const visibleData = useMemo(() => clipChartSamples(displayData, XAxis?.props.domain[0]), [displayData, XAxis])
 
 	const Lines = useMemo(() => {
 		return displayPoints?.map((dataPoint, i) => {
@@ -171,7 +152,7 @@ export default function LineChartDefault({
 		if (displayData.length === 0) {
 			return null
 		}
-		if (!hasChartValues(displayData, displayPoints)) {
+		if (!hasChartValues(visibleData, displayPoints)) {
 			return <ChartNoValues ref={ref} />
 		}
 		// if (logRender) {
@@ -182,7 +163,7 @@ export default function LineChartDefault({
 				<LineChart
 					reverseStackOrder={reverseStackOrder}
 					accessibilityLayer
-					data={displayData}
+					data={visibleData}
 					margin={hideYAxis ? { ...chartMargin, left: 5 } : chartMargin}
 					{...chartProps}
 				>
@@ -237,5 +218,5 @@ export default function LineChartDefault({
 				</LineChart>
 			</ChartContainer>
 		)
-	}, [displayData, yAxisWidth, hasRightAxis, filter, Lines, XAxis])
+	}, [displayData.length, visibleData, yAxisWidth, hasRightAxis, filter, Lines, XAxis])
 }

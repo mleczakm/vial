@@ -60,7 +60,7 @@ type ViewMode = "table" | "grid"
 type StatusFilter = "all" | SystemRecord["status"]
 
 /** columns that are hidden until the user enables them */
-const DEFAULT_COLUMN_VISIBILITY: VisibilityState = { cores: false }
+const DEFAULT_COLUMN_VISIBILITY: VisibilityState = { cores: false, containers: false }
 
 const preloadSystemDetail = runOnce(() => import("@/components/routes/system.tsx"))
 

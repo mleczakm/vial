@@ -942,6 +942,20 @@ func buildDockerContainerEndpoint(containerID, action string, query url.Values) 
 
 // getContainerInfo fetches the inspection data for a container
 func (dm *dockerManager) getContainerInfo(ctx context.Context, containerID string) ([]byte, error) {
+	containerInfo, err := dm.inspectContainer(ctx, containerID)
+	if err != nil {
+		return nil, err
+	}
+	// Remove sensitive environment variables from Config.Env.
+	if config, ok := containerInfo["Config"].(map[string]any); ok {
+		delete(config, "Env")
+	}
+	return json.Marshal(containerInfo)
+}
+
+var errContainerExcluded = errors.New("container is excluded")
+
+func (dm *dockerManager) inspectContainer(ctx context.Context, containerID string) (map[string]any, error) {
 	endpoint, err := buildDockerContainerEndpoint(containerID, "json", nil)
 	if err != nil {
 		return nil, err
@@ -962,16 +976,21 @@ func (dm *dockerManager) getContainerInfo(ctx context.Context, containerID strin
 		return nil, fmt.Errorf("container info request failed: %s: %s", resp.Status, strings.TrimSpace(string(body)))
 	}
 
-	// Remove sensitive environment variables from Config.Env
 	var containerInfo map[string]any
 	if err := json.NewDecoder(resp.Body).Decode(&containerInfo); err != nil {
 		return nil, err
 	}
-	if config, ok := containerInfo["Config"].(map[string]any); ok {
-		delete(config, "Env")
+	if len(dm.excludeContainers) > 0 {
+		name, _ := containerInfo["Name"].(string)
+		name = strings.TrimPrefix(name, "/")
+		if name == "" {
+			return nil, errors.New("container name unavailable")
+		}
+		if dm.shouldExcludeContainer(name) {
+			return nil, errContainerExcluded
+		}
 	}
-
-	return json.Marshal(containerInfo)
+	return containerInfo, nil
 }
 
 // getLogs fetches the logs for a container
@@ -981,6 +1000,11 @@ func (dm *dockerManager) getLogs(ctx context.Context, containerID string) (strin
 		"stdout":     []string{"1"},
 		"stderr":     []string{"1"},
 		"tail":       []string{fmt.Sprintf("%d", dockerLogsTail)},
+	}
+	if len(dm.excludeContainers) > 0 {
+		if _, err := dm.inspectContainer(ctx, containerID); err != nil {
+			return "", err
+		}
 	}
 	endpoint, err := buildDockerContainerEndpoint(containerID, "logs", query)
 	if err != nil {

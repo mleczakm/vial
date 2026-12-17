@@ -11,6 +11,7 @@ import (
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	"ganigeorgiev.com/pocketbase/pocketbase/tools/auth"
 	beszelTests "github.com/henrygd/beszel/internal/tests"
+	"github.com/henrygd/beszel/internal/users"
 	"github.com/stretchr/testify/require"
 	"golang.org/x/oauth2"
 )
@@ -25,6 +26,23 @@ func (p *roleTestProvider) FetchToken(string, ...oauth2.AuthCodeOption) (*oauth2
 
 func (p *roleTestProvider) FetchAuthUser(*oauth2.Token) (*auth.AuthUser, error) {
 	return &auth.AuthUser{Id: "role-test-user", Email: "oauth@example.com"}, nil
+}
+
+func TestInitializeOAuthUserRoleKeepsHubRoleAndProfileData(t *testing.T) {
+	t.Setenv("VIAL_HUB_OAUTH_DEFAULT_USER_ROLE", "readonly")
+	e := &core.RecordAuthWithOAuth2RequestEvent{
+		RequestEvent: &core.RequestEvent{},
+		IsNewRecord:  true,
+		CreateData: map[string]any{
+			"name":  "Example user",
+			"role":  "user",
+			"+role": "user",
+			"role+": "user",
+			"role-": "user",
+		},
+	}
+	require.NoError(t, users.NewUserManager(nil).InitializeOAuthUserRole(e))
+	require.Equal(t, map[string]any{"name": "Example user", "role": "readonly"}, e.CreateData)
 }
 
 func TestOAuthUserRole(t *testing.T) {

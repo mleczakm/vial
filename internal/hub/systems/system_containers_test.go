@@ -4,6 +4,7 @@ package systems
 
 import (
 	"testing"
+	"time"
 
 	"github.com/henrygd/beszel/internal/entities/container"
 	"github.com/henrygd/beszel/internal/entities/system"
@@ -14,17 +15,28 @@ import (
 func TestCreateRecordsContainerCount(t *testing.T) {
 	sys, app := newTestSystemWithHub(t)
 	for _, tc := range []struct {
-		name  string
-		count int
+		name       string
+		containers []*container.Stats
+		issues     int
 	}{
-		{"no containers", 0},
-		{"two containers", 2},
-		{"containers removed", 0},
+		{name: "no containers"},
+		{
+			name: "count unhealthy and crashed containers",
+			containers: []*container.Stats{
+				{Id: "healthy", Status: "Up 1 hour", Health: container.DockerHealthHealthy},
+				{Id: "unhealthy", Status: "Up 1 hour", Health: container.DockerHealthUnhealthy},
+				{Id: "crashed", Status: "Exited (1) 1 hour ago"},
+				{Id: "stopped", Status: "Exited (0) 1 hour ago"},
+			},
+			issues: 2,
+		},
+		{name: "containers removed"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			data := &system.CombinedData{Info: system.Info{Cpu: 12.5}}
-			for range tc.count {
-				data.Containers = append(data.Containers, &container.Stats{Name: "c"})
+			before := time.Now().Unix()
+			data := &system.CombinedData{
+				Info:       system.Info{Cpu: 12.5, LastSeen: 1},
+				Containers: tc.containers,
 			}
 			_, err := sys.createRecords(data)
 			require.NoError(t, err)
@@ -32,11 +44,20 @@ func TestCreateRecordsContainerCount(t *testing.T) {
 			require.NoError(t, err)
 			var info map[string]any
 			require.NoError(t, record.UnmarshalJSONField("info", &info))
-			if tc.count > 0 {
-				assert.EqualValues(t, tc.count, info["cn"])
+			if len(tc.containers) > 0 {
+				assert.EqualValues(t, len(tc.containers), info["cn"])
 			} else {
 				assert.NotContains(t, info, "cn")
 			}
+			if tc.issues > 0 {
+				assert.EqualValues(t, tc.issues, info["ci"])
+			} else {
+				assert.NotContains(t, info, "ci")
+			}
+			var systemInfo system.Info
+			require.NoError(t, record.UnmarshalJSONField("info", &systemInfo))
+			assert.GreaterOrEqual(t, systemInfo.LastSeen, before)
+			assert.LessOrEqual(t, systemInfo.LastSeen, time.Now().Unix())
 		})
 	}
 }

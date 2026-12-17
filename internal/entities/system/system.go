@@ -230,6 +230,8 @@ type Info struct {
 	Proxmox []uint16 `json:"pve,omitempty" cbor:"28,keyasint,omitempty"`
 	// ProxmoxConfigured is set even if the last poll failed, so the UI can keep showing Proxmox data.
 	ProxmoxConfigured bool `json:"pvc,omitzero" cbor:"29,keyasint,omitempty"`
+	// LastSeen is the Unix time when the hub last saved a report from this agent.
+	LastSeen int64 `json:"ls,omitzero" cbor:"-"`
 	// Vial-only fields use cbor keys from 100 so they never collide with keys Beszel allocates later.
 	GpuMemUsed         float64 `json:"gm,omitzero" cbor:"100,keyasint,omitempty"`  // GPU memory used (MB), upstream PR #2111
 	GpuMemTotal        float64 `json:"gmt,omitzero" cbor:"101,keyasint,omitempty"` // GPU memory total (MB), upstream PR #2111

@@ -96,6 +96,10 @@ export interface SystemInfo {
 	gmt?: number
 	/** number of containers */
 	cn?: number
+	/** number of crashed or unhealthy containers */
+	ci?: number
+	/** Unix seconds when the hub last saved an agent report */
+	ls?: number
 	/** dashboard display temperature */
 	dt?: number
 	/** operating system */

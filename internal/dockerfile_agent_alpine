@@ -31,4 +31,10 @@ RUN apk add --no-cache smartmontools zfs
 # Ensure data persistence across container recreations
 VOLUME ["/var/lib/vial-agent"]
 
+# Liveness probe. `/agent health` only stats a file in /dev/shm: no shell, no network, no Docker
+# socket. Checks run every 5s during start-period (Docker 25+) so the container turns healthy
+# quickly, then once a minute. Override or disable it with `healthcheck:` in compose.
+HEALTHCHECK --interval=60s --timeout=5s --start-period=15s --start-interval=5s --retries=3 \
+  CMD ["/agent", "health"]
+
 ENTRYPOINT ["/agent"]

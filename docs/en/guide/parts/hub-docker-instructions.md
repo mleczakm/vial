@@ -33,11 +33,9 @@ services:
     volumes:
       - ./vial_data:/vial_data
       - ./vial_socket:/vial_socket
-    # healthcheck:
-    #   test: ['CMD', '/vial', 'health', '--url', 'http://localhost:8090']
-    #   interval: 120s
-    #   start_period: 10s
-    #   timeout: 5s
+    # The image has a built-in healthcheck (checks /api/health on port 8090 every 60s).
+    # If you change the port, override it - see the Healthchecks guide:
+    # https://mleczakm.github.io/vial/guide/healthchecks
 
   vial-agent:
     image: ghcr.io/mleczakm/vial-agent:latest
@@ -53,9 +51,8 @@ services:
       HUB_URL: http://localhost:8090
       TOKEN: <token>
       KEY: "<key>"
-    # healthcheck:
-    #   test: ['CMD', '/agent', 'health']
-    #   interval: 120s
+    # The image has a built-in healthcheck (every 60s) - see the Healthchecks guide:
+    # https://mleczakm.github.io/vial/guide/healthchecks
 ```
 
 ::::

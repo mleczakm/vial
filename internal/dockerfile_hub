@@ -33,5 +33,12 @@ VOLUME ["/vial_data"]
 
 EXPOSE 8090
 
+# Liveness probe: one GET to /api/health on loopback. It does not open the database, and the
+# `health` command skips the full hub startup. Assumes the default port; if you change --http,
+# override it with `healthcheck:` in compose. Checks run every 5s during start-period (Docker 25+)
+# so the container turns healthy quickly, then once a minute.
+HEALTHCHECK --interval=60s --timeout=5s --start-period=20s --start-interval=5s --retries=3 \
+  CMD ["/vial", "health"]
+
 ENTRYPOINT [ "/vial" ]
 CMD ["serve", "--http=0.0.0.0:8090"]

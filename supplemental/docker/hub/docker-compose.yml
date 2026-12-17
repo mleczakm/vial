@@ -10,8 +10,6 @@ services:
       - "8090:8090"
     volumes:
       - ./vial_data:/vial_data
-    # healthcheck:
-    #   test: ['CMD', '/vial', 'health', '--url', 'http://localhost:8090']
-    #   interval: 120s
-    #   start_period: 10s
-    #   timeout: 5s
+    # The image has a built-in healthcheck (checks /api/health on port 8090 every 60s).
+    # If you change the port, override it - see the Healthchecks guide:
+    # https://mleczakm.github.io/vial/guide/healthchecks

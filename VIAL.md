@@ -197,6 +197,9 @@ Issues in the Beszel tracker addressed by the ports above.
 - Install scripts and Add System snippets install Vial; Homebrew, Scoop, WinGet and Debian packages are not published.
 - Footer links to Beszel and to [suppi.pl/mleczakm](https://suppi.pl/mleczakm).
 - An agent in Docker can read the LXC guest's RAM limit and usage from an explicitly mounted memory cgroup. [Related Beszel issue #176](https://github.com/henrygd/beszel/issues/176), [original PR #2285](https://github.com/henrygd/beszel/pull/2285)
+- Docker images ship a built-in `HEALTHCHECK` (hub and every agent variant): a 60-second exec-form probe that stats a
+  file or makes one loopback request, with a faster 5-second interval during start-up. `vial health` no longer needs
+  `--url` (defaults to `http://127.0.0.1:8090`). See the [Healthchecks guide](docs/en/guide/healthchecks.md).
 - No built-in third-party update mirror: Beszel's `gh.beszel.dev` default is removed. `--china-mirrors` / `--mirror`
   need an explicit proxy you trust (`VIAL_MIRROR_HOST` for `vial` / `vial-agent update`), because a mirror serves
   both the archive and its checksum.

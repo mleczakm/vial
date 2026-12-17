@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/henrygd/beszel"
@@ -18,15 +19,22 @@ import (
 	"github.com/spf13/cobra"
 )
 
+// defaultHealthURL is the hub's default listen address, as reached from inside its own container.
+// It is the target of the HEALTHCHECK baked into the Docker image. 127.0.0.1 rather than
+// localhost, so the check never depends on name resolution.
+const defaultHealthURL = "http://127.0.0.1:8090"
+
 func main() {
-	// handle health check first to prevent unneeded execution
-	if len(os.Args) > 3 && os.Args[1] == "health" {
-		url := os.Args[3]
-		if err := checkHealth(url); err != nil {
-			log.Fatal(err)
+	// Handle the health check before anything else: it runs on every Docker healthcheck interval,
+	// so it must not bootstrap PocketBase (which opens the database).
+	if len(os.Args) > 1 && os.Args[1] == "health" {
+		if url, ok := healthURLFromArgs(os.Args[2:]); ok {
+			if err := checkHealth(url); err != nil {
+				log.Fatal(err)
+			}
+			fmt.Print("ok")
+			return
 		}
-		fmt.Print("ok")
-		return
 	}
 
 	baseApp := getBaseApp()
@@ -98,9 +106,26 @@ func newHealthCmd() *cobra.Command {
 			os.Exit(0)
 		},
 	}
-	healthCmd.Flags().StringVar(&baseURL, "url", "", "base URL")
-	healthCmd.MarkFlagRequired("url")
+	healthCmd.Flags().StringVar(&baseURL, "url", defaultHealthURL, "base URL")
 	return healthCmd
+}
+
+// healthURLFromArgs parses the arguments after "health". It only understands --url, so the fast
+// path stays tiny; ok is false for anything else (e.g. --help) and the caller falls back to cobra.
+func healthURLFromArgs(args []string) (url string, ok bool) {
+	url = defaultHealthURL
+	for i := 0; i < len(args); i++ {
+		switch arg := args[i]; {
+		case arg == "--url" && i+1 < len(args):
+			i++
+			url = args[i]
+		case strings.HasPrefix(arg, "--url="):
+			url = strings.TrimPrefix(arg, "--url=")
+		default:
+			return "", false
+		}
+	}
+	return url, true
 }
 
 // checkHealth checks the health of the hub.
@@ -108,7 +133,7 @@ func checkHealth(baseURL string) error {
 	client := &http.Client{
 		Timeout: time.Second * 3,
 	}
-	healthURL := baseURL + "/api/health"
+	healthURL := strings.TrimRight(baseURL, "/") + "/api/health"
 	resp, err := client.Get(healthURL)
 	if err != nil {
 		return err

@@ -19,6 +19,5 @@ services:
       KEY: "<public key>"
       HUB_URL: "<hub url>"
       TOKEN: "<token>"
-    # healthcheck:
-    #   test: ['CMD', '/agent', 'health']
-    #   interval: 120s
+    # The image has a built-in healthcheck (every 60s) - see the Healthchecks guide:
+    # https://mleczakm.github.io/vial/guide/healthchecks

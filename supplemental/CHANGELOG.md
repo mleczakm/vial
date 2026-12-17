@@ -1,3 +1,8 @@
+## Vial 0.22.11
+
+- Ship a built-in Docker healthcheck in the hub image and every agent image, so `docker ps` shows `(healthy)` without compose changes. The agent check only stats a file in `/dev/shm`, the hub check makes one loopback request to `/api/health` without opening the database, and both run once a minute (every 5 seconds while starting, on Docker 25+). A hub on a port other than 8090 needs a `healthcheck:` override. See the [Healthchecks guide](https://mleczakm.github.io/vial/guide/healthchecks).
+- Let `vial health` run without `--url`. It now defaults to `http://127.0.0.1:8090`.
+
 ## Vial 0.22.10
 
 - Apply the hub's configured default role to new OAuth users. Existing users keep their assigned roles. [Upstream commit acef4e3d](https://github.com/henrygd/beszel/commit/acef4e3da996a5b599c302e1d5686f8b08c874e5)

@@ -154,6 +154,13 @@ build_sudo_args() {
   echo "$QUOTED_ARGS"
 }
 
+# OpenBSD uses a different service manager. Stop before asking for privileges.
+if [ "$(uname -s)" = "OpenBSD" ]; then
+  echo "Install the Vial Hub manually on OpenBSD. Download the matching vial_openbsd archive from:" >&2
+  echo "https://github.com/mleczakm/vial/releases/latest" >&2
+  exit 1
+fi
+
 # Check if running as root and re-execute with sudo if needed
 if [ "$(id -u)" != "0" ]; then
   if command -v sudo >/dev/null 2>&1; then
@@ -288,7 +295,7 @@ fi
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 ARCH=$(detect_architecture)
 case "$OS/$ARCH" in
-  linux/amd64 | linux/arm64 | linux/arm | freebsd/amd64 | darwin/amd64 | darwin/arm64) ;;
+  linux/amd64 | linux/arm64 | linux/arm | freebsd/amd64 | freebsd/arm64 | darwin/amd64 | darwin/arm64) ;;
   *)
     echo "No Vial Hub archive is available for $OS/$(uname -m)." >&2
     exit 1

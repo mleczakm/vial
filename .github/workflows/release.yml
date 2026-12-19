@@ -17,6 +17,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Generate release notes from the tagged changelog
+        run: python3 scripts/release-notes.py "${GITHUB_REF_NAME#v}" --from-changelog > "$RUNNER_TEMP/release-notes.md"
+
       - name: Set up bun
         uses: oven-sh/setup-bun@v2
 
@@ -50,6 +53,6 @@ jobs:
           workdir: ./
           distribution: goreleaser
           version: latest
-          args: release --clean
+          args: release --clean --release-notes ${{ runner.temp }}/release-notes.md
         env:
           GITHUB_TOKEN: ${{ secrets.TOKEN || secrets.GITHUB_TOKEN }}

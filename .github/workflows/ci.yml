@@ -14,6 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Test release notes
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+
       - name: Set up Go
         uses: actions/setup-go@v7
         with:

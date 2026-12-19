@@ -119,6 +119,12 @@ Vial ports these changes from Beszel pull requests, with adaptations where neede
 | [henrygd/beszel#3055](https://github.com/henrygd/beszel/pull/3055) | Prefer hybrid post-quantum SSH key exchange and keep Curve25519 available for older peers. | @pqshift |
 | [henrygd/beszel#3060](https://github.com/henrygd/beszel/pull/3060) | Enforce Docker container exclusions in agent log and inspect requests, alongside Vial's existing hub-side container scope. | @lumpenop |
 | [Upstream commit acef4e3d](https://github.com/henrygd/beszel/commit/acef4e3da996a5b599c302e1d5686f8b08c874e5) | Enforce the configured default role when registering an OAuth user. | @henrygd |
+| [henrygd/beszel#2613](https://github.com/henrygd/beszel/pull/2613) | Build the hub for FreeBSD arm64 and OpenBSD amd64 and arm64. Allow FreeBSD arm64 in Vial's installer and direct OpenBSD users to manual downloads. | @svenvg93 |
+| [henrygd/beszel#2965](https://github.com/henrygd/beszel/pull/2965) | Read decimal SCSI SMART counters in whole GB. Validate fractional digits and keep integer precision. | @adityajai119 |
+| [henrygd/beszel#3068](https://github.com/henrygd/beszel/pull/3068) | Cap Linux fan readings at 65,535 RPM to prevent overflow. | @svenvg93 |
+| [henrygd/beszel#3069](https://github.com/henrygd/beszel/pull/3069) | Rescale container and Proxmox guest charts to match Vial's text filters. | @svenvg93 |
+| [henrygd/beszel#3071](https://github.com/henrygd/beszel/pull/3071) | Keep chart colors more stable by giving long-running containers first choice of colors based on their names. | @svenvg93 |
+| [Upstream commit ee4df81e](https://github.com/henrygd/beszel/commit/ee4df81ec57a07d08867dcab594cb4e32d18999d) | Send realtime updates while the hub is still loading systems after a restart. | @henrygd |
 
 ## Fixed upstream issues
 
@@ -185,6 +191,8 @@ Issues in the Beszel tracker addressed by the ports above.
 | [henrygd/beszel#3016](https://github.com/henrygd/beszel/issues/3016) | macOS battery readings lost when the charger returns invalid XML | [#3017](https://github.com/henrygd/beszel/pull/3017) |
 | [henrygd/beszel#3034](https://github.com/henrygd/beszel/issues/3034) | Heartbeat errors can expose the ping URL | [#3035](https://github.com/henrygd/beszel/pull/3035) |
 | [henrygd/beszel#3059](https://github.com/henrygd/beszel/issues/3059) | Apply container exclusions to log and inspect requests | [#2973](https://github.com/henrygd/beszel/pull/2973), [#3060](https://github.com/henrygd/beszel/pull/3060) |
+| [henrygd/beszel#907](https://github.com/henrygd/beszel/issues/907) | Publish FreeBSD and OpenBSD hub builds | [#2613](https://github.com/henrygd/beszel/pull/2613) |
+| [henrygd/beszel#1960](https://github.com/henrygd/beszel/issues/1960) | Rescale the Y axis after filtering charts | [#3069](https://github.com/henrygd/beszel/pull/3069) |
 
 ## Fork-only changes
 
@@ -203,6 +211,12 @@ Issues in the Beszel tracker addressed by the ports above.
 - No built-in third-party update mirror: Beszel's `gh.beszel.dev` default is removed. `--china-mirrors` / `--mirror`
   need an explicit proxy you trust (`VIAL_MIRROR_HOST` for `vial` / `vial-agent update`), because a mirror serves
   both the archive and its checksum.
+
+## Release notes
+
+The tag workflow publishes the matching `## Vial X.Y.Z` section from [the changelog](supplemental/CHANGELOG.md).
+Include fork changes and upgrade instructions there. Preview the GitHub description with
+`python3 scripts/release-notes.py X.Y.Z --from-changelog`. A missing, empty or duplicate entry stops GoReleaser.
 
 ## Security review
 

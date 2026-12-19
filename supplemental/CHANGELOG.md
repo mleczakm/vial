@@ -1,3 +1,17 @@
+## Vial 0.22.12
+
+- Filter container and Proxmox guest charts to rescale the Y axis to matching series. If nothing matches, the chart dims all series. [PR #3069](https://github.com/henrygd/beszel/pull/3069), [issue #1960](https://github.com/henrygd/beszel/issues/1960)
+- Keep colors more consistent for long-running containers when temporary containers appear or disappear. [PR #3071](https://github.com/henrygd/beszel/pull/3071)
+- Send realtime updates for systems changed through the API while the hub is still loading them after a restart. [Upstream commit ee4df81e](https://github.com/henrygd/beszel/commit/ee4df81ec57a07d08867dcab594cb4e32d18999d)
+- Cap Linux fan speeds at 65,535 RPM so higher readings no longer wrap around to low values. [PR #3068](https://github.com/henrygd/beszel/pull/3068)
+- Read SCSI SMART data volumes in whole gigabytes with either a comma or a decimal point. For example, `2124,590` now reports 2,124 GB. [PR #2965](https://github.com/henrygd/beszel/pull/2965)
+- Add hub downloads for FreeBSD arm64 and OpenBSD amd64 and arm64. The install script supports FreeBSD arm64. Install the hub manually on OpenBSD. [PR #2613](https://github.com/henrygd/beszel/pull/2613), [issue #907](https://github.com/henrygd/beszel/issues/907)
+- Generate the GitHub release description automatically from the versioned Vial changelog, including releases with only Vial changes.
+
+### Upgrade notes
+
+Update the hub for chart and realtime fixes. Update agents for corrected fan and SCSI readings. Previously recorded samples stay unchanged.
+
 ## Vial 0.22.11
 
 - Ship a built-in Docker healthcheck in the hub image and every agent image, so `docker ps` shows `(healthy)` without compose changes. The agent check only stats a file in `/dev/shm`, the hub check makes one loopback request to `/api/health` without opening the database, and both run once a minute (every 5 seconds while starting, on Docker 25+). A hub on a port other than 8090 needs a `healthcheck:` override. See the [Healthchecks guide](https://mleczakm.github.io/vial/guide/healthchecks).

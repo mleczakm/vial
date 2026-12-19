@@ -251,15 +251,20 @@ func scsiAttributes(data *smart.SmartctlOutput) []*smart.SmartAttribute {
 }
 
 func parseScsiGigabytesProcessed(value string) int64 {
-	if value == "" {
-		return -1
+	// smartctl uses a locale-specific decimal separator. Keep whole GB
+	// without rounding through float64 or treating the fraction as thousands.
+	if i := strings.IndexAny(value, ".,"); i >= 0 {
+		fraction := value[i+1:]
+		if fraction == "" || strings.Trim(fraction, "0123456789") != "" {
+			return -1
+		}
+		value = value[:i]
 	}
-	normalized := strings.ReplaceAll(value, ",", "")
-	parsed, err := strconv.ParseInt(normalized, 10, 64)
+	parsed, err := strconv.ParseUint(value, 10, 63)
 	if err != nil {
 		return -1
 	}
-	return parsed
+	return int64(parsed)
 }
 
 // nvmeAttributes maps the NVMe health log, which does not follow the ATA

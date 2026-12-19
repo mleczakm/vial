@@ -4,6 +4,7 @@ import type { ChartConfig } from "@/components/ui/chart"
 import type { ReadableAtom } from "nanostores"
 import type { ChartData, SystemStats, SystemStatsRecord } from "@/types"
 import type { DataPoint } from "./area-chart"
+import { getContainerColors } from "@/lib/container-colors"
 import { $containerFilter } from "@/lib/stores"
 
 /** Chart configurations for CPU, memory, network, and disk I/O usage charts */
@@ -37,7 +38,7 @@ export function useContainerChartConfigs(containerData: ChartData["containerData
 			diskio: new Map<string, number>(),
 		}
 
-		// Process each data point to calculate totals
+		const recordCounts = new Map<string, number>()
 		for (let i = 0; i < containerData.length; i++) {
 			const stats = containerData[i]
 			const containerNames = Object.keys(stats)
@@ -54,7 +55,7 @@ export function useContainerChartConfigs(containerData: ChartData["containerData
 					continue
 				}
 
-				// Accumulate metrics for CPU, memory, and network
+				recordCounts.set(containerName, (recordCounts.get(containerName) ?? 0) + 1)
 				const currentCpu = totalUsage.cpu.get(containerName) ?? 0
 				const currentMemory = totalUsage.memory.get(containerName) ?? 0
 				const currentNetwork = totalUsage.network.get(containerName) ?? 0
@@ -71,13 +72,7 @@ export function useContainerChartConfigs(containerData: ChartData["containerData
 			}
 		}
 
-		// Assign colors once, ordered by name, so each container keeps the same color across charts
-		const sortedByName = Array.from(totalUsage.cpu.keys()).sort((a, b) => a.localeCompare(b))
-		const colors = new Map<string, string>()
-		for (let i = 0; i < sortedByName.length; i++) {
-			const hue = ((i * 360) / sortedByName.length) % 360
-			colors.set(sortedByName[i], `hsl(${hue}, var(--chart-saturation), var(--chart-lightness))`)
-		}
+		const colors = getContainerColors(recordCounts)
 
 		// Generate chart configurations for each metric type, ordered by that metric's usage
 		Object.entries(totalUsage).forEach(([chartType, usageMap]) => {
@@ -147,21 +142,23 @@ export function useContainerDataPoints(
 					.split(" ")
 					.filter((term) => term.length > 0)
 			: []
-		const filtered = new Set<string>()
-		const points = Object.keys(chartConfig).map((key) => {
-			const isFiltered = filterTerms.length > 0 && !filterTerms.some((term) => key.toLowerCase().includes(term))
-			if (isFiltered) filtered.add(key)
-			return {
-				label: key,
-				// biome-ignore lint/suspicious/noExplicitAny: container data records have dynamic keys
-				dataKey: (data: Record<string, any>) => dataFn(key, data),
-				color: chartConfig[key].color ?? "",
-				opacity: isFiltered ? 0.05 : 0.4,
-				strokeOpacity: isFiltered ? 0.1 : 1,
-				activeDot: !isFiltered,
-				stackId: "a",
-			}
-		})
+		const keys = Object.keys(chartConfig)
+		const filtered = new Set(
+			keys.filter((key) => filterTerms.length > 0 && !filterTerms.some((term) => key.toLowerCase().includes(term)))
+		)
+		// Exclude hidden series from the stacked scale. With no matches, keep the chart dimmed.
+		const dimmed = filtered.size === keys.length
+		const visible = dimmed ? keys : keys.filter((key) => !filtered.has(key))
+		const points = visible.map((key) => ({
+			label: key,
+			// biome-ignore lint/suspicious/noExplicitAny: container data records have dynamic keys
+			dataKey: (data: Record<string, any>) => dataFn(key, data),
+			color: chartConfig[key].color ?? "",
+			opacity: dimmed ? 0.05 : 0.4,
+			strokeOpacity: dimmed ? 0.1 : 1,
+			activeDot: !dimmed,
+			stackId: "a",
+		}))
 		return {
 			// biome-ignore lint/suspicious/noExplicitAny: container data records have dynamic keys
 			dataPoints: points as DataPoint<Record<string, any>>[],

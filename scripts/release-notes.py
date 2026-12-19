@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Generate GitHub release notes for a Vial release from VIAL.md.
+"""Generate GitHub release notes for Vial.
 
-Lists only what is new since the previous tag: the upstream PRs added to VIAL.md
-since then, and the upstream issues those PRs solve. The cumulative lists stay in
-VIAL.md, so nothing is repeated from release to release.
+The tag workflow uses --from-changelog to publish the reviewed entry, including
+fork-only changes and upgrade instructions. For an upstream review, use --since
+to list the PRs added to VIAL.md since a previous tag and the issues they solve.
 
-usage: scripts/release-notes.py VERSION [--since TAG] [--extra FILE]
+usage: scripts/release-notes.py VERSION [--from-changelog | --since TAG] [--extra FILE]
 """
 import argparse, re, subprocess, sys
+from pathlib import Path
 
 U = "https://github.com/henrygd/beszel"
 V = "https://github.com/mleczakm/vial"
@@ -61,14 +62,20 @@ def previous_tag(version):
     return older[0] if older else None
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("version")
-    ap.add_argument("--since")
-    ap.add_argument("--extra")
-    a = ap.parse_args()
-    since = a.since or previous_tag(a.version)
+def changelog_notes(version):
+    md = Path("supplemental/CHANGELOG.md").read_text(encoding="utf-8")
+    heading = f"## Vial {version}"
+    entries = []
+    for section in re.split(r"(?m)(?=^##[ \t]+)", md):
+        title, _, body = section.partition("\n")
+        if title.rstrip() == heading:
+            entries.append(body.strip())
+    if len(entries) != 1 or not entries[0]:
+        sys.exit(f"Expected one non-empty '{heading}' section in supplemental/CHANGELOG.md")
+    return entries[0]
 
+
+def upstream_notes(since):
     now = vial_md(None)
     rows, issues = pr_rows(now), issue_map(now)
     before = {p for nums, _, _ in pr_rows(vial_md(since)).values() for p in nums} if since else set()
@@ -87,19 +94,35 @@ def main():
         lines.append(s)
         solved.update(its)
 
-    extra = open(a.extra).read().strip() if a.extra else ""
+    if not lines:
+        return ""
+    summary = f"Upstream pull requests added since {since or 'the start'} ({len(lines)}), with the upstream issues they solve ({len(solved)}):"
+    return "\n".join([summary, "", *lines])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("version")
+    source = ap.add_mutually_exclusive_group()
+    source.add_argument("--since")
+    source.add_argument("--from-changelog", action="store_true")
+    ap.add_argument("--extra")
+    a = ap.parse_args()
+    notes = changelog_notes(a.version) if a.from_changelog else upstream_notes(a.since or previous_tag(a.version))
+    extra = Path(a.extra).read_text(encoding="utf-8").strip() if a.extra else ""
     out = [
-        f"Vial is a fork of [Beszel]({U}). Migration is 1:1: swap the image or binary and keep your data, volumes and environment ([details]({V}#migrating-from-beszel)).",
+        f"Vial is a fork of [Beszel]({U}). [Migrate from Beszel]({V}#migrating-from-beszel) by replacing the image or binary and keeping your data, volumes and environment.",
         "",
         f"## New in {a.version}",
         "",
     ]
-    if lines:
-        out += [f"Upstream pull requests added since {since or 'the start'} ({len(lines)}), with the upstream issues they solve ({len(solved)}):", ""] + lines + [""]
+    if notes:
+        out += [notes, ""]
     if extra:
         out += [extra, ""]
-    out += [f"Everything ported so far and every upstream issue solved: [VIAL.md]({V}/blob/main/VIAL.md). Docs: https://mleczakm.github.io/vial/", ""]
+    out += [f"[All upstream changes and fixes]({V}/blob/main/VIAL.md) · [Documentation](https://mleczakm.github.io/vial/)", ""]
     sys.stdout.write("\n".join(out))
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -249,9 +249,13 @@ func (sm *SystemManager) onRecordAfterUpdateSuccess(e *core.RecordEvent) error {
 		sm.hub.CancelPendingPackageUpdateAlerts(e.Record.Id)
 	}
 
-	// Handle systems not in manager
+	// After a restart the manager may still be loading systems. Let later
+	// PocketBase hooks broadcast the saved change to realtime subscribers.
 	if !ok {
-		return sm.AddRecord(e.Record, nil)
+		if err := sm.AddRecord(e.Record, nil); err != nil {
+			e.App.Logger().Error("Error adding record", "err", err)
+		}
+		return e.Next()
 	}
 
 	// Trigger system alerts when system comes online

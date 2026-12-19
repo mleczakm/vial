@@ -58,7 +58,7 @@ Vial is written in pure Go and can be easily compiled (or cross-compiled) if a p
 
 ### 1. Linux / FreeBSD install script
 
-This command downloads and runs our `install-hub.sh` script. The script installs the latest binary and creates a systemd service to keep it running after reboot.
+This command downloads and runs our `install-hub.sh` script. The script installs the latest binary and creates a systemd service on Linux or an rc.d service on FreeBSD. FreeBSD builds support amd64 and arm64.
 
 - `-u` : Uninstall
 - `-p <port>` : Specify a port number (default: 8090)
@@ -72,6 +72,8 @@ curl -sL https://raw.githubusercontent.com/mleczakm/vial/main/supplemental/scrip
 
 ### 2. Manual download and start (Linux, FreeBSD, others)
 
+On OpenBSD, download `vial_openbsd_amd64.tar.gz` or `vial_openbsd_arm64.tar.gz` and start the hub manually. The install script does not configure OpenBSD services.
+
 ::: details Click to expand/collapse
 
 #### Download
@@ -79,7 +81,7 @@ curl -sL https://raw.githubusercontent.com/mleczakm/vial/main/supplemental/scrip
 Download the latest binary from [releases](https://github.com/mleczakm/vial/releases) that matches your server's CPU architecture and run it manually. You will need to create a service manually to keep it running after reboot.
 
 ```bash
-curl -sL "https://github.com/mleczakm/vial/releases/latest/download/vial_$(uname -s)_$(uname -m | sed -e 's/x86_64/amd64/' -e 's/armv6l/arm/' -e 's/armv7l/arm/' -e 's/aarch64/arm64/').tar.gz" | tar -xz -O vial | tee ./vial >/dev/null && chmod +x vial
+curl -sL "https://github.com/mleczakm/vial/releases/latest/download/vial_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed -e 's/x86_64/amd64/' -e 's/armv6l/arm/' -e 's/armv7l/arm/' -e 's/aarch64/arm64/').tar.gz" | tar -xz -O vial | tee ./vial >/dev/null && chmod +x vial
 ```
 
 #### Start the hub

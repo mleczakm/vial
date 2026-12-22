@@ -375,13 +375,13 @@ msgstr ""
 msgid "Automatic copy requires a secure context."
 msgstr "Automatisches Kopieren erfordert einen sicheren Kontext."
 
-#. Package version available to install
-#: src/components/routes/system/package-updates-table.tsx
+#: src/components/routes/system/storage-pools-table.tsx
+msgctxt "Disk space available"
 msgid "Available"
 msgstr "Verfügbar"
 
-#: src/components/routes/system/storage-pools-table.tsx
-msgctxt "Disk space available"
+#. Package version available to install
+#: src/components/routes/system/package-updates-table.tsx
 msgid "Available"
 msgstr "Verfügbar"
 
@@ -2548,6 +2548,7 @@ msgstr "Sekunden zwischen Pings (Standard: 60)"
 #. Security update
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
+#: src/lib/alerts.ts
 msgid "Security"
 msgstr "Sicherheit"
 
@@ -2717,6 +2718,10 @@ msgstr "Unterstützen"
 msgid "Suspended"
 msgstr "Angehalten"
 
+#: src/lib/alerts.ts
+msgid "Suspicious activity was detected"
+msgstr "Verdächtige Aktivität wurde erkannt"
+
 #: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Swap"
@@ -2862,6 +2867,10 @@ msgstr "Test-Heartbeat"
 #: src/components/routes/settings/notifications.tsx
 msgid "Test notification sent"
 msgstr "Testbenachrichtigung gesendet"
+
+#: src/lib/alerts.ts
+msgid "The agent scans container and login logs only while this alert is enabled."
+msgstr "Der Agent durchsucht Container- und Anmeldeprotokolle nur, solange diese Warnung aktiviert ist."
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "The overall status is <0>ok</0> when all systems are up, <1>warn</1> when alerts are triggered, and <2>error</2> when any system is down."
@@ -3028,6 +3037,10 @@ msgstr "Löst aus, wenn die CPU-Auslastung einen Schwellenwert überschreitet"
 #: src/lib/alerts.ts
 msgid "Triggers when GPU usage exceeds a threshold"
 msgstr "Löst aus, wenn die GPU-Auslastung einen Schwellenwert überschreitet"
+
+#: src/lib/alerts.ts
+msgid "Triggers when logs show an attack or a possible break-in"
+msgstr "Löst aus, wenn Protokolle einen Angriff oder möglichen Einbruch zeigen"
 
 #: src/lib/alerts.ts
 msgid "Triggers when memory usage exceeds a threshold"

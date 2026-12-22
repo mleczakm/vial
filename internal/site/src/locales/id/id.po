@@ -375,13 +375,13 @@ msgstr ""
 msgid "Automatic copy requires a secure context."
 msgstr "Copy memerlukan https."
 
-#. Package version available to install
-#: src/components/routes/system/package-updates-table.tsx
+#: src/components/routes/system/storage-pools-table.tsx
+msgctxt "Disk space available"
 msgid "Available"
 msgstr "Tersedia"
 
-#: src/components/routes/system/storage-pools-table.tsx
-msgctxt "Disk space available"
+#. Package version available to install
+#: src/components/routes/system/package-updates-table.tsx
 msgid "Available"
 msgstr "Tersedia"
 
@@ -2548,6 +2548,7 @@ msgstr "Detik di antara ping (default: 60)"
 #. Security update
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
+#: src/lib/alerts.ts
 msgid "Security"
 msgstr "Keamanan"
 
@@ -2717,6 +2718,10 @@ msgstr "Dukung"
 msgid "Suspended"
 msgstr "Ditangguhkan"
 
+#: src/lib/alerts.ts
+msgid "Suspicious activity was detected"
+msgstr "Aktivitas mencurigakan terdeteksi"
+
 #: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Swap"
@@ -2862,6 +2867,10 @@ msgstr "Tes heartbeat"
 #: src/components/routes/settings/notifications.tsx
 msgid "Test notification sent"
 msgstr "Notifikasi tes dikirim"
+
+#: src/lib/alerts.ts
+msgid "The agent scans container and login logs only while this alert is enabled."
+msgstr "Agen hanya memindai log kontainer dan login selama peringatan ini diaktifkan."
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "The overall status is <0>ok</0> when all systems are up, <1>warn</1> when alerts are triggered, and <2>error</2> when any system is down."
@@ -3028,6 +3037,10 @@ msgstr "Dipicu ketika penggunaan CPU melebihi ambang batas"
 #: src/lib/alerts.ts
 msgid "Triggers when GPU usage exceeds a threshold"
 msgstr "Dipicu ketika penggunaan GPU melebihi ambang batas"
+
+#: src/lib/alerts.ts
+msgid "Triggers when logs show an attack or a possible break-in"
+msgstr "Terpicu saat log menunjukkan serangan atau kemungkinan pembobolan"
 
 #: src/lib/alerts.ts
 msgid "Triggers when memory usage exceeds a threshold"

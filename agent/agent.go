@@ -67,6 +67,7 @@ type Agent struct {
 	monitorManager            *MonitorManager                                       // Manages network monitors
 	storagePoolManager        *StoragePoolManager                                   // Manages storage pool and dataset data
 	packageUpdates            *packageUpdatesManager                                // Checks for pending package updates
+	securityScanner           *securityScanner                                      // Looks for attacks in logs, only when the hub asks
 	lastHubRequest            atomic.Int64                                          // Wall clock Unix nanoseconds of the last hub stats request
 	lastNonFinite             string                                                // fields last replaced by dropNonFinite, to log only on change
 }
@@ -190,6 +191,8 @@ func NewAgent(dataDir ...string) (agent *Agent, err error) {
 
 	agent.packageUpdates = newPackageUpdatesManager(agent.dataDir)
 
+	agent.securityScanner = newSecurityScanner(agent)
+
 	// initialize GPU manager
 	agent.gpuManager, err = NewGPUManager()
 	if err != nil {
@@ -280,6 +283,10 @@ func (a *Agent) gatherStats(options common.DataRequestOptions) *system.CombinedD
 	if a.packageUpdates != nil {
 		data.Info.PackageUpdates = a.packageUpdates.get(time.Now())
 		data.Info.RebootRequired = a.packageUpdates.rebootRequired()
+	}
+
+	if options.SecurityScan && a.securityScanner != nil && cacheTimeMs == defaultDataCacheTimeMs {
+		data.Security = a.securityScanner.get(time.Now(), a.dockerManager.runningContainers(), a.tcpConnections[tcpSynRecvIndex])
 	}
 
 	data.Stats.ExtraFs = make(map[string]*system.FsStats)

@@ -375,13 +375,13 @@ msgstr ""
 msgid "Automatic copy requires a secure context."
 msgstr "자동 복사는 안전한 컨텍스트가 필요합니다."
 
-#. Package version available to install
-#: src/components/routes/system/package-updates-table.tsx
+#: src/components/routes/system/storage-pools-table.tsx
+msgctxt "Disk space available"
 msgid "Available"
 msgstr "사용 가능"
 
-#: src/components/routes/system/storage-pools-table.tsx
-msgctxt "Disk space available"
+#. Package version available to install
+#: src/components/routes/system/package-updates-table.tsx
 msgid "Available"
 msgstr "사용 가능"
 
@@ -2548,6 +2548,7 @@ msgstr "핑 사이 시간(초) (기본값: 60)"
 #. Security update
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
+#: src/lib/alerts.ts
 msgid "Security"
 msgstr "보안"
 
@@ -2717,6 +2718,10 @@ msgstr "후원하기"
 msgid "Suspended"
 msgstr "일시 중지됨"
 
+#: src/lib/alerts.ts
+msgid "Suspicious activity was detected"
+msgstr "의심스러운 활동이 감지되었습니다"
+
 #: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Swap"
@@ -2862,6 +2867,10 @@ msgstr "테스트 하트비트"
 #: src/components/routes/settings/notifications.tsx
 msgid "Test notification sent"
 msgstr "테스트 알림이 전송되었습니다."
+
+#: src/lib/alerts.ts
+msgid "The agent scans container and login logs only while this alert is enabled."
+msgstr "에이전트는 이 알림이 켜져 있는 동안에만 컨테이너 및 로그인 로그를 검사합니다."
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "The overall status is <0>ok</0> when all systems are up, <1>warn</1> when alerts are triggered, and <2>error</2> when any system is down."
@@ -3028,6 +3037,10 @@ msgstr "CPU 사용량이 임계값을 초과할 때 트리거됩니다."
 #: src/lib/alerts.ts
 msgid "Triggers when GPU usage exceeds a threshold"
 msgstr "GPU 사용량이 임계값을 초과할 때 트리거됩니다."
+
+#: src/lib/alerts.ts
+msgid "Triggers when logs show an attack or a possible break-in"
+msgstr "로그에 공격 또는 침입 가능성이 나타나면 트리거됩니다"
 
 #: src/lib/alerts.ts
 msgid "Triggers when memory usage exceeds a threshold"

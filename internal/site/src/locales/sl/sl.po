@@ -375,13 +375,13 @@ msgstr ""
 msgid "Automatic copy requires a secure context."
 msgstr "Za samodejno kopiranje je potreben varen kontekst."
 
-#. Package version available to install
-#: src/components/routes/system/package-updates-table.tsx
+#: src/components/routes/system/storage-pools-table.tsx
+msgctxt "Disk space available"
 msgid "Available"
 msgstr "Na voljo"
 
-#: src/components/routes/system/storage-pools-table.tsx
-msgctxt "Disk space available"
+#. Package version available to install
+#: src/components/routes/system/package-updates-table.tsx
 msgid "Available"
 msgstr "Na voljo"
 
@@ -2548,6 +2548,7 @@ msgstr "Sekunde med pingi (privzeto: 60)"
 #. Security update
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
+#: src/lib/alerts.ts
 msgid "Security"
 msgstr "Varnost"
 
@@ -2717,6 +2718,10 @@ msgstr "Podprite"
 msgid "Suspended"
 msgstr "Začasno ustavljeno"
 
+#: src/lib/alerts.ts
+msgid "Suspicious activity was detected"
+msgstr "Zaznana je bila sumljiva dejavnost"
+
 #: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Swap"
@@ -2862,6 +2867,10 @@ msgstr "Testni srčni utrip"
 #: src/components/routes/settings/notifications.tsx
 msgid "Test notification sent"
 msgstr "Testno obvestilo je poslano"
+
+#: src/lib/alerts.ts
+msgid "The agent scans container and login logs only while this alert is enabled."
+msgstr "Agent pregleduje dnevnike vsebnikov in prijav le, dokler je to opozorilo omogočeno."
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "The overall status is <0>ok</0> when all systems are up, <1>warn</1> when alerts are triggered, and <2>error</2> when any system is down."
@@ -3028,6 +3037,10 @@ msgstr "Sproži se, ko poraba procesorja preseže prag"
 #: src/lib/alerts.ts
 msgid "Triggers when GPU usage exceeds a threshold"
 msgstr "Sproži se, ko poraba GPU preseže prag"
+
+#: src/lib/alerts.ts
+msgid "Triggers when logs show an attack or a possible break-in"
+msgstr "Sproži se, ko dnevniki kažejo napad ali možen vdor"
 
 #: src/lib/alerts.ts
 msgid "Triggers when memory usage exceeds a threshold"

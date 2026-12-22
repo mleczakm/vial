@@ -39,6 +39,7 @@ func (stubHub) HandleContainerAlerts(systemRecord *core.Record, data *esystem.Co
 func (stubHub) CancelPendingStatusAlerts(systemID string)        {}
 func (stubHub) CancelPendingContainerAlerts(systemID string)     {}
 func (stubHub) CancelPendingPackageUpdateAlerts(systemID string) {}
+func (stubHub) NeedsSecurityScan(systemID string) bool           { return false }
 
 // newTestSystemWithHub creates a System backed by a real (temp) database, along
 // with a matching "systems" record, for tests that need to exercise DB reads/writes.

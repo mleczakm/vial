@@ -28,6 +28,7 @@ type AlertManager struct {
 	packageLocks    sync.Map
 	alertsCache     *AlertsCache
 	networkMonitors *networkMonitorCache
+	securityNotices securityNotices
 }
 
 type AlertMessageData struct {

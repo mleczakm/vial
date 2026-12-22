@@ -375,13 +375,13 @@ msgstr ""
 msgid "Automatic copy requires a secure context."
 msgstr "کپی خودکار نیاز به یک زمینه امن دارد."
 
-#. Package version available to install
-#: src/components/routes/system/package-updates-table.tsx
+#: src/components/routes/system/storage-pools-table.tsx
+msgctxt "Disk space available"
 msgid "Available"
 msgstr "در دسترس"
 
-#: src/components/routes/system/storage-pools-table.tsx
-msgctxt "Disk space available"
+#. Package version available to install
+#: src/components/routes/system/package-updates-table.tsx
 msgid "Available"
 msgstr "در دسترس"
 
@@ -2548,6 +2548,7 @@ msgstr "ثانیه بین پینگ‌ها (پیش‌فرض: ۶۰)"
 #. Security update
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
+#: src/lib/alerts.ts
 msgid "Security"
 msgstr "امنیتی"
 
@@ -2717,6 +2718,10 @@ msgstr "حمایت"
 msgid "Suspended"
 msgstr "معلق"
 
+#: src/lib/alerts.ts
+msgid "Suspicious activity was detected"
+msgstr "فعالیت مشکوک شناسایی شد"
+
 #: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Swap"
@@ -2862,6 +2867,10 @@ msgstr "تست ضربان قلب"
 #: src/components/routes/settings/notifications.tsx
 msgid "Test notification sent"
 msgstr "اعلان آزمایشی ارسال شد"
+
+#: src/lib/alerts.ts
+msgid "The agent scans container and login logs only while this alert is enabled."
+msgstr "عامل فقط زمانی گزارش‌های کانتینر و ورود را بررسی می‌کند که این هشدار فعال باشد."
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "The overall status is <0>ok</0> when all systems are up, <1>warn</1> when alerts are triggered, and <2>error</2> when any system is down."
@@ -3028,6 +3037,10 @@ msgstr "هنگامی که میزان استفاده از CPU از یک آستا�
 #: src/lib/alerts.ts
 msgid "Triggers when GPU usage exceeds a threshold"
 msgstr "هنگامی که میزان استفاده از GPU از یک آستانه فراتر رود، فعال می‌شود"
+
+#: src/lib/alerts.ts
+msgid "Triggers when logs show an attack or a possible break-in"
+msgstr "هنگامی فعال می‌شود که گزارش‌ها حمله یا نفوذ احتمالی را نشان دهند"
 
 #: src/lib/alerts.ts
 msgid "Triggers when memory usage exceeds a threshold"

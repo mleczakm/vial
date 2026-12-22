@@ -168,7 +168,8 @@ func (sys *System) update() error {
 		return nil
 	}
 	options := common.DataRequestOptions{
-		CacheTimeMs: uint16(interval),
+		CacheTimeMs:  uint16(interval),
+		SecurityScan: sys.manager.hub.NeedsSecurityScan(sys.Id),
 	}
 	// fetch system details if not already fetched
 	if !sys.detailsFetched.Load() {

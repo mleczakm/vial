@@ -112,9 +112,12 @@ func (t *Tracker) HostLine(line []byte) {
 	}
 }
 
-// SynFlood records that a scan found an unusual number of half-open connections.
-func (t *Tracker) SynFlood() {
-	t.Add(entity.RuleSynFlood, entity.HostSource, netip.Addr{})
+// SynFlood records whether this scan found an unusual number of half-open connections.
+func (t *Tracker) SynFlood(high bool) {
+	if high && t.synHigh {
+		t.Add(entity.RuleSynFlood, entity.HostSource, netip.Addr{})
+	}
+	t.synHigh = high
 }
 
 // ContainerLine inspects one line of a container's output.
@@ -135,11 +138,11 @@ func (t *Tracker) ContainerLine(line []byte, source string) {
 func (t *Tracker) sshLine(line []byte, source string) bool {
 	if ip, ok := addrBeforePort(line); ok {
 		if containsAny(line, sshFailures) {
-			t.Add(entity.RuleSSHBruteForce, source, ip)
+			t.sshFailure(source, ip, sshUsername(line, sshFailures))
 			return true
 		}
 		if containsAny(line, sshSuccesses) {
-			t.sshLogin(source, ip)
+			t.sshLogin(source, ip, sshUsername(line, sshSuccesses))
 			return true
 		}
 		return false
@@ -157,17 +160,54 @@ func (t *Tracker) sshLine(line []byte, source string) bool {
 		return false
 	}
 	if failed {
-		t.Add(entity.RuleSSHBruteForce, source, ip)
+		t.sshFailure(source, ip, sshUsername(line, dropbearFailures))
 	} else {
-		t.sshLogin(source, ip)
+		t.sshLogin(source, ip, sshUsername(line, [][]byte{dropbearSuccess}))
 	}
 	return true
 }
 
-func (t *Tracker) sshLogin(source string, ip netip.Addr) {
-	if t.count(entity.RuleSSHBruteForce, source, ip) >= sshFailuresBeforeLogin {
+func (t *Tracker) sshLogin(source string, ip netip.Addr, user string) {
+	if user != "" && t.sshUsers[sshUserKey{source, ip, user}].sum() >= sshFailuresBeforeLogin {
 		t.Add(entity.RuleSSHLoginAfterFailures, source, ip)
 	}
+}
+
+// sshUsername extracts one bounded account name following a known log marker.
+func sshUsername(line []byte, markers [][]byte) string {
+	for _, marker := range markers {
+		i := bytes.Index(line, marker)
+		if i < 0 {
+			continue
+		}
+		// Invalid accounts still contribute to brute force counts, but cannot
+		// be correlated with a later login to an existing account.
+		if bytes.Equal(marker, dropbearFailures[1]) || bytes.Contains(marker, []byte("invalid user")) {
+			return ""
+		}
+		rest := line[i+len(marker):]
+		end := bytes.LastIndex(rest, dropbearFrom)
+		if end < 0 {
+			// OpenSSH also logs "authenticating user <name> <ip> port ...".
+			port := bytes.LastIndex(rest, portWord)
+			if port < 0 {
+				return ""
+			}
+			end = bytes.LastIndexByte(rest[:port], ' ')
+		}
+		if end <= 0 || end > 130 {
+			return ""
+		}
+		name := rest[:end]
+		if len(name) >= 2 && name[0] == '\'' && name[len(name)-1] == '\'' {
+			name = name[1 : len(name)-1]
+		}
+		if len(name) == 0 || len(name) > 128 || bytes.ContainsAny(name, " \t\r\n") {
+			return ""
+		}
+		return string(name)
+	}
+	return ""
 }
 
 // addrBeforePort returns the address in "... <addr> port <n>". It uses the last

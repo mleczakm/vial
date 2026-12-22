@@ -83,6 +83,8 @@ func TestLoginAfterFailures(t *testing.T) {
 	assert.Empty(t, tracker.Report(start).Findings, "a few typos before logging in are normal")
 
 	tracker.HostLine(fail)
+	tracker.HostLine([]byte("Accepted password for bob from 203.0.113.5 port 4023 ssh2"))
+	assert.Empty(t, tracker.Report(start).Findings, "a different account on the same address is unrelated")
 	tracker.HostLine([]byte("Accepted password for bob from 198.51.100.1 port 4023 ssh2"))
 	assert.Empty(t, tracker.Report(start).Findings, "a login from another address is unrelated")
 
@@ -92,6 +94,15 @@ func TestLoginAfterFailures(t *testing.T) {
 	assert.Equal(t, entity.RuleSSHLoginAfterFailures, findings[0].Rule)
 	assert.True(t, findings[0].Critical)
 	assert.Equal(t, []string{"203.0.113.5"}, findings[0].IPs)
+}
+
+func TestDropbearLoginAfterFailuresUsesSameAccount(t *testing.T) {
+	tracker := newTestTracker()
+	repeat(5, func() { tracker.HostLine([]byte("Bad password attempt for 'root' from 203.0.113.5:4022")) })
+	tracker.HostLine([]byte("Password auth succeeded for 'bob' from 203.0.113.5:4023"))
+	assert.Empty(t, tracker.Report(start).Findings)
+	tracker.HostLine([]byte("Password auth succeeded for 'root' from 203.0.113.5:4023"))
+	assertFinding(t, tracker, entity.RuleSSHLoginAfterFailures, "", "203.0.113.5")
 }
 
 func TestContainerLineRules(t *testing.T) {
@@ -161,6 +172,16 @@ func TestDistributedAttack(t *testing.T) {
 	assert.Len(t, findings[0].IPs, maxReportedIPs)
 }
 
+func TestTopIPsOrderAndLimit(t *testing.T) {
+	g := &group{ips: map[netip.Addr]counter{
+		netip.MustParseAddr("203.0.113.4"): {cur: 1},
+		netip.MustParseAddr("203.0.113.3"): {cur: 5},
+		netip.MustParseAddr("203.0.113.2"): {cur: 5},
+		netip.MustParseAddr("203.0.113.1"): {cur: 2},
+	}}
+	assert.Equal(t, []string{"203.0.113.2", "203.0.113.3", "203.0.113.1"}, g.topIPs())
+}
+
 func TestWindowAndHold(t *testing.T) {
 	line := []byte("Failed password for root from 203.0.113.5 port 1 ssh2")
 
@@ -190,10 +211,43 @@ func TestWindowAndHold(t *testing.T) {
 
 func TestSynFloodNeedsTwoScans(t *testing.T) {
 	tracker := newTestTracker()
-	tracker.SynFlood()
+	tracker.SynFlood(true)
 	assert.Empty(t, tracker.Report(start).Findings)
-	tracker.SynFlood()
+	tracker.SynFlood(false)
+	tracker.SynFlood(true)
+	assert.Empty(t, tracker.Report(start).Findings, "separated spikes must not trigger")
+	tracker.SynFlood(true)
 	assert.Len(t, tracker.Report(start).Findings, 1)
+}
+
+func TestCriticalLoginsIncludeEveryAddress(t *testing.T) {
+	tracker := newTestTracker()
+	for i := 1; i <= 4; i++ {
+		ip := netip.AddrFrom4([4]byte{203, 0, 113, byte(i)})
+		tracker.Add(entity.RuleSSHLoginAfterFailures, entity.HostSource, ip)
+	}
+	findings := tracker.Report(start).Findings
+	require.Len(t, findings, 4)
+	for i, finding := range findings {
+		assert.Equal(t, []string{fmt.Sprintf("203.0.113.%d", i+1)}, finding.IPs)
+		assert.EqualValues(t, 1, finding.Count)
+	}
+	tracker.Advance(start.Add(Window))
+	tracker.Add(entity.RuleSSHLoginAfterFailures, entity.HostSource, netip.MustParseAddr("203.0.113.5"))
+	assert.Len(t, tracker.Report(start.Add(Window)).Findings, 5, "earlier addresses retain their own hold time")
+}
+
+func TestCriticalGroupsAreBounded(t *testing.T) {
+	tracker := newTestTracker()
+	for i := range maxCriticalGroups + 50 {
+		tracker.Add(entity.RuleMiner, fmt.Sprint(i), netip.Addr{})
+	}
+	assert.Len(t, tracker.groups, maxCriticalGroups)
+	assert.True(t, tracker.Report(start).Incomplete)
+	tracker.Advance(start.Add(time.Hour))
+	tracker.Add(entity.RuleMiner, "another", netip.Addr{})
+	require.Len(t, tracker.Report(start.Add(time.Hour)).Findings, 1)
+	assert.Equal(t, 1, tracker.criticalGroups)
 }
 
 func TestStateIsBounded(t *testing.T) {
@@ -204,7 +258,7 @@ func TestStateIsBounded(t *testing.T) {
 		tracker.Add(entity.RuleWebScan, fmt.Sprint(i), ip)
 	}
 	assert.Len(t, tracker.groups, maxGroups)
-	assert.Len(t, tracker.groups[groupKey{entity.RuleSSHBruteForce, ""}].ips, maxIPsPerGroup)
+	assert.Len(t, tracker.groups[groupKey{rule: entity.RuleSSHBruteForce}].ips, maxIPsPerGroup)
 
 	tracker.Add(entity.RuleMiner, "web", netip.Addr{})
 	assert.Equal(t, entity.RuleMiner, tracker.Report(start).Findings[0].Rule, "noise must not hide critical findings")
@@ -237,4 +291,25 @@ func BenchmarkContainerLine(b *testing.B) {
 			}
 		})
 	}
+}
+
+func TestLoginAfterFailuresIgnoresInvalidAccount(t *testing.T) {
+	for _, line := range []string{
+		"Failed password for invalid user root from 203.0.113.5 port 4022 ssh2",
+		"Connection closed by invalid user root 203.0.113.5 port 4022 [preauth]",
+		"Failed password for root other from 203.0.113.5 port 4022 ssh2",
+	} {
+		tracker := newTestTracker()
+		repeat(sshFailuresBeforeLogin, func() { tracker.HostLine([]byte(line)) })
+		tracker.HostLine([]byte("Accepted password for root from 203.0.113.5 port 4023 ssh2"))
+		assert.Empty(t, tracker.Report(start).Findings, line)
+	}
+}
+
+func TestSynFloodResetsAfterPause(t *testing.T) {
+	tracker := newTestTracker()
+	tracker.SynFlood(true)
+	tracker.Advance(start.Add(time.Hour))
+	tracker.SynFlood(true)
+	assert.Empty(t, tracker.Report(start.Add(time.Hour)).Findings)
 }

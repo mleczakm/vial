@@ -370,13 +370,15 @@ msgstr "Auto"
 msgid "Automatic copy requires a secure context."
 msgstr "Automatic copy requires a secure context."
 
-#: src/components/routes/system/storage-pools-table.tsx
-msgctxt "Disk space available"
+#. Package version available to install
+#: src/components/routes/system/package-updates-table.tsx
+#: src/components/routes/system/security-status.tsx
+#: src/components/routes/system/security-status.tsx
 msgid "Available"
 msgstr "Available"
 
-#. Package version available to install
-#: src/components/routes/system/package-updates-table.tsx
+#: src/components/routes/system/storage-pools-table.tsx
+msgctxt "Disk space available"
 msgid "Available"
 msgstr "Available"
 
@@ -750,6 +752,14 @@ msgstr "Container"
 msgid "Container Health"
 msgstr "Container Health"
 
+#: src/components/routes/system/security-status.tsx
+msgid "Container runtime:"
+msgstr "Container runtime:"
+
+#: src/components/routes/system/security-status.tsx
+msgid "Container sources not fully checked:"
+msgstr "Container sources not fully checked:"
+
 #: src/components/routes/system.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Containers"
@@ -952,6 +962,14 @@ msgstr "Current"
 #: src/components/routes/system/charts/sensor-charts.tsx
 msgid "Current state"
 msgstr "Current state"
+
+#: src/components/routes/system/security-status.tsx
+msgid "Cursor could not advance"
+msgstr "Cursor could not advance"
+
+#: src/components/routes/system/security-status.tsx
+msgid "Cursor no longer available"
+msgstr "Cursor no longer available"
 
 #. Power Cycles
 #: src/components/routes/system/smart-table.tsx
@@ -1478,6 +1496,10 @@ msgstr "High availability"
 msgid "Host / IP"
 msgstr "Host / IP"
 
+#: src/components/routes/system/security-status.tsx
+msgid "Host authentication logs:"
+msgstr "Host authentication logs:"
+
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Hostname"
 msgstr "Hostname"
@@ -1533,6 +1555,10 @@ msgstr "Image update available"
 msgid "Inactive"
 msgstr "Inactive"
 
+#: src/components/routes/system/security-status.tsx
+msgid "Incomplete"
+msgstr "Incomplete"
+
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/routes/settings/heartbeat.tsx
@@ -1567,6 +1593,10 @@ msgstr "Keep it until dismissed"
 #: src/components/routes/settings/general.tsx
 msgid "Language"
 msgstr "Language"
+
+#: src/components/routes/system/security-status.tsx
+msgid "Last scan received:"
+msgstr "Last scan received:"
 
 #. Column header for the last agent report
 #: src/components/systems-table/systems-table-columns.tsx
@@ -1888,6 +1918,10 @@ msgstr "No targets found."
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "None"
 msgstr "None"
+
+#: src/components/routes/system/security-status.tsx
+msgid "Not configured"
+msgstr "Not configured"
 
 #: src/components/proxmox-table/guest-sheet.tsx
 msgid "Notes"
@@ -2547,6 +2581,14 @@ msgstr "Seconds between pings (default: 60)"
 msgid "Security"
 msgstr "Security"
 
+#: src/components/routes/system/security-status.tsx
+msgid "Security log sources"
+msgstr "Security log sources"
+
+#: src/components/routes/system/security-status.tsx
+msgid "Security scan status is not current. Check the agent connection."
+msgstr "Security scan status is not current. Check the agent connection."
+
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Security: {securityCount}"
 msgstr "Security: {securityCount}"
@@ -2668,6 +2710,10 @@ msgstr "Single node mode"
 #: src/components/command-palette.tsx
 msgid "SMTP settings"
 msgstr "SMTP settings"
+
+#: src/components/routes/system/security-status.tsx
+msgid "Some log entries may have been missed while a Docker log cursor was recovered:"
+msgstr "Some log entries may have been missed while a Docker log cursor was recovered:"
 
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/systems-table/systems-table.tsx
@@ -2866,6 +2912,14 @@ msgstr "Test notification sent"
 #: src/lib/alerts.ts
 msgid "The agent scans container and login logs only while this alert is enabled."
 msgstr "The agent scans container and login logs only while this alert is enabled."
+
+#: src/components/routes/system/security-status.tsx
+msgid "The latest scan completed."
+msgstr "The latest scan completed."
+
+#: src/components/routes/system/security-status.tsx
+msgid "The latest scan was incomplete. Some sources may not have been fully checked."
+msgstr "The latest scan was incomplete. Some sources may not have been fully checked."
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "The overall status is <0>ok</0> when all systems are up, <1>warn</1> when alerts are triggered, and <2>error</2> when any system is down."
@@ -3077,6 +3131,15 @@ msgstr "Type"
 msgid "Unable to get Proxmox guests from {names}. Check the agent logs for details."
 msgstr "Unable to get Proxmox guests from {names}. Check the agent logs for details."
 
+#: src/components/routes/system/security-status.tsx
+msgid "Unable to refresh the security source status."
+msgstr "Unable to refresh the security source status."
+
+#: src/components/routes/system/security-status.tsx
+#: src/components/routes/system/security-status.tsx
+msgid "Unavailable"
+msgstr "Unavailable"
+
 #: src/lib/alerts.ts
 msgid "Unhealthy"
 msgstr "Unhealthy"
@@ -3096,6 +3159,12 @@ msgstr "Unit preferences"
 msgid "Universal token"
 msgstr "Universal token"
 
+#: src/components/routes/system/security-status.tsx
+#: src/components/routes/system/security-status.tsx
+msgctxt "Security log source"
+msgid "Unknown"
+msgstr "Unknown"
+
 #. Context: Battery state
 #: src/components/proxmox-table/proxmox-table-columns.tsx
 #: src/components/routes/system/storage-pools-table.tsx
@@ -3103,6 +3172,10 @@ msgstr "Universal token"
 #: src/lib/i18n.ts
 msgid "Unknown"
 msgstr "Unknown"
+
+#: src/components/routes/system/security-status.tsx
+msgid "Unknown cause"
+msgstr "Unknown cause"
 
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -3250,6 +3323,10 @@ msgstr "Visible Fields"
 #: src/components/routes/system/chart-card.tsx
 msgid "Waiting for enough records to display"
 msgstr "Waiting for enough records to display"
+
+#: src/components/routes/system/security-status.tsx
+msgid "Waiting for the first security scan."
+msgstr "Waiting for the first security scan."
 
 #: src/components/routes/settings/general.tsx
 msgid "Want to help improve our translations? Check <0>Crowdin</0> for details."

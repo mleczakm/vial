@@ -227,7 +227,7 @@ func (a *Agent) gatherStats(options common.DataRequestOptions) *system.CombinedD
 	data, isCached := a.cache.Get(cacheTimeMs)
 	if isCached {
 		slog.Debug("Cached data", "cacheTimeMs", cacheTimeMs)
-		return data
+		return a.attachSecurityReport(data, options)
 	}
 
 	*data = system.CombinedData{
@@ -285,10 +285,6 @@ func (a *Agent) gatherStats(options common.DataRequestOptions) *system.CombinedD
 		data.Info.RebootRequired = a.packageUpdates.rebootRequired()
 	}
 
-	if options.SecurityScan && a.securityScanner != nil && cacheTimeMs == defaultDataCacheTimeMs {
-		data.Security = a.securityScanner.get(time.Now(), a.dockerManager.runningContainers(), a.tcpConnections[tcpSynRecvIndex])
-	}
-
 	data.Stats.ExtraFs = make(map[string]*system.FsStats)
 	data.Info.ExtraFsPct = make(map[string]float64)
 	for name, stats := range a.fsStats {
@@ -317,7 +313,8 @@ func (a *Agent) gatherStats(options common.DataRequestOptions) *system.CombinedD
 	a.cache.Set(data, cacheTimeMs)
 
 	a.dropNonFinite(data)
-	return a.attachSystemDetails(data, cacheTimeMs, options.IncludeDetails)
+	data = a.attachSystemDetails(data, cacheTimeMs, options.IncludeDetails)
+	return a.attachSecurityReport(data, options)
 }
 
 // Start initializes and starts the agent with optional WebSocket connection.

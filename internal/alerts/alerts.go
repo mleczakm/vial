@@ -2,6 +2,7 @@
 package alerts
 
 import (
+	"errors"
 	"fmt"
 	"net/mail"
 	"net/url"
@@ -136,7 +137,10 @@ func (am *AlertManager) bindEvents() {
 		return e.Next()
 	})
 	am.hub.OnRecordAfterUpdateSuccess("alerts").BindFunc(updateHistoryOnAlertUpdate)
-	am.hub.OnRecordAfterDeleteSuccess("alerts").BindFunc(resolveHistoryOnAlertDelete)
+	am.hub.OnRecordAfterDeleteSuccess("alerts").BindFunc(func(e *core.RecordEvent) error {
+		am.securityNotices.forget(e.Record.Id)
+		return resolveHistoryOnAlertDelete(e)
+	})
 	am.hub.OnRecordAfterUpdateSuccess("smart_devices").BindFunc(am.handleSmartDeviceAlert)
 	am.hub.OnRecordAfterCreateSuccess("zfs_pools").BindFunc(am.handleZfsPoolCreateAlert)
 	am.hub.OnRecordAfterUpdateSuccess("zfs_pools").BindFunc(am.handleZfsPoolAlert)
@@ -241,6 +245,11 @@ func (am *AlertManager) IsNotificationSilenced(userID, systemID string) bool {
 
 // SendAlert sends an alert to the user
 func (am *AlertManager) SendAlert(data AlertMessageData) error {
+	return am.sendAlert(data, false)
+}
+
+// sendAlert can report webhook failures to callers that retry delivery.
+func (am *AlertManager) sendAlert(data AlertMessageData, reportWebhookFailures bool) error {
 	// Stored subscriptions and queued notifications may outlive system access.
 	if data.SystemID != "" && !userHasSystem(am.hub, data.UserID, data.SystemID) {
 		return nil
@@ -266,6 +275,12 @@ func (am *AlertManager) SendAlert(data AlertMessageData) error {
 	}
 	if err := record.UnmarshalJSONField("settings", &userAlertSettings); err != nil {
 		am.hub.Logger().Error("Failed to unmarshal user settings", "err", err)
+		if reportWebhookFailures {
+			return fmt.Errorf("load notification settings: %w", err)
+		}
+	}
+	if reportWebhookFailures && len(userAlertSettings.Webhooks) == 0 && len(userAlertSettings.Emails) == 0 {
+		return errors.New("no notification destinations configured")
 	}
 	// send alerts via webhooks
 	send := sendPublicNotification
@@ -280,14 +295,18 @@ func (am *AlertManager) SendAlert(data AlertMessageData) error {
 			send = shoutrrr.Send
 		}
 	}
+	var deliveryErr error
 	for _, webhook := range userAlertSettings.Webhooks {
 		if err := am.sendShoutrrrAlert(webhook, data.Title, data.Message, data.Link, data.LinkText, send); err != nil {
 			am.hub.Logger().Error("Failed to send shoutrrr alert", "err", err)
+			if reportWebhookFailures {
+				deliveryErr = errors.Join(deliveryErr, err)
+			}
 		}
 	}
 	// send alerts via email
 	if len(userAlertSettings.Emails) == 0 {
-		return nil
+		return deliveryErr
 	}
 	addresses := []mail.Address{}
 	for _, address := range userAlertSettings.Emails {
@@ -315,10 +334,13 @@ func (am *AlertManager) SendAlert(data AlertMessageData) error {
 	}
 	err = am.hub.NewMailClient().Send(&message)
 	if err != nil {
-		return err
+		if deliveryErr == nil {
+			return err
+		}
+		return errors.Join(deliveryErr, err)
 	}
 	am.hub.Logger().Info("Sent email alert", "to", message.To, "subj", message.Subject)
-	return nil
+	return deliveryErr
 }
 
 // SendShoutrrrAlert sends an alert via a Shoutrrr URL

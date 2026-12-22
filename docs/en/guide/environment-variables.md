@@ -167,6 +167,7 @@ Environment variables may optionally be prefixed with `VIAL_AGENT_`.
 | `PRIMARY_SENSOR`          | unset   | Display specific temperature sensor in 'All Systems' table.                                          | - |
 | `SENSORS`                 | unset   | Whitelist or blacklist temperature sensors.                                                          | - |
 | `SENSORS_TIMEOUT`         | 2s      | Duration to customize the temperature collection timeout.                                            | 0.18.7 |
+| `SECURITY_AUTH_LOG`       | unset   | Read host authentication events from this file. See [Security Alerts](./security-alerts).           | - |
 | `SERVICE_PATTERNS`        | unset   | List of systemd service patterns to monitor.                                                         | 0.18.5 |
 | `SKIP_GPU`                | false   | Disable GPU monitoring.                                                                              | 0.12.12 |
 | `SKIP_SECURITY_SCAN`      | false   | Never scan logs for attacks. See [Security Alerts](./security-alerts).                               | - |

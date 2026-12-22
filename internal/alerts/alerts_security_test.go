@@ -3,8 +3,10 @@
 package alerts_test
 
 import (
+	"fmt"
 	"strings"
 	"testing"
+	"time"
 
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	"github.com/henrygd/beszel/internal/alerts"
@@ -100,6 +102,50 @@ func TestSecurityAlertAfterHubRestart(t *testing.T) {
 	assert.Zero(t, hub.TestMailer.TotalSend(), "already notified before the restart")
 	require.NoError(t, am.HandleSecurityAlerts(system, securityData(webScan, breakIn)))
 	assert.Equal(t, 1, hub.TestMailer.TotalSend())
+}
+
+func TestIncompleteSecurityReportDoesNotClearAlert(t *testing.T) {
+	hub, system, alert := securityTestSetup(t, true)
+	defer hub.Cleanup()
+	am := alerts.NewTestAlertManagerWithoutWorker(hub)
+	data := &systemEntity.CombinedData{Security: &security.Report{Incomplete: true}}
+	require.NoError(t, am.HandleSecurityAlerts(system, data))
+	assert.True(t, isTriggered(t, hub, alert))
+	data.Security.Incomplete = false
+	require.NoError(t, am.HandleSecurityAlerts(system, data))
+	assert.False(t, isTriggered(t, hub, alert))
+}
+
+func TestSecurityAlertIncludesAllFreshFindings(t *testing.T) {
+	hub, system, _ := securityTestSetup(t, false)
+	defer hub.Cleanup()
+	am := alerts.NewTestAlertManagerWithoutWorker(hub)
+	var findings []security.Finding
+	for i := 1; i <= 10; i++ {
+		findings = append(findings, security.Finding{Rule: security.RuleSSHLoginAfterFailures, Critical: true, IPs: []string{fmt.Sprintf("203.0.113.%d", i)}})
+	}
+	require.NoError(t, am.HandleSecurityAlerts(system, securityData(findings...)))
+	assert.Equal(t, 2, hub.TestMailer.TotalSend())
+	assert.Contains(t, hub.TestMailer.LastMessage().Text, "203.0.113.10")
+}
+
+func TestSecurityAlertRetriesFailedWebhook(t *testing.T) {
+	hub, system, alert := securityTestSetup(t, false)
+	defer hub.Cleanup()
+	settings, err := hub.FindFirstRecordByFilter("user_settings", "user={:user}", map[string]any{"user": alert.GetString("user")})
+	require.NoError(t, err)
+	settings.Set("settings", `{"emails":[],"webhooks":["invalid://"]}`)
+	require.NoError(t, hub.Save(settings))
+	am := alerts.NewTestAlertManagerWithoutWorker(hub)
+	now := time.Now()
+	require.Error(t, am.HandleSecurityAlertsAtForTesting(system, securityData(breakIn), now))
+	settings.Set("settings", `{"emails":["test@example.com"],"webhooks":[]}`)
+	require.NoError(t, hub.Save(settings))
+	require.NoError(t, am.HandleSecurityAlertsAtForTesting(system, securityData(breakIn), now.Add(time.Second)))
+	assert.Zero(t, hub.TestMailer.TotalSend(), "delivery waits for the backoff")
+	require.NoError(t, am.HandleSecurityAlertsAtForTesting(system, securityData(breakIn), now.Add(time.Minute)))
+	require.NoError(t, am.HandleSecurityAlertsAtForTesting(system, securityData(breakIn), now.Add(2*time.Minute)))
+	assert.Equal(t, 1, hub.TestMailer.TotalSend(), "retry succeeds once and establishes the cooldown")
 }
 
 func TestSecurityAlertSanitizesAgentValues(t *testing.T) {

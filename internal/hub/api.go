@@ -223,6 +223,7 @@ func (h *Hub) registerApiRoutes(se *core.ServeEvent) error {
 	apiAuth.GET("/systemd/logs", h.getSystemdLogs)
 	// get pending package updates
 	apiAuth.GET("/package-updates", h.getPackageUpdates)
+	apiAuth.GET("/security/status", h.getSecurityStatus)
 	// get live details for a Proxmox VE guest
 	apiAuth.GET("/proxmox/guest", h.getProxmoxGuest)
 	// /containers routes
@@ -237,6 +238,23 @@ func (h *Hub) registerApiRoutes(se *core.ServeEvent) error {
 		return err
 	}
 	return nil
+}
+
+func (h *Hub) getSecurityStatus(e *core.RequestEvent) error {
+	e.Response.Header().Set("Cache-Control", "no-store")
+	systemID := e.Request.URL.Query().Get("system")
+	if systemID == "" {
+		return e.BadRequestError("Invalid system parameter", nil)
+	}
+	system, err := h.sm.GetSystem(systemID)
+	if err != nil || !system.HasUser(e.App, e.Auth) {
+		return e.NotFoundError("", nil)
+	}
+	enabled := h.NeedsSecurityScan(systemID)
+	if !enabled {
+		return e.JSON(http.StatusOK, map[string]any{"enabled": false, "status": nil})
+	}
+	return e.JSON(http.StatusOK, map[string]any{"enabled": true, "status": system.SecuritySourceStatus()})
 }
 
 // getInfo returns data needed by authenticated users, such as the public key and current version

@@ -25,13 +25,28 @@ const (
 	securityMaxListed = 8
 	// securityMaxSourceLen caps a container name in a notification.
 	securityMaxSourceLen = 64
+	securityRetryMin     = time.Minute
+	securityRetryMax     = 15 * time.Minute
 )
 
 // securityNotices remembers which findings each alert has already notified about.
 // It is kept in memory only; see HandleSecurityAlerts for what happens on restart.
 type securityNotices struct {
 	sync.Mutex
-	sent map[string]map[string]time.Time // alert ID -> finding key -> last time it was reported
+	byAlert map[string]map[securityFindingKey]*securityNotice
+}
+
+type securityFindingKey struct {
+	rule       security.Rule
+	source, ip string
+}
+
+type securityNotice struct {
+	lastSeen  time.Time
+	inFlight  bool
+	delivered bool
+	nextRetry time.Time
+	delay     time.Duration
 }
 
 // NeedsSecurityScan reports whether any user has a security alert for the system.
@@ -47,103 +62,129 @@ func (am *AlertManager) NeedsSecurityScan(systemID string) bool {
 // and again only after it has been gone for the cooldown. Clearing is silent, because an attack that stops is not evidence
 // that nothing happened.
 func (am *AlertManager) HandleSecurityAlerts(systemRecord *core.Record, data *system.CombinedData) error {
+	return am.handleSecurityAlerts(systemRecord, data, time.Now())
+}
+
+func (am *AlertManager) handleSecurityAlerts(systemRecord *core.Record, data *system.CombinedData, now time.Time) error {
 	// A nil report means the agent has not scanned, so the state is unknown.
 	if data == nil || data.Security == nil {
 		return nil
 	}
 	findings := data.Security.Findings
-	now := time.Now()
 	var result error
 	for _, alertData := range am.alertsCache.GetAlertsByName(systemRecord.Id, alertNameSecurity) {
-		fresh := am.securityNotices.claim(alertData, findings, now)
-		if triggered := len(findings) > 0; triggered != alertData.Triggered {
+		if triggered := len(findings) > 0; triggered != alertData.Triggered && (triggered || !data.Security.Incomplete) {
 			if err := am.setAlertTriggered(alertData, triggered); err != nil {
-				am.securityNotices.release(alertData.Id, fresh)
 				result = errors.Join(result, err)
 				continue
 			}
 		}
-		if len(fresh) == 0 {
-			continue
-		}
-		if err := am.sendSecurityAlert(systemRecord.GetString("name"), alertData, fresh); err != nil {
-			result = errors.Join(result, err)
+		fresh := am.securityNotices.claim(alertData, findings, now)
+		// Every claimed finding must actually be included in a notification.
+		for len(fresh) > 0 {
+			batch := fresh[:min(len(fresh), securityMaxListed)]
+			err := am.sendSecurityAlert(systemRecord.GetString("name"), alertData, batch)
+			am.securityNotices.finish(alertData.Id, batch, now, err)
+			if err != nil {
+				result = errors.Join(result, err)
+			}
+			fresh = fresh[len(batch):]
 		}
 	}
 	return result
 }
 
-// claim returns the findings that should be notified now and marks them as sent.
-func (n *securityNotices) claim(alertData CachedAlertData, findings []security.Finding, now time.Time) []security.Finding {
+// A login from a new address is a separate incident. Ordinary findings are
+// deduplicated by rule and source, even if the top addresses change.
+func noticeKey(f security.Finding) securityFindingKey {
+	key := securityFindingKey{rule: f.Rule, source: f.Source}
+	if f.Critical && len(f.IPs) > 0 {
+		key.ip = f.IPs[0]
+	}
+	return key
+}
+
+// claim reserves a finding while delivery is in flight. Failed deliveries remain
+// eligible for retry even if an incomplete report temporarily omits the finding.
+func (n *securityNotices) claim(alert CachedAlertData, findings []security.Finding, now time.Time) []security.Finding {
 	n.Lock()
 	defer n.Unlock()
 
-	sent, known := n.sent[alertData.Id]
-	if len(findings) == 0 && !known {
+	notices, known := n.byAlert[alert.Id]
+	for key, notice := range notices {
+		if !notice.inFlight && now.Sub(notice.lastSeen) >= securityNoticeCooldown {
+			delete(notices, key)
+		}
+	}
+	if len(findings) == 0 {
+		if len(notices) == 0 {
+			delete(n.byAlert, alert.Id)
+		}
 		return nil
 	}
 	if !known {
-		if n.sent == nil {
-			n.sent = make(map[string]map[string]time.Time)
+		if n.byAlert == nil {
+			n.byAlert = make(map[string]map[securityFindingKey]*securityNotice)
 		}
-		sent = make(map[string]time.Time)
-		n.sent[alertData.Id] = sent
-	}
-	for key, at := range sent {
-		if now.Sub(at) >= securityNoticeCooldown {
-			delete(sent, key)
-		}
-	}
-	if len(findings) == 0 && len(sent) == 0 {
-		delete(n.sent, alertData.Id)
-		return nil
+		notices = make(map[securityFindingKey]*securityNotice)
+		n.byAlert[alert.Id] = notices
 	}
 
 	var fresh []security.Finding
+	reserve := func(f security.Finding) {
+		key := noticeKey(f)
+		notice := notices[key]
+		if notice == nil {
+			// On hub restart, repeat only critical findings of an existing incident.
+			notice = &securityNotice{delivered: !known && alert.Triggered && !f.Critical}
+			notices[key] = notice
+		}
+		notice.lastSeen = now
+		if notice.delivered || notice.inFlight || now.Before(notice.nextRetry) {
+			return
+		}
+		notice.inFlight = true
+		fresh = append(fresh, f)
+	}
 	for _, finding := range findings {
-		isNew := false
-		for _, key := range securityFindingKeys(finding) {
-			if _, ok := sent[key]; !ok {
-				isNew = true
+		if finding.Critical && len(finding.IPs) > 1 {
+			// Older agents can group several logins. A failure for one new IP
+			// must not reset the cooldown for the others.
+			for _, ip := range finding.IPs {
+				finding.IPs = []string{ip}
+				reserve(finding)
 			}
-			sent[key] = now
+		} else {
+			reserve(finding)
 		}
-		if !isNew {
-			continue
-		}
-		// If the alert is triggered but nothing is remembered, the hub restarted
-		// during an incident that was already notified. Repeat only what matters most.
-		if !known && alertData.Triggered && !finding.Critical {
-			continue
-		}
-		fresh = append(fresh, finding)
 	}
 	return fresh
 }
 
-func (n *securityNotices) release(alertID string, findings []security.Finding) {
+func (n *securityNotices) finish(alertID string, batch []security.Finding, now time.Time, err error) {
 	n.Lock()
 	defer n.Unlock()
-	for _, finding := range findings {
-		for _, key := range securityFindingKeys(finding) {
-			delete(n.sent[alertID], key)
+	for _, finding := range batch {
+		notice := n.byAlert[alertID][noticeKey(finding)]
+		if notice == nil { // the alert was deleted during delivery
+			continue
+		}
+		notice.inFlight = false
+		if err == nil {
+			notice.delivered = true
+			notice.delay = 0
+			notice.nextRetry = time.Time{}
+		} else {
+			notice.delay = min(max(2*notice.delay, securityRetryMin), securityRetryMax)
+			notice.nextRetry = now.Add(notice.delay)
 		}
 	}
 }
 
-// securityFindingKeys identifies a finding for deduplication. Addresses only count
-// for critical findings: attackers rotate them, but a login from another address
-// is a separate break-in.
-func securityFindingKeys(finding security.Finding) []string {
-	key := string(finding.Rule) + "|" + finding.Source
-	if !finding.Critical || len(finding.IPs) == 0 {
-		return []string{key}
-	}
-	keys := make([]string, len(finding.IPs))
-	for i, ip := range finding.IPs {
-		keys[i] = key + "|" + ip
-	}
-	return keys
+func (n *securityNotices) forget(alertID string) {
+	n.Lock()
+	defer n.Unlock()
+	delete(n.byAlert, alertID)
 }
 
 func (am *AlertManager) sendSecurityAlert(systemName string, alertData CachedAlertData, findings []security.Finding) error {
@@ -151,10 +192,6 @@ func (am *AlertManager) sendSecurityAlert(systemName string, alertData CachedAle
 	var message strings.Builder
 	for i, finding := range findings {
 		critical = critical || finding.Critical
-		if i == securityMaxListed {
-			fmt.Fprintf(&message, "\n…and %d more", len(findings)-i)
-			break
-		}
 		if i > 0 {
 			message.WriteByte('\n')
 		}
@@ -165,14 +202,14 @@ func (am *AlertManager) sendSecurityAlert(systemName string, alertData CachedAle
 	if critical {
 		title = fmt.Sprintf("Possible break-in on %s \U0001F6A8", systemName) // Police light emoji
 	}
-	return am.SendAlert(AlertMessageData{
+	return am.sendAlert(AlertMessageData{
 		UserID:   alertData.UserID,
 		SystemID: alertData.SystemID,
 		Title:    title,
 		Message:  message.String(),
 		Link:     am.hub.MakeLink("system", alertData.SystemID),
 		LinkText: "View " + systemName,
-	})
+	}, true)
 }
 
 // describeSecurityFinding writes one notification line. Values come from the agent,

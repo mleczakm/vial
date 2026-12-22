@@ -6,6 +6,8 @@ Shoutrrr is a Go library originally developed for use in [Watchtower](https://gi
 
 URLs are configured in settings (**Settings** > **Notifications**). Alerts are enabled in the systems table.
 
+[Security Alerts](../security-alerts.md) use the same destinations and quiet hours. See [delivery and recovery](../security-alerts.md#delivery-and-recovery) for retry timing and repeat notifications.
+
 ## Services overview
 
 Click on the service for a more thorough explanation.

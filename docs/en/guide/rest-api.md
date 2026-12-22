@@ -28,6 +28,33 @@ const systems = await pb.collection('systems').getList(1, 20, {
 console.log(systems)
 ```
 
+## Security scan status
+
+Use `GET /api/beszel/security/status?system=<system-id>` to check [Security Alerts coverage](./security-alerts.md#check-scan-coverage). The caller must be authenticated and have access to the system. For example, with the authenticated PocketBase client from the previous example, request the first system's status.
+
+```ts
+if (systems.items.length) {
+  const { enabled, status } = await pb.send('/api/beszel/security/status', {
+    method: 'GET',
+    query: { system: systems.items[0].id },
+  })
+  console.log(enabled, status)
+}
+```
+
+`enabled` is true if any user has a Security alert on this system. A `null` status means scanning is disabled on the hub or the hub has no report yet. The endpoint returns HTTP 404 for an unknown system or a system the user cannot access.
+
+| Status field | Meaning |
+| --- | --- |
+| `scannedAt`, `receivedAt` | Unix seconds according to the agent and the hub, respectively. A cached scan retains its original receipt time. |
+| `incomplete` | At least one source or detection limit prevented a complete scan. |
+| `hostLogStatus` | `available`, `unavailable` or `incomplete` |
+| `dockerStatus` | `available`, `unavailable` or `unconfigured` |
+| `unavailableSources` | Names of failed or skipped containers, or `null` |
+| `recentGaps` | Docker cursor warnings with `source`, `time` in Unix seconds and `reason` (`cursor_missing` or `cursor_stalled`), or `null` |
+
+An empty status string or zero scan timestamp indicates missing information, for example from an older agent. The response omits findings, client addresses and raw log lines.
+
 ## Adding users to systems
 
 This example adds specific users to specific systems.

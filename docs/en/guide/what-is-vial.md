@@ -60,6 +60,7 @@ services:
 - **Lightweight**: Smaller and less resource-intensive than leading solutions.
 - **Simple**: Easy setup with little manual configuration required.
 - **Alerts**: Configurable alerts for most metrics. Supports many notification services.
+- **[Security Alerts](./security-alerts.md)** detect suspicious logins, web attacks and miner activity. Enable scanning per system and check log coverage on its detail page.
 - **Docker stats**: Tracks CPU, memory, and network usage history for each container.
 - **Network monitoring**: Monitor response time and interruptions directly from agents.
 - **S.M.A.R.T.**: Disk health data and notifications on drive failure.

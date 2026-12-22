@@ -375,13 +375,13 @@ msgstr ""
 msgid "Automatic copy requires a secure context."
 msgstr "Аутоматско копирање захтева безбедан контекст."
 
-#. Package version available to install
-#: src/components/routes/system/package-updates-table.tsx
+#: src/components/routes/system/storage-pools-table.tsx
+msgctxt "Disk space available"
 msgid "Available"
 msgstr "Доступно"
 
-#: src/components/routes/system/storage-pools-table.tsx
-msgctxt "Disk space available"
+#. Package version available to install
+#: src/components/routes/system/package-updates-table.tsx
 msgid "Available"
 msgstr "Доступно"
 
@@ -2548,6 +2548,7 @@ msgstr "Sekunde između pingova (podrazumevano: 60)"
 #. Security update
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
+#: src/lib/alerts.ts
 msgid "Security"
 msgstr "Безбедност"
 
@@ -2717,6 +2718,10 @@ msgstr "Подржи"
 msgid "Suspended"
 msgstr "Суспендовано"
 
+#: src/lib/alerts.ts
+msgid "Suspicious activity was detected"
+msgstr "Откривена је сумњива активност"
+
 #: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Swap"
@@ -2862,6 +2867,10 @@ msgstr "Testiraj heartbeat"
 #: src/components/routes/settings/notifications.tsx
 msgid "Test notification sent"
 msgstr "Тест обавештење послато"
+
+#: src/lib/alerts.ts
+msgid "The agent scans container and login logs only while this alert is enabled."
+msgstr "Агент прегледа логове контејнера и пријава само док је ово упозорење омогућено."
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "The overall status is <0>ok</0> when all systems are up, <1>warn</1> when alerts are triggered, and <2>error</2> when any system is down."
@@ -3028,6 +3037,10 @@ msgstr "Окида се када CPU употреба премаши праг"
 #: src/lib/alerts.ts
 msgid "Triggers when GPU usage exceeds a threshold"
 msgstr "Окида се када GPU употреба премаши праг"
+
+#: src/lib/alerts.ts
+msgid "Triggers when logs show an attack or a possible break-in"
+msgstr "Покреће се када логови показују напад или могући упад"
 
 #: src/lib/alerts.ts
 msgid "Triggers when memory usage exceeds a threshold"

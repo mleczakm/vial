@@ -67,6 +67,7 @@ type Agent struct {
 	monitorManager            *MonitorManager                                       // Manages network monitors
 	storagePoolManager        *StoragePoolManager                                   // Manages storage pool and dataset data
 	packageUpdates            *packageUpdatesManager                                // Checks for pending package updates
+	securityScanner           *securityScanner                                      // Looks for attacks in logs, only when the hub asks
 	lastHubRequest            atomic.Int64                                          // Wall clock Unix nanoseconds of the last hub stats request
 	lastNonFinite             string                                                // fields last replaced by dropNonFinite, to log only on change
 }
@@ -190,6 +191,8 @@ func NewAgent(dataDir ...string) (agent *Agent, err error) {
 
 	agent.packageUpdates = newPackageUpdatesManager(agent.dataDir)
 
+	agent.securityScanner = newSecurityScanner(agent)
+
 	// initialize GPU manager
 	agent.gpuManager, err = NewGPUManager()
 	if err != nil {
@@ -224,7 +227,7 @@ func (a *Agent) gatherStats(options common.DataRequestOptions) *system.CombinedD
 	data, isCached := a.cache.Get(cacheTimeMs)
 	if isCached {
 		slog.Debug("Cached data", "cacheTimeMs", cacheTimeMs)
-		return data
+		return a.attachSecurityReport(data, options)
 	}
 
 	*data = system.CombinedData{
@@ -310,7 +313,8 @@ func (a *Agent) gatherStats(options common.DataRequestOptions) *system.CombinedD
 	a.cache.Set(data, cacheTimeMs)
 
 	a.dropNonFinite(data)
-	return a.attachSystemDetails(data, cacheTimeMs, options.IncludeDetails)
+	data = a.attachSystemDetails(data, cacheTimeMs, options.IncludeDetails)
+	return a.attachSecurityReport(data, options)
 }
 
 // Start initializes and starts the agent with optional WebSocket connection.

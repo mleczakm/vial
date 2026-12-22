@@ -28,7 +28,7 @@ export const shared = defineConfig({
 		},
 
 		editLink: {
-			pattern: 'https://github.com/mleczakm/vial/tree/main/docs/edit/main/:path',
+			pattern: 'https://github.com/mleczakm/vial/edit/main/docs/:path',
 		},
 
 		nav: [

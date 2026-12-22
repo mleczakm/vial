@@ -1,5 +1,5 @@
 import { t } from "@lingui/core/macro"
-import { ContainerIcon, CpuIcon, HardDriveIcon, MemoryStickIcon, NetworkIcon, ServerCrashIcon, ServerIcon, ShieldCheckIcon, UnplugIcon, PackageOpenIcon, RotateCcwIcon } from "lucide-react"
+import { ContainerIcon, CpuIcon, HardDriveIcon, MemoryStickIcon, NetworkIcon, ServerCrashIcon, ServerIcon, ShieldAlertIcon, ShieldCheckIcon, UnplugIcon, PackageOpenIcon, RotateCcwIcon } from "lucide-react"
 import { computed } from "nanostores"
 import type { RecordSubscription } from "pocketbase"
 import { EthernetIcon, GpuIcon, ThermometerIcon, BatteryMediumIcon, HourglassIcon } from "@/components/ui/icons"
@@ -183,6 +183,16 @@ export const alertInfo: Record<string, AlertInfo> = {
     desc: () => t`Triggers when any systemd service enters the failed state`,
     triggeredDesc: () => t`One or more services are in a failed state`,
     /** Fires on first observation - the agent only polls systemd every 10 minutes */
+    noDuration: true,
+    noThreshold: true,
+  },
+  Security: {
+    name: () => t`Security`,
+    unit: "",
+    icon: ShieldAlertIcon,
+    desc: () => t`Triggers when logs show an attack or a possible break-in`,
+    note: () => t`The agent scans container and login logs only while this alert is enabled.`,
+    triggeredDesc: () => t`Suspicious activity was detected`,
     noDuration: true,
     noThreshold: true,
   },

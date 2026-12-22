@@ -375,13 +375,13 @@ msgstr ""
 msgid "Automatic copy requires a secure context."
 msgstr "只有在受保護的環境（HTTPS）才能自動複製。"
 
-#. Package version available to install
-#: src/components/routes/system/package-updates-table.tsx
+#: src/components/routes/system/storage-pools-table.tsx
+msgctxt "Disk space available"
 msgid "Available"
 msgstr "可用"
 
-#: src/components/routes/system/storage-pools-table.tsx
-msgctxt "Disk space available"
+#. Package version available to install
+#: src/components/routes/system/package-updates-table.tsx
 msgid "Available"
 msgstr "可用"
 
@@ -2548,6 +2548,7 @@ msgstr "Ping 之間的秒數 (預設：60)"
 #. Security update
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/package-updates-table.tsx
+#: src/lib/alerts.ts
 msgid "Security"
 msgstr "安全性"
 
@@ -2717,6 +2718,10 @@ msgstr "支持我們"
 msgid "Suspended"
 msgstr "已暫停"
 
+#: src/lib/alerts.ts
+msgid "Suspicious activity was detected"
+msgstr "偵測到可疑活動"
+
 #: src/components/proxmox-table/guest-sheet.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Swap"
@@ -2862,6 +2867,10 @@ msgstr "測試 Heartbeat"
 #: src/components/routes/settings/notifications.tsx
 msgid "Test notification sent"
 msgstr "已發送測試通知"
+
+#: src/lib/alerts.ts
+msgid "The agent scans container and login logs only while this alert is enabled."
+msgstr "只有在啟用此警報時，代理程式才會掃描容器和登入日誌。"
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "The overall status is <0>ok</0> when all systems are up, <1>warn</1> when alerts are triggered, and <2>error</2> when any system is down."
@@ -3028,6 +3037,10 @@ msgstr "當 CPU 使用率超過閾值時觸發"
 #: src/lib/alerts.ts
 msgid "Triggers when GPU usage exceeds a threshold"
 msgstr "當 GPU 使用率超過閾值時觸發"
+
+#: src/lib/alerts.ts
+msgid "Triggers when logs show an attack or a possible break-in"
+msgstr "當日誌顯示攻擊或可能的入侵時觸發"
 
 #: src/lib/alerts.ts
 msgid "Triggers when memory usage exceeds a threshold"

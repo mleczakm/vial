@@ -23,6 +23,7 @@ import (
 	"github.com/henrygd/beszel/internal/entities/container"
 	"github.com/henrygd/beszel/internal/entities/monitor"
 	"github.com/henrygd/beszel/internal/entities/proxmox"
+	securityEntity "github.com/henrygd/beszel/internal/entities/security"
 	"github.com/henrygd/beszel/internal/entities/smart"
 	"github.com/henrygd/beszel/internal/entities/system"
 	"github.com/henrygd/beszel/internal/entities/systemd"
@@ -60,6 +61,9 @@ type System struct {
 	smartInterval  time.Duration                  // Interval for periodic SMART data updates
 	zfsFetching    atomic.Bool                    // True if ZFS pools are currently being fetched
 	zfsInterval    time.Duration                  // Interval for periodic ZFS detail data updates
+
+	// The API reads this snapshot concurrently with the system updater.
+	securityStatus atomic.Pointer[securityEntity.SourceStatus]
 
 	// A fresh connection needs a full monitor configuration sync.
 	monitorsNeedSync atomic.Bool
@@ -168,7 +172,8 @@ func (sys *System) update() error {
 		return nil
 	}
 	options := common.DataRequestOptions{
-		CacheTimeMs: uint16(interval),
+		CacheTimeMs:  uint16(interval),
+		SecurityScan: sys.manager.hub.NeedsSecurityScan(sys.Id),
 	}
 	// fetch system details if not already fetched
 	if !sys.detailsFetched.Load() {
@@ -192,6 +197,7 @@ func (sys *System) update() error {
 	// ensure deprecated fields from older agents are migrated to current fields
 	migrateDeprecatedFields(data, !sys.detailsFetched.Load())
 	sys.data = data
+	sys.updateSecurityStatus(options.SecurityScan, data.Security, time.Now())
 
 	prevUptime := sys.getPrevUptime()
 
@@ -247,6 +253,59 @@ func (sys *System) update() error {
 	}
 
 	return err
+}
+
+// SecuritySourceStatus returns the last completed agent report, if any.
+func (sys *System) SecuritySourceStatus() *securityEntity.SourceStatus {
+	return sys.securityStatus.Load()
+}
+
+func (sys *System) updateSecurityStatus(enabled bool, report *securityEntity.Report, now time.Time) {
+	if !enabled {
+		sys.securityStatus.Store(nil)
+		return
+	}
+	if report == nil {
+		return
+	}
+	receivedAt := now.Unix()
+	if prev := sys.securityStatus.Load(); prev != nil && report.ScannedAt == prev.ScannedAt {
+		receivedAt = prev.ReceivedAt
+	}
+	// Only expose bounded coverage metadata. Agent reports may also contain
+	// findings and addresses that do not belong in this endpoint.
+	status := &securityEntity.SourceStatus{
+		ScannedAt:  report.ScannedAt,
+		ReceivedAt: receivedAt,
+		Incomplete: report.Incomplete,
+	}
+	switch report.HostLogStatus {
+	case "available", "unavailable", "incomplete":
+		status.HostLogStatus = report.HostLogStatus
+	}
+	switch report.DockerStatus {
+	case "available", "unavailable", "unconfigured":
+		status.DockerStatus = report.DockerStatus
+	}
+	for _, source := range report.UnavailableSources[:min(len(report.UnavailableSources), securityEntity.MaxReportedSources)] {
+		status.UnavailableSources = append(status.UnavailableSources, securitySourceName(source))
+	}
+	for _, gap := range report.RecentGaps[:min(len(report.RecentGaps), securityEntity.MaxReportedSources)] {
+		gap.Source = securitySourceName(gap.Source)
+		if gap.Reason != "cursor_stalled" && gap.Reason != "cursor_missing" {
+			gap.Reason = ""
+		}
+		status.RecentGaps = append(status.RecentGaps, gap)
+	}
+	sys.securityStatus.Store(status)
+}
+
+func securitySourceName(source string) string {
+	const maxBytes = 256
+	if len(source) <= maxBytes {
+		return source
+	}
+	return strings.ToValidUTF8(source[:maxBytes], "") + "…"
 }
 
 func (sys *System) handlePaused() {

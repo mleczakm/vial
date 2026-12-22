@@ -5,6 +5,7 @@ import { SystemStatus } from "@/lib/enums"
 import type { GPUData } from "@/types"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import InfoBar from "./system/info-bar"
+import { SecuritySourceStatus } from "./system/security-status"
 import { useSystemData } from "./system/use-system-data"
 import { CpuChart, ContainerCpuChart } from "./system/charts/cpu-charts"
 import { MemoryChart, ContainerMemoryChart, SwapChart } from "./system/charts/memory-charts"
@@ -16,7 +17,17 @@ import { WiFiChart } from "./system/charts/wifi-chart"
 import { TcpConnectionsChart } from "./system/charts/tcp-connections-chart"
 import { GpuPowerChart, GpuCharts } from "./system/charts/gpu-charts"
 import { ProxmoxCharts } from "./system/charts/proxmox-charts"
-import { LazyContainersTable, LazyNetworkMonitorsTable, LazyPackageUpdatesTable, LazyProxmoxTable, LazySmartTable, LazySystemdTable, LazyZfsTable, ProxmoxTable, SystemdTable } from "./system/lazy-tables"
+import {
+	LazyContainersTable,
+	LazyNetworkMonitorsTable,
+	LazyPackageUpdatesTable,
+	LazyProxmoxTable,
+	LazySmartTable,
+	LazySystemdTable,
+	LazyZfsTable,
+	ProxmoxTable,
+	SystemdTable,
+} from "./system/lazy-tables"
 import { LoadAverageChart } from "./system/charts/load-average-chart"
 import { ContainerIcon, CpuIcon, HardDriveIcon, NetworkIcon, PackageIcon, TerminalSquareIcon } from "lucide-react"
 import { GpuIcon, ProxmoxIcon } from "../ui/icons"
@@ -378,6 +389,8 @@ export default memo(function SystemDetail({ id }: { id: string }) {
 				setDisplayMode={setDisplayMode}
 				details={details}
 			/>
+
+			<SecuritySourceStatus key={system.id} systemId={system.id} isOnline={system.status === SystemStatus.Up} />
 
 			{displayMode === "tabs" ? tabbedLayout() : defaultLayout()}
 		</div>

@@ -1,3 +1,19 @@
+## Vial 0.23.0
+
+### Security Alerts
+
+Vial 0.23 introduces [Security Alerts](https://mleczakm.github.io/vial/guide/security-alerts). Turn on one alert per system to monitor suspicious activity in host and container logs.
+
+- Detect repeated SSH and web login failures, sudo and su failures, suspicious web requests, miner output and possible SYN floods. A successful SSH password login after repeated failures for the same account and address triggers a **Possible break-in** notification.
+- Check **Security log sources** on the system page to see when the last scan arrived, which sources were unavailable and whether Docker log rotation may have left gaps. An incomplete scan keeps an active alert open.
+- Receive new findings through your existing notification channels, even while an alert is active. The hub retries failed deliveries while the finding remains active.
+
+### Upgrade notes
+
+Upgrade the hub and agents to Vial 0.23.0. Scanning is off by default. Configure a notification destination, then enable **Security** for each system you want to monitor. The agent analyzes logs locally and sends findings and source status to the hub. Raw log lines and account names stay on the agent.
+
+For host logins, grant the binary agent access to the system journal or set `VIAL_AGENT_SECURITY_AUTH_LOG` to a readable authentication log. In Docker, mount the host log directory read-only so the agent can follow rotation. Set `VIAL_AGENT_SKIP_SECURITY_SCAN=true` to disable scanning on an agent regardless of hub settings.
+
 ## Vial 0.22.12
 
 - Filter container and Proxmox guest charts to rescale the Y axis to matching series. If nothing matches, the chart dims all series. [PR #3069](https://github.com/henrygd/beszel/pull/3069), [issue #1960](https://github.com/henrygd/beszel/issues/1960)

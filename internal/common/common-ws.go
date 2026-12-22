@@ -72,6 +72,9 @@ type FingerprintResponse struct {
 type DataRequestOptions struct {
 	CacheTimeMs    uint16 `cbor:"0,keyasint"`
 	IncludeDetails bool   `cbor:"1,keyasint"`
+	// Vial-only fields use cbor keys from 100 so they never collide with keys Beszel allocates later.
+	// SecurityScan asks the agent to look for attacks in its logs. Agents do no scanning without it.
+	SecurityScan bool `cbor:"100,keyasint,omitempty"`
 }
 
 type ZfsDataRequest struct {

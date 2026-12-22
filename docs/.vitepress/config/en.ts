@@ -13,7 +13,7 @@ export const en = defineConfig({
 		},
 
 		editLink: {
-			pattern: "https://github.com/mleczakm/vial/tree/main/docs/edit/main/:path",
+			pattern: "https://github.com/mleczakm/vial/edit/main/docs/:path",
 			text: "Edit this page on GitHub",
 		},
 
@@ -115,6 +115,7 @@ function sidebarGuide(): DefaultTheme.SidebarItem[] {
 				{ text: "REST API", link: "rest-api" },
 				{ text: "Reverse Proxy", link: "reverse-proxy" },
 				{ text: "S.M.A.R.T. Data", link: "smart-data" },
+				{ text: "Security Alerts", link: "security-alerts" },
 				{ text: "Storage Pools", link: "storage-pools" },
 				{ text: "Systemd Services", link: "systemd" },
 				{ text: "User Accounts", link: "user-accounts" },

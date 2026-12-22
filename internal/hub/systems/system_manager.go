@@ -73,6 +73,7 @@ type hubLike interface {
 	CancelPendingStatusAlerts(systemID string)
 	CancelPendingContainerAlerts(systemID string)
 	CancelPendingPackageUpdateAlerts(systemID string)
+	NeedsSecurityScan(systemID string) bool
 }
 
 // NewSystemManager creates a new SystemManager instance with the provided hub.

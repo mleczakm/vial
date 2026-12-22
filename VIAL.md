@@ -208,6 +208,8 @@ Issues in the Beszel tracker addressed by the ports above.
 - Docker images ship a built-in `HEALTHCHECK` (hub and every agent variant): a 60-second exec-form probe that stats a
   file or makes one loopback request, with a faster 5-second interval during start-up. `vial health` no longer needs
   `--url` (defaults to `http://127.0.0.1:8090`). See the [Healthchecks guide](docs/en/guide/healthchecks.md).
+- A Security alert that detects attacks and possible break-ins from container and login logs. The agent scans only while
+  the alert is enabled and never sends log text to the hub. See the [Security Alerts guide](docs/en/guide/security-alerts.md).
 - No built-in third-party update mirror: Beszel's `gh.beszel.dev` default is removed. `--china-mirrors` / `--mirror`
   need an explicit proxy you trust (`VIAL_MIRROR_HOST` for `vial` / `vial-agent update`), because a mirror serves
   both the archive and its checksum.
@@ -230,5 +232,5 @@ Beszel's agent/hub CBOR messages identify fields by numeric key. Several upstrea
 each other or with fields already in `main`. Vial keeps upstream's keys as they are and gives every field it adds
 (or has to move) a key from 100 up, so they cannot collide with keys Beszel allocates later:
 `GpuMemUsed` 100, `GpuMemTotal` 101, `CpuFreqs` 102 (moved from 41, which collided with `MemBytes`),
-`BandwidthBytesSent/Recv` 103/104, `SwapPct` 105 (Info) and 106 (Stats), and the keys of #2796, #2696 and #2029.
+`CombinedData.Security` and `DataRequestOptions.SecurityScan` 100, `BandwidthBytesSent/Recv` 103/104, `SwapPct` 105 (Info) and 106 (Stats), and the keys of #2796, #2696 and #2029.
 A unit test (`TestCborKeysAreUnique` in `internal/entities/system`) fails if any of these structs uses a key twice, so a merge cannot reintroduce a collision unnoticed.

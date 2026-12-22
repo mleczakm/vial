@@ -136,7 +136,7 @@ func TestUpdatePingsAgentAfterFailedFetch(t *testing.T) {
 	var sys *System
 	select {
 	case wsConn := <-connections:
-		sys = &System{WsConn: wsConn}
+		sys = &System{WsConn: wsConn, manager: &SystemManager{hub: stubHub{}}}
 	case <-time.After(3 * time.Second):
 		t.Fatal("websocket connection was not established")
 	}
@@ -244,7 +244,7 @@ func TestSlowAgentKeepsConnectionAcrossPolls(t *testing.T) {
 			var sys *System
 			select {
 			case wsConn := <-connections:
-				sys = &System{WsConn: wsConn}
+				sys = &System{WsConn: wsConn, manager: &SystemManager{hub: stubHub{}}}
 			case <-time.After(3 * time.Second):
 				t.Fatal("websocket connection was not established")
 			}

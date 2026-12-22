@@ -1,5 +1,7 @@
 # Security
 
+To monitor suspicious sign-ins and activity in container logs, see [Security Alerts](./security-alerts.md).
+
 The hub and agent can communicate with each other over SSH or WebSocket.
 
 ## SSH connection

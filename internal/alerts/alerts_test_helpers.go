@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
+	"github.com/henrygd/beszel/internal/entities/system"
 )
 
 func NewTestAlertManagerWithoutWorker(app hubLike) *AlertManager {
@@ -110,4 +111,8 @@ func (am *AlertManager) SetAlertTriggered(alert CachedAlertData, triggered bool)
 // BuildContainerLogExcerpt exposes buildContainerLogExcerpt for testing.
 func BuildContainerLogExcerpt(raw string) string {
 	return buildContainerLogExcerpt(raw)
+}
+
+func (am *AlertManager) HandleSecurityAlertsAtForTesting(record *core.Record, data *system.CombinedData, now time.Time) error {
+	return am.handleSecurityAlerts(record, data, now)
 }

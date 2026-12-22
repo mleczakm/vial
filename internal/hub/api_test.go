@@ -600,6 +600,33 @@ func TestApiRoutesAuthentication(t *testing.T) {
 			ExpectedContent: []string{"Something went wrong while processing your request."},
 			TestAppFactory:  testAppFactory,
 		},
+		// Security source status is visible only to users with system access.
+		{
+			Name:            "GET /security/status - no auth",
+			Method:          http.MethodGet,
+			URL:             fmt.Sprintf("/api/beszel/security/status?system=%s", system.Id),
+			ExpectedStatus:  401,
+			ExpectedContent: []string{"requires valid"},
+			TestAppFactory:  testAppFactory,
+		},
+		{
+			Name:            "GET /security/status - other user",
+			Method:          http.MethodGet,
+			URL:             fmt.Sprintf("/api/beszel/security/status?system=%s", system.Id),
+			Headers:         map[string]string{"Authorization": user2Token},
+			ExpectedStatus:  404,
+			ExpectedContent: []string{"The requested resource wasn't found."},
+			TestAppFactory:  testAppFactory,
+		},
+		{
+			Name:            "GET /security/status - owner",
+			Method:          http.MethodGet,
+			URL:             fmt.Sprintf("/api/beszel/security/status?system=%s", system.Id),
+			Headers:         map[string]string{"Authorization": userToken},
+			ExpectedStatus:  200,
+			ExpectedContent: []string{`"enabled":false`, `"status":null`},
+			TestAppFactory:  testAppFactory,
+		},
 		// /package-updates route
 		{
 			Name:            "GET /package-updates - no auth should fail",

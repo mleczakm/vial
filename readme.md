@@ -51,6 +51,7 @@ What stays compatible:
 
 - **Lightweight**: Smaller and less resource-intensive than leading solutions.
 - **Simple**: Easy setup with little manual configuration required.
+- **Security alerts**: Detects brute force, scans and possible break-ins from container and login logs. [Read more](docs/en/guide/security-alerts.md).
 - **Alerts**: Configurable alerts for most metrics. Supports many notification services.
 - **Docker stats**: Tracks CPU, memory, and network usage history for each container.
 - **Network monitoring**: Monitor response time and interruptions directly from agents.

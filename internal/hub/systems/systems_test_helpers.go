@@ -6,11 +6,17 @@ import (
 	"context"
 	"fmt"
 	"testing"
+	"time"
 
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
+	securityEntity "github.com/henrygd/beszel/internal/entities/security"
 	entities "github.com/henrygd/beszel/internal/entities/system"
 	"github.com/henrygd/beszel/internal/entities/systemd"
 )
+
+func (s *System) SetSecurityStatusForTesting(report *securityEntity.Report, now time.Time) {
+	s.updateSecurityStatus(true, report, now)
+}
 
 // The hub integration tests create/replace systems and cleanup the test apps quickly.
 // Background SMART fetching can outlive teardown and crash in PocketBase internals (nil DB).
